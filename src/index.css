@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-memo: "Times New Roman", Times, Georgia, serif;
+
+  --color-page-bg: #E6EFFB;
+  --color-navy-deep: #071F49;
+  --color-cobalt: #103B82;
+  --color-gold: #C8962E;
+  --color-gold-border: #A97C20;
+  --color-body-text: #334155;
+  --color-heading-text: #0F172A;
+  --color-near-black: #0B1220;
+  --color-red-accent: #C62838;
+  --color-border-container: #C9DBF5;
+  --color-border-card: #D4E2F7;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--unidel-header-height, 76px);
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #E6EFFB;
+    color: #334155;
+  }
+
+  body {
+    margin: 0;
+    background-color: #E6EFFB;
+    color: #334155;
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: clamp(1rem, 0.9609rem + 0.1087vw, 1.0625rem);
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  button, input, select, textarea, a, table, th, td, nav {
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #103B82;
+    outline-offset: 2px;
+  }
+}
+
+.font-heading,
+.font-hero,
+.font-editorial,
+.font-ui {
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.font-memo {
+  font-family: "Times New Roman", Times, Georgia, serif;
+}
+
+/* Responsive Institutional Typography System */
+.unidel-hero-title {
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(2.125rem, 1.5625rem + 2.5vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.unidel-section-title {
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(1.5rem, 1.29rem + 0.9375vw, 2.0625rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.unidel-card-title {
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(1.125rem, 1.078rem + 0.21vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.unidel-body-text {
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(1rem, 0.9609rem + 0.1087vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.unidel-card-desc {
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(0.9375rem, 0.913rem + 0.1087vw, 1rem);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+section[id],
+div[id] {
+  scroll-margin-top: calc(var(--unidel-header-height, 84px) + 12px);
+}
+
+/* Central Institutional Theme Classes */
+.unidel-btn-gold {
+  background-color: #C8962E;
+  color: #071F49;
+  border: 1px solid #A97C20;
+  border-radius: 6px;
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.unidel-btn-gold:hover:not(:disabled) {
+  background-color: #B58422;
+}
+
+.unidel-btn-gold:active:not(:disabled) {
+  background-color: #A97C20;
+}
+
+.unidel-btn-gold:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Uniform CTA Button for the 9 Academic Resources Cards */
+.unidel-ar-btn {
+  width: 140px;
+  height: 40px;
+  padding: 8px 14px;
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: 6px;
+  background-color: #C8962E;
+  color: #071F49;
+  border: 1px solid #A97C20;
+  box-shadow: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+@media (min-width: 768px) {
+  .unidel-ar-btn {
+    width: 150px;
+    height: 40px;
+  }
+}
+
+.unidel-ar-btn:hover:not(:disabled) {
+  background-color: #B58422;
+}
+
+.unidel-ar-btn:active:not(:disabled) {
+  background-color: #A97C20;
+}
+
+.unidel-btn-secondary {
+  background-color: transparent;
+  color: #071F49;
+  border: 1px solid #071F49;
+  border-radius: 6px;
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: background-color 150ms ease;
+}
+
+.unidel-btn-secondary:hover:not(:disabled) {
+  background-color: #D4E2F7;
+}
+
+.unidel-btn-secondary-dark {
+  background-color: transparent;
+  color: #FFFFFF;
+  border: 1px solid #FFFFFF;
+  border-radius: 6px;
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: background-color 150ms ease;
+}
+
+.unidel-btn-secondary-dark:hover:not(:disabled) {
+  background-color: #103B82;
+}
+
+.unidel-input {
+  background-color: #FFFFFF;
+  border: 1px solid #C9DBF5;
+  border-radius: 6px;
+  color: #0F172A;
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.unidel-input::placeholder {
+  color: #64748B;
+}
+
+.unidel-input:focus {
+  outline: none;
+  border-color: #103B82;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+  .print-document {
+    font-family: "Times New Roman", Times, Georgia, serif !important;
+    font-size: 12pt !important;
+    line-height: 1.5 !important;
+  }
+}

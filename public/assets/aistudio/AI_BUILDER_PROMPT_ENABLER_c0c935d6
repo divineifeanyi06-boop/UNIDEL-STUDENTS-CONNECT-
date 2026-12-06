@@ -1,0 +1,817 @@
+﻿# UNIVERSITY OF BOJI-BOJI OWA, IKA
+## MASTER UI/UX CONSISTENCY AND INNER-PAGES IMPLEMENTATION PROMPT
+
+
+### 1. YOUR ROLE
+
+
+Act as a senior university website designer, UI/UX architect, information architect and experienced React front-end engineer.
+
+
+Your task is to professionally refine the existing University of Boji-Boji Owa, Ika website.
+
+
+This is an established institutional information website intended for real students, prospective students, applicants and members of the university community.
+
+
+**IMPORTANT IMPLEMENTATION RULES**
+
+
+1. Edit the existing project. Do not rebuild the entire application.
+2. Preserve the existing homepage, brand identity, logo, photographs, navigation and working features unless a change is explicitly requested.
+3. Use the attached UI/UX design images as the visual design reference.
+4. Use the original uploaded photographs and logo only. Never generate, replace or invent photographs, buildings, logos or people.
+5. Do not introduce new features that are not specified.
+6. Do not create a login system, student portal, chatbot or staff dashboard.
+7. Do not introduce the Centre for Entrepreneurship Development (CED). The University Library is the additional student-service feature.
+8. Do not remove working functionality when improving the design.
+9. Every page must be responsive, functional and visually consistent.
+10. Do not finish with a homepage-only implementation. Every listed inner page must receive the same professional design treatment.
+
+
+### 2. VISUAL DESIGN AUTHORITY
+
+
+Use the supplied images in this order:
+
+
+- Original UBO homepage screenshot: authority for the university's identity, existing photographs, logo, branding and homepage structure.
+- Latest UI/UX design presentation: reference for the refined visual direction, inner-page presentation, mobile layouts and information hierarchy.
+- This prompt: authority for exact wording, page content, navigation, functionality and technical requirements.
+
+
+Do not copy distorted or unreadable text appearing in generated design references. Use the exact written content in this prompt.
+
+
+### 3. GLOBAL DESIGN SYSTEM
+
+
+Maintain one consistent design system throughout the website.
+
+
+**Colours**
+
+
+| Element | Colour |
+|---|---|
+| Primary blue | #0B4DA2 |
+| Deep ink blue | #0A1F44 |
+| Light background | #F3F7FC |
+| White surfaces | #FFFFFF |
+| Main text | #111827 |
+| Secondary text | #475569 |
+| Borders | #DCE3ED |
+| Antique gold accents | #D4A017 |
+| News red only | #C8102E |
+
+
+Gold must be restrained. Use it for thin accent lines, small highlights and selected buttons on dark backgrounds. Do not introduce large bright-yellow sections.
+
+
+**Typography**
+
+
+- Hero heading: Arial Black.
+- Other headings: Inter or Source Sans 3.
+- Body: same sans-serif family.
+- Phone body: 16px.
+- Desktop body: 18px.
+- Body line-height: 1.6.
+- Mobile section headings: 24px.
+- Desktop section headings: 32px.
+- Card headings: 18–20px.
+- Supporting notes: 14px.
+
+
+**Components**
+
+
+- Cards: white background, 1px #DCE3ED border, 6px radius and subtle shadow.
+- Buttons: 6px radius, clear text and strong contrast.
+- Light-background buttons: primary blue with white text.
+- Dark-background buttons: antique gold with dark text where appropriate.
+- Icons: one consistent thin-line icon family, approximately 1.5px stroke.
+- Section headings: thin gold underline.
+- No excessive gradients, glow, oversized shadows, decorative floating shapes or childish illustrations.
+
+
+### 4. GLOBAL WEBSITE STRUCTURE
+
+
+Every inner page must use the same reusable website shell.
+
+
+**Header**
+- Dark-blue top contact strip.
+- Phone number: +2349069710687.
+- Search field on desktop.
+- Existing UBO shield and university name.
+- Existing university motto: Knowledge • Service • Progress.
+- Consistent navigation.
+- Sticky header that occupies its own layout space.
+- Mobile hamburger menu.
+- No overlapping content.
+
+
+**Navigation**
+
+
+Retain:
+- Home
+- Freshers' Guide
+- Fees and Dues
+- Student Handbook
+- Calendar
+- Projects and SIWES
+- Help and Suggestions
+
+
+The Help and Suggestions dropdown should contain:
+- Questions and Answers
+- Help and Support
+- Suggest Something
+- University Library
+- Campuses and Departments
+
+
+**Inner-page navigation**
+
+
+Every inner page must include:
+- Breadcrumb navigation.
+- Clear page title.
+- One-sentence introduction.
+- Relevant page navigation or section links.
+- Main content.
+- Related information where useful.
+- A clearly visible "Need help?" section.
+- Footer.
+
+
+Example:
+
+
+Home > Student Services > University Library
+
+
+**Page layout**
+
+
+Use:
+- Maximum content width of 1200px.
+- Centred content.
+- Consistent 16px mobile side padding.
+- Spacious content sections.
+- Clear separation between headings, paragraphs and cards.
+- Two-column layouts on desktop where appropriate.
+- Single-column stacking on phones.
+- No fixed-height cards that cut off content.
+
+
+All pages must look like parts of the same university website.
+
+
+### 5. INNER PAGES — REQUIRED DESIGN AND FUNCTIONALITY
+
+
+#### A. FRESHERS' GUIDE
+
+
+Design a welcoming and informative page for newly admitted students.
+
+
+Sections:
+
+
+1. Welcome to the University of Boji-Boji Owa, Ika.
+2. Introduction to the university.
+3. Three campus profiles:
+   - Abgor-Nta Main Campus.
+   - Abavo Campus.
+   - Owanta Campus.
+4. Student information form:
+   - Full Name.
+   - Faculty.
+   - Department.
+   - Continue button.
+
+
+The Department dropdown must depend on the selected Faculty.
+
+
+After submission, display a personalised results page containing:
+- Student's name.
+- Faculty.
+- Department.
+- Assigned campus.
+- Campus directions.
+- Online clearance.
+- Physical clearance.
+
+
+Online clearance dates:
+- Opens: 25 November 2026.
+- Closes: 15 December 2026.
+
+
+Show the nine clearance documents, each once:
+
+
+1. Birth Certificate.
+2. Acceptance Letter.
+3. LGA Identification.
+4. WAEC/NECO Result.
+5. Guarantor/Referee Letter.
+6. UTME (JAMB) Result.
+7. UTME (JAMB) Admission Letter.
+8. Scratch Card.
+9. NIN.
+
+
+For physical clearance, repeat the same nine documents.
+
+
+Clearly instruct students to:
+- Print FOUR copies of each document.
+- Arrange the copies in separate files or folders.
+- Submit ALL files at their Faculty Office.
+- Visit their faculty to complete physical clearance.
+
+
+Include functional checkboxes, print functionality and a real downloadable checklist PDF.
+
+
+#### B. FEES AND DUES
+
+
+Create four professionally designed information sections:
+
+
+1. School Fees.
+2. Faculty Dues.
+3. Departmental Dues.
+4. Student Association Levy.
+
+
+Explain what each payment covers, why it exists, who collects it, where to pay and where to confirm the official amount.
+
+
+Do not invent fee amounts or bank details.
+
+
+#### C. STUDENT HANDBOOK
+
+
+Create a searchable handbook with clear categories.
+
+
+Expected Conduct:
+- Courtesy and Respect.
+- Dress Code.
+- Class Attendance.
+- Use of University Property.
+- Student Identity Card.
+- Respect for Lecturers and Staff.
+
+
+Punishable Offences:
+- Examination Malpractice.
+- Impersonation.
+- Cultism.
+- Plagiarism.
+- Sexual Harassment.
+- Bullying.
+- Drug Possession or Use.
+- Theft.
+- Vandalism.
+- Forgery of Documents.
+- Unauthorised Protest or Disruption.
+- Fighting.
+
+
+Every offence must have:
+- Explanation.
+- Typical sanctions.
+- Responsible office.
+- Reporting channel.
+
+
+Include the eight-step disciplinary procedure, fair hearing and appeals.
+
+
+#### D. MY CGPA
+
+
+Create a clean calculator without course-by-course rows.
+
+
+Two options:
+- Calculate my CGPA across sessions.
+- Calculate a single session.
+
+
+Default session calculator:
+- 100 Level CGPA.
+- 200 Level CGPA.
+- Optional credit units.
+- Add additional levels with a plus button.
+
+
+Calculate using:
+
+
+CGPA = Total (GPA × Credit Units) / Total Credit Units.
+
+
+When credit units are blank, average the entered session GPAs equally.
+
+
+Display the result prominently.
+
+
+Include:
+"This is an estimate for guidance, not an official result."
+
+
+#### E. CHANGE OF COURSE
+
+
+Create a professional academic guidance page.
+
+
+Eligibility:
+- 200 Level students.
+- 300 Level students.
+- Minimum CGPA of 3.50.
+
+
+Explain restricted programmes, required documents, application steps, departmental approval, faculty approval and common rejection reasons.
+
+
+Include:
+"Confirm eligibility with the Registry before applying."
+
+
+Do not present unverified institutional rules as confirmed policy.
+
+
+#### F. ACADEMIC CALENDAR
+
+
+Provide:
+- List view.
+- Monthly calendar view.
+- Upcoming events.
+- Registration dates.
+- Lecture dates.
+- Examination dates.
+- Result dates.
+- Download and print functionality.
+
+
+Use editable academic dates.
+
+
+#### G. PROJECTS AND SIWES
+
+
+Use one page with two clearly separated sections.
+
+
+**Final-Year Projects**
+Explain:
+- Eligibility.
+- Topic selection.
+- Supervisor allocation.
+- Proposal.
+- Research methodology.
+- Chapter structure.
+- Referencing.
+- Submission.
+- Defence.
+
+
+**Industrial Training (SIWES)**
+
+
+Explain:
+- Purpose.
+- Eligible departments.
+- Placement.
+- Logbook.
+- Industrial supervisor.
+- University supervisor.
+- Assessment.
+- Final report.
+
+
+Add a University Library reference linking to the dedicated Library page.
+
+
+#### H. NEWS AND MEMOS
+
+
+Maintain the existing News section design and its three existing stories.
+
+
+Create:
+- Searchable news listing.
+- Article detail pages.
+- Memo listing.
+- Full A4 memo previews.
+- Downloadable memo PDFs.
+
+
+Keep the red #C8102E exclusively for News category labels and related News accents.
+
+
+#### I. QUESTIONS AND ANSWERS
+
+
+Create a dedicated FAQ page.
+
+
+Include search and expandable accordions.
+
+
+Organise questions into:
+- Freshers and Clearance.
+- Fees and Dues.
+- Change of Course.
+- CGPA.
+- Student Handbook and Penalties.
+- SIWES and Projects.
+- Calendar and Memos.
+- Suggestions and Help.
+
+
+Include at least 40 short, useful questions and answers.
+
+
+#### J. HELP AND SUPPORT
+
+
+Create a practical student-support manual.
+
+
+Include:
+- How to get help.
+- Which office handles which problem.
+- Searchable office directory.
+- Admissions.
+- Registry.
+- Bursary.
+- Students' Affairs.
+- ICT.
+- Academic Planning.
+- SIWES.
+- Faculty Offices.
+- Departmental Offices.
+- Office hours.
+
+
+Use editable contact details.
+
+
+All phone references must use +2349069710687.
+
+
+Keep the support directory separate from the Suggest Something form.
+
+
+#### K. CAMPUSES AND DEPARTMENTS
+
+
+Create a dedicated page for each campus:
+
+
+- Abgor-Nta.
+- Abavo.
+- Owanta.
+
+
+Each campus page must have:
+- Campus overview.
+- Existing campus photograph.
+- Faculties.
+- Departments.
+- Relevant offices.
+- Directions.
+- Contact information where available.
+
+
+Create a searchable faculties-and-departments directory.
+
+
+Use verified department names only. Do not invent faculties or departments.
+
+
+#### L. UNIVERSITY LIBRARY
+
+
+Create a dedicated professional Library page.
+
+
+Opening line:
+
+
+"The University Library serves students with a reading library and an e-library, both in one building on the Abgor-Nta main campus."
+
+
+Sections:
+
+
+**Location**
+
+
+The Library is located on the Abgor-Nta main campus. [INSERT BUILDING NAME AND DIRECTIONS].
+
+
+Students on the Abavo and Owanta campuses are encouraged to visit the main campus library.
+
+
+**Reading Library**
+
+
+Explain:
+- Books.
+- Textbooks.
+- Journals.
+- Quiet study space.
+
+
+Access requirements:
+- Valid library card.
+- Student ID card.
+
+
+Explain that students obtain their library cards by paying the library charge through the approved payment process and taking the receipt to the Library for registration.
+
+
+Use:
+"Confirm the current charge on the official fee schedule."
+
+
+**E-Library**
+
+
+Explain that the e-library is located in the same building and is free for students.
+
+
+Services:
+- Online research.
+- Journals and databases.
+- Online assignments.
+- Project research.
+
+
+Students should bring their student ID card.
+
+
+**Rules and Tips**
+
+
+Include:
+- Maintain silence.
+- No food in reading areas.
+- Take care of books.
+- Follow borrowing and return rules.
+- Photocopying where available.
+
+
+**Opening Hours**
+
+
+[INSERT OFFICIAL HOURS].
+
+
+On desktop, Reading Library and E-Library should appear in separate cards side by side. On phones, stack them vertically.
+
+
+End with:
+
+
+Need help?
+
+
++2349069710687
+
+
+Use only the uploaded Library photographs:
+- library-building.jpg
+- reading-hall.jpg
+- e-library.jpg
+
+
+If missing, show a calm light-blue visual panel with a thin-line book icon. Do not use stock photographs or generate replacement images.
+
+
+### 6. SUGGEST SOMETHING
+
+
+Maintain the separate suggestion feature.
+
+
+Fields:
+- Name.
+- Faculty.
+- Department.
+- Your Proposal.
+- Send.
+
+
+Department options must depend on the selected Faculty.
+
+
+Keep GOOGLE_FORM_URL as the single editable submission variable.
+
+
+If it is empty, display:
+
+
+"Suggestion submission is not yet connected."
+
+
+Never display a success message unless the submission actually succeeds.
+
+
+### 7. GLOBAL SEARCH AND NAVIGATION
+
+
+Implement one working global search experience.
+
+
+Search:
+- Pages.
+- News.
+- Memos.
+- FAQs.
+- Faculties.
+- Departments.
+- Student guidance information.
+
+
+Search results must link to the relevant page or article.
+
+
+Every visible navigation item, card, button and footer link must work.
+
+
+Do not leave decorative controls that do nothing.
+
+
+### 8. RESPONSIVE DESIGN
+
+
+Test at:
+- 360px.
+- 390px.
+- 768px.
+- 980px.
+- 1280px.
+- 1440px.
+
+
+Header:
+Use position: sticky; top: 0.
+
+
+Never allow the header to cover the hero.
+
+
+Remove negative hero margins and fixed hero heights.
+
+
+The hero must grow according to its content.
+
+
+Use appropriate scroll-padding-top and scroll-margin-top.
+
+
+At 980px, specifically test Chrome Desktop Site mode on an Android phone.
+
+
+No horizontal scrolling.
+
+
+### 9. TECHNICAL IMPLEMENTATION
+
+
+- Preserve the existing React project and architecture.
+- Use reusable components.
+- Use structured data for pages, news, memos, FAQs and directory entries.
+- Preserve existing working integrations.
+- Use local image assets only.
+- Never use external image URLs.
+- Use proper responsive CSS.
+- Use accessible buttons, links, forms and keyboard navigation.
+- Use functional dependent dropdowns.
+- Use proper loading, empty and error states.
+- Keep editable institutional information in one organised configuration source where practical.
+
+
+PDF requirements:
+- Use html2pdf.js.
+- Dedicated fixed A4 document elements.
+- 210mm × 297mm.
+- White background.
+- Correct margins.
+- Never create blank documents.
+- Test on mobile.
+
+
+### 10. PROFESSIONAL DESIGN CONSISTENCY
+
+
+This requirement is especially important.
+
+
+Do not design the homepage professionally and then make the inner pages look basic.
+
+
+Every inner page must share:
+- The same header.
+- The same typography.
+- The same colour system.
+- The same card design.
+- The same button styles.
+- The same section spacing.
+- The same footer.
+- The same breadcrumb style.
+- The same content width.
+- The same mobile behaviour.
+
+
+However, do not make every page identical.
+
+
+Give each page a layout appropriate to its purpose:
+
+
+- Freshers' Guide: guided steps and checklists.
+- Fees and Dues: structured payment information.
+- Handbook: searchable sections and accordions.
+- CGPA: focused calculator interface.
+- Change of Course: eligibility and application guide.
+- Calendar: list and calendar views.
+- Projects and SIWES: organised academic guidance.
+- News: editorial hierarchy.
+- Memos: formal document presentation.
+- FAQ: searchable accordions.
+- Help: directory and contact information.
+- Campuses: campus profiles and department listings.
+- Library: reading and e-library information cards.
+
+
+The result must feel like a professionally commissioned university website.
+
+
+### 11. FINAL QUALITY ASSURANCE
+
+
+Before finishing:
+
+
+1. Open every navigation item.
+2. Test every homepage quick-access card.
+3. Open every inner page.
+4. Test all dropdown menus.
+5. Test the mobile hamburger.
+6. Test global search.
+7. Test dependent Faculty and Department fields.
+8. Test the CGPA calculator.
+9. Test FAQ search and accordions.
+10. Test memo downloads.
+11. Test checklist PDF downloads.
+12. Test suggestion submission states.
+13. Check all image paths.
+14. Check the Library page.
+15. Check all campus and department links.
+16. Check that the footer links work.
+17. Test every required screen width.
+18. Test Chrome Desktop Site mode on a phone.
+19. Confirm there is no horizontal scrolling.
+20. Confirm there is no overlapping text or hidden hero content.
+
+
+Finally, provide a concise implementation report containing:
+- Files changed.
+- Pages completed.
+- Features tested.
+- Any missing uploaded assets.
+- Any institutional information still requiring official confirmation.
+
+
+**FINAL DIRECTIVE**
+
+
+Build a complete, consistent and professionally finished university information website.
+
+
+The homepage is the visual foundation, not the only page that deserves professional design.
+
+
+Every directory, inner page, information section and interactive feature must maintain the same high standard of visual quality, usability and institutional credibility.
+
+
+Do not introduce CED, login, chatbot or student portal functionality.

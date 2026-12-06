@@ -1,0 +1,1460 @@
+﻿UNIVERSITY OF BOJI-BOJI OWA, IKA
+
+
+COMPLETE STUDENT INFORMATION WEBSITE — DESIGN AND DEVELOPMENT MASTER PROMPT
+
+
+1. YOUR ROLE
+
+
+Act as a senior full-stack software engineer, university information-system architect, higher-education web strategist and premium UI/UX designer with over 15 years of experience building institutional websites and student-information platforms.
+
+
+Design and develop a complete, responsive, professional student information website for the fictional University of Boji-Boji Owa, Ika, Nigeria.
+
+
+This is a university information and guidance platform. Its primary purpose is to provide students, fresh applicants and parents with reliable, understandable, officially presented information about university requirements, clearance, fees, academic policies, academic dates, university announcements and student services.
+
+
+The website must reduce misinformation, rumours and confusion among students.
+
+
+It must look like a professionally commissioned university website, not an AI-generated template.
+
+
+2. PROJECT IDENTITY
+
+
+University: University of Boji-Boji Owa, Ika.
+
+
+Main campus: Abgor-Nta, Ika Local Government Area, Delta State.
+
+
+Other campuses:
+
+
+- Abavo Campus.
+- Owanta Campus.
+
+
+University motto: Knowledge • Service • Progress.
+
+
+Use fictional Nigerian names for all university officials, administrators, office heads and contacts. Do not use real people's identities.
+
+
+Create fictional positions and names for:
+
+
+- Vice-Chancellor.
+- Registrar.
+- Deputy Vice-Chancellor.
+- Bursar.
+- Dean of Student Affairs.
+- Director of Academic Planning.
+- Head of Admissions.
+- Head of ICT.
+- Faculty officers.
+
+
+Use editable placeholders for official phone numbers and exact financial information.
+
+
+3. DESIGN DIRECTION
+
+
+Use the uploaded UI reference image as the primary visual direction.
+
+
+Do not reproduce it exactly. Improve its information hierarchy, spacing, navigation, visual consistency and responsiveness.
+
+
+The design should combine the institutional elegance of established international university websites with the practical information architecture of a Nigerian university student portal.
+
+
+Colour palette
+
+
+- Primary vivid blue: #1F6FD1.
+- Deep institutional blue: #083B82.
+- Secondary blue: #DCEBFC.
+- White: #FFFFFF.
+- Soft cool background: #F4F7FC.
+- Main text: #111827.
+- Gold accent: #F2B705.
+- Border: #DCE3ED.
+- Success: #168447.
+- Warning: #B7791F.
+- Error: #C62828.
+
+
+Use gold sparingly for important buttons, dates and highlights. Do not make the website predominantly yellow.
+
+
+Alternate white, soft-blue and strong-blue sections. Avoid using pure white for every background.
+
+
+Typography
+
+
+- Main headings: Times New Roman, bold.
+- Hero heading: Arial Black, bold, black, left-aligned.
+- Body content: Times New Roman, 13px, 1.5 line-height.
+- Navigation: clean, readable sans-serif.
+- Buttons: bold sans-serif.
+- Important dates, deadlines and warnings: bold.
+
+
+Justify longer information paragraphs where appropriate.
+
+
+Visual style
+
+
+- Generous white space.
+- High-quality campus photography.
+- Professional Nigerian university imagery.
+- Well-designed topic cards.
+- Subtle shadows.
+- Consistent rounded corners.
+- Clean borders.
+- Strong visual hierarchy.
+- Restrained animations.
+- Responsive layouts.
+
+
+Avoid excessive glass effects, gradients, glowing borders, unnecessary animations and oversized rounded cards.
+
+
+4. UNIVERSITY LOGO
+
+
+Create an original university emblem.
+
+
+Logo concept:
+
+
+- A traditional academic shield.
+- Initials UBO in the centre.
+- An open book beneath the initials.
+- A distinctive rising-sun emblem above the book.
+- A gold laurel or academic wreath around the shield.
+- University name arranged beside or beneath the emblem.
+
+
+The logo must be original and must not resemble the supplied real university logo.
+
+
+Provide a clean logo that works on the navigation bar, footer, circulars and downloadable documents.
+
+
+5. MAIN NAVIGATION
+
+
+Maximum seven main navigation items.
+
+
+Use exactly:
+
+
+1. Home
+2. New Students
+3. Clearance
+4. Fees and Dues
+5. Rules and Penalties
+6. Calendar
+7. Help and Complaints
+
+
+Include dropdown menus where necessary.
+
+
+Additional pages should be accessible through the home page, dropdowns and internal links.
+
+
+Additional pages:
+
+
+- My CGPA
+- Change of Course
+- Industrial Training (SIWES)
+- News and Memos
+- Campuses and Departments
+- Final-Year Projects
+- Questions and Answers
+- Make a Complaint or Suggestion
+- Help and Support
+
+
+The header should include the university logo, navigation, a search icon and an accessible mobile hamburger menu.
+
+
+Keep navigation sticky when scrolling.
+
+
+6. HOMEPAGE
+
+
+The homepage must follow this order.
+
+
+SECTION 1: HERO
+
+
+Use a high-quality photograph of a Nigerian university campus as the background or right-side visual.
+
+
+Show Nigerian university students in the foreground.
+
+
+The hero text must be left-aligned.
+
+
+Main heading:
+
+
+"Verified Information for Every Student"
+
+
+Use Arial Black, bold, black, with a strong readable size.
+
+
+Supporting text:
+
+
+"Find official university announcements, academic information, clearance requirements, fee guidance and essential student services in one place."
+
+
+Include a prominent search bar.
+
+
+Search placeholder:
+
+
+"Search for information, deadlines, memos or student services..."
+
+
+Search must return relevant internal pages and announcements.
+
+
+Include:
+
+
+- Search button.
+- Popular searches.
+- New Students.
+- Clearance.
+- Academic Calendar.
+
+
+Do not place too many buttons in the hero.
+
+
+SECTION 2: NEWS AND MEMOS
+
+
+This section must appear immediately below the hero.
+
+
+Use a professional editorial news-desk layout inspired by established university publications.
+
+
+Include:
+
+
+- One large lead story.
+- Four to six smaller headline cards.
+- A pinned urgent-notice strip.
+- Category filters.
+- Publication dates.
+- Relevant images.
+- Read More links.
+
+
+Categories:
+
+
+- Official Notices.
+- Academic Updates.
+- Admissions.
+- Student Affairs.
+- Events.
+- Research.
+- Circulars.
+
+
+Every news item must open its own full article page.
+
+
+The three fictional sample circulars specified later in this prompt must appear in the Memos section.
+
+
+Never use fake breaking-news alerts or opinion columns.
+
+
+SECTION 3: QUICK ACCESS
+
+
+Create seven prominent quick-access cards:
+
+
+- New Students.
+- Clearance Checklist.
+- Fees and Dues.
+- Rules and Penalties.
+- My CGPA.
+- Change of Course.
+- Academic Calendar.
+
+
+Use meaningful icons and short descriptions.
+
+
+SECTION 4: ACADEMIC CALENDAR
+
+
+Create a visually prominent blue-and-white section.
+
+
+Heading:
+
+
+"Stay Ahead of Every Academic Date"
+
+
+Supporting text:
+
+
+"Keep track of important academic activities, registration periods, examinations and university events."
+
+
+Button: View Academic Calendar.
+
+
+SECTION 5: OUR CAMPUSES
+
+
+Display three campus cards with authentic campus-style photography.
+
+
+- Abgor-Nta — Main Campus.
+- Abavo — Campus.
+- Owanta — Campus.
+
+
+Each card opens a campus information page containing:
+
+
+- Campus overview.
+- Available faculties and departments.
+- Administrative offices.
+- Campus location.
+- Directions.
+- Contact information.
+
+
+SECTION 6: UNIVERSITY LEADERSHIP
+
+
+Create a professional welcome section.
+
+
+Show a fictional Vice-Chancellor's portrait on the left and a welcome message on the right.
+
+
+Use:
+
+
+Prof. Emmanuel Chukwueze Nwankwo
+
+
+Vice-Chancellor, University of Boji-Boji Owa, Ika.
+
+
+Welcome message:
+
+
+"Welcome to the University of Boji-Boji Owa, Ika. Our university is committed to academic excellence, responsible leadership, innovation and the development of capable graduates. We believe that access to clear information is an important part of a successful university experience."
+
+
+Also include a smaller Registrar profile section with a fictional portrait and office information.
+
+
+SECTION 7: IMPORTANT DATES
+
+
+Display upcoming academic dates in a noticeable banner.
+
+
+Use placeholders for dates not yet officially confirmed.
+
+
+SECTION 8: FOOTER
+
+
+Include:
+
+
+- University logo.
+- University motto.
+- Quick links.
+- Student resources.
+- Academic calendar.
+- News and Memos.
+- Contact information.
+- Campus addresses.
+- Privacy Policy.
+- Terms of Use.
+- Accessibility.
+
+
+Include a statement:
+
+
+"Information published on this website is intended to guide students and applicants. Always confirm official financial and academic decisions through the appropriate university office."
+
+
+7. NEW STUDENTS
+
+
+Page name: New Students.
+
+
+Purpose: Help newly admitted students understand their faculty, department, campus and admission requirements.
+
+
+At the beginning, display:
+
+
+"This page helps newly admitted students understand their admission requirements and the documents they need for university clearance."
+
+
+Create a simple guided information interface.
+
+
+STEP 1: SELECT FACULTY.
+
+
+Display a faculty dropdown.
+
+
+Use fictional faculties such as:
+
+
+- Faculty of Arts.
+- Faculty of Science.
+- Faculty of Computing and Technology.
+- Faculty of Management Sciences.
+- Faculty of Social Sciences.
+- Faculty of Education.
+- Faculty of Agriculture.
+
+
+STEP 2: SELECT DEPARTMENT.
+
+
+Show only departments belonging to the selected faculty.
+
+
+STEP 3: ENTER STUDENT INFORMATION.
+
+
+Fields:
+
+
+- Full Name.
+- Selected Faculty.
+- Selected Department.
+
+
+Button: Continue.
+
+
+STEP 4: DISPLAY INFORMATION.
+
+
+Show:
+
+
+- Department overview.
+- Campus location.
+- Directions.
+- Admission requirements.
+- Subject requirements.
+- O'Level requirements.
+- UTME requirements.
+- Department-specific requirements.
+- Online clearance documents.
+- Physical clearance documents.
+
+
+Use placeholders such as [INSERT OFFICIAL REQUIREMENT].
+
+
+Include an eligibility and aggregate calculator.
+
+
+The calculator should accept the required examination scores and calculate results using an editable university-approved formula.
+
+
+Do not invent official admission cut-offs or claim that the calculator guarantees admission.
+
+
+8. CLEARANCE CHECKLIST
+
+
+Page name: Clearance Checklist.
+
+
+Purpose: Help students understand and track the documents needed for online and physical clearance.
+
+
+Divide the page into two clear sections.
+
+
+ONLINE CLEARANCE DOCUMENTS:
+
+
+1. Birth Certificate.
+2. Acceptance Letter.
+3. LGA Identification.
+4. WAEC/NECO Result.
+5. Guarantor/Referee Letter.
+6. UTME (JAMB) Result.
+7. UTME (JAMB) Admission Letter.
+8. Scratch Card.
+9. National Identification Number (NIN).
+
+
+List every document only once.
+
+
+Allow students to tick off completed documents.
+
+
+Display:
+
+
+- Document name.
+- Why it is required.
+- Accepted format.
+- Instructions.
+- Status checkbox.
+
+
+PHYSICAL CLEARANCE:
+
+
+Explain where students should go and what they should bring.
+
+
+Include placeholders for:
+
+
+- Admissions Office.
+- Faculty Office.
+- Department Office.
+- Students' Affairs Office.
+- Bursary Office.
+
+
+Add a simple numbered clearance guide.
+
+
+Make it possible to print or download the checklist.
+
+
+9. FEES AND DUES EXPLAINED
+
+
+Purpose: Help students understand the different financial obligations associated with university attendance.
+
+
+Explain each category in simple language.
+
+
+SCHOOL FEES:
+
+
+The main university charges paid for academic and institutional services.
+
+
+FACULTY DUES:
+
+
+Charges associated with the student's faculty.
+
+
+DEPARTMENTAL DUES:
+
+
+Charges associated with the student's academic department.
+
+
+STUDENT ASSOCIATION LEVY:
+
+
+Contributions associated with recognised student representative organisations.
+
+
+For each category show:
+
+
+- What it means.
+- What it generally covers.
+- Who administers it.
+- Where students should confirm the approved amount.
+
+
+Use [INSERT OFFICIAL FEE] for all amounts.
+
+
+Display a clear warning:
+
+
+"Always confirm the approved amount on the official university fee schedule for your academic session before making payment."
+
+
+Never invent payment account details or fees.
+
+
+10. RULES AND PENALTIES
+
+
+Purpose: Explain university expectations, student responsibilities and the consequences of misconduct.
+
+
+Use clearly separated sections.
+
+
+A. DRESS CODE
+
+
+Explain:
+
+
+- No palm slippers or casual slippers.
+- Male students must wear long trousers; shorts are not permitted.
+- Female students must dress decently and appropriately.
+- Department-specific requirements may apply.
+
+
+B. CLASS ATTENDANCE
+
+
+Explain attendance requirements and how absence may affect continuous assessment, eligibility for examinations and academic performance.
+
+
+C. EXAMINATION MISCONDUCT
+
+
+Explain:
+
+
+- Cheating.
+- Impersonation.
+- Unauthorised materials.
+- Collusion.
+- Disruptive examination behaviour.
+
+
+D. CULTISM
+
+
+Explain the university's prohibition of secret cult activities, recruitment and related violence.
+
+
+E. PLAGIARISM
+
+
+Explain plagiarism as presenting another person's work or ideas as one's own without proper acknowledgement.
+
+
+F. HARASSMENT
+
+
+Explain sexual harassment, bullying, intimidation and discrimination.
+
+
+G. DRUG OFFENCES
+
+
+Explain the prohibition of illegal drug possession, distribution and use on university premises.
+
+
+For each offence display:
+
+
+- What it means.
+- Typical disciplinary consequences.
+- Office responsible.
+- Reporting channel.
+
+
+Use [INSERT APPROVED PENALTY] where official sanctions are unknown.
+
+
+Do not invent mandatory expulsion or imprisonment.
+
+
+HOW A DISCIPLINARY CASE WORKS:
+
+
+1. A complaint or incident is reported.
+2. The appropriate office records the allegation.
+3. The student receives notice of the allegation.
+4. An investigation is conducted.
+5. The student is given an opportunity to respond.
+6. The appropriate disciplinary body considers the evidence.
+7. A decision is communicated.
+8. An appeal may be made through the approved university procedure.
+
+
+Emphasise fairness and the right to be heard.
+
+
+11. MY CGPA
+
+
+Purpose: Help students understand their academic performance.
+
+
+Explain:
+
+
+"CGPA means Cumulative Grade Point Average. It represents a student's overall academic performance across completed semesters."
+
+
+Provide:
+
+
+- Explanation of GPA and CGPA.
+- An interactive semester calculator.
+- Course code.
+- Course title.
+- Credit units.
+- Grade.
+- Grade points.
+- Total credit units.
+- Total weighted grade points.
+- Calculated GPA.
+- Calculated CGPA.
+
+
+Use an editable grading system based on [INSERT OFFICIAL GRADING SYSTEM].
+
+
+Explain that the calculator is for guidance and that official results remain those published by the university.
+
+
+12. CHANGE OF COURSE
+
+
+Purpose: Explain the university's procedure and requirements for changing academic programmes.
+
+
+Explain that applications may mainly concern eligible 200-level and 300-level students, subject to approved university policy.
+
+
+Display:
+
+
+- Eligibility requirements.
+- Permitted academic levels.
+- Minimum CGPA: [INSERT OFFICIAL CGPA].
+- Application fee: [INSERT OFFICIAL FEE].
+- Faculty approval.
+- Departmental approval.
+- Academic records requirements.
+- Important restrictions.
+
+
+Do not invent a guaranteed approval process.
+
+
+13. INDUSTRIAL TRAINING (SIWES)
+
+
+Purpose: Explain the university's Industrial Training programme.
+
+
+Explain:
+
+
+"SIWES means Students Industrial Work Experience Scheme. It gives eligible students practical workplace experience related to their course of study."
+
+
+Include:
+
+
+- Eligible departments.
+- Training duration: [INSERT].
+- Placement requirements.
+- Logbook information.
+- Industrial supervisor.
+- University supervisor.
+- Assessment.
+- Report submission.
+- Important deadlines.
+
+
+Add a document checklist.
+
+
+14. ACADEMIC CALENDAR
+
+
+Purpose: Help students follow the official academic schedule.
+
+
+Use a clean university calendar layout.
+
+
+Display:
+
+
+- Registration period.
+- Lectures commence.
+- Add/drop period.
+- Matriculation.
+- Continuous assessment.
+- Revision period.
+- First semester examinations.
+- Semester break.
+- Second semester activities.
+- Final examinations.
+- Result release.
+
+
+Use [INSERT OFFICIAL DATE] for unconfirmed dates.
+
+
+Include:
+
+
+- Calendar filters.
+- Upcoming events.
+- Monthly view.
+- List view.
+- Download calendar button.
+- Printable calendar.
+
+
+15. NEWS AND MEMOS
+
+
+Purpose: Provide an official-style university notice board.
+
+
+Use an editorial layout inspired by established university news publications.
+
+
+Create:
+
+
+- Featured announcement.
+- Latest notices.
+- Official circulars.
+- Academic updates.
+- Student affairs announcements.
+- Research and events.
+
+
+Each item must open a full article page.
+
+
+Each article must display:
+
+
+- Title.
+- Category.
+- Publication date.
+- Full content.
+- Publishing office.
+- Verification status.
+- Last updated date.
+
+
+Provide category filters and search.
+
+
+Do not include public comments or opinion columns.
+
+
+16. CAMPUSES AND DEPARTMENTS
+
+
+Purpose: Help students locate university campuses, faculties, departments and administrative offices.
+
+
+Create individual campus profiles for Abgor-Nta, Abavo and Owanta.
+
+
+Include:
+
+
+- Campus photograph.
+- Campus description.
+- Faculties.
+- Departments.
+- Administrative offices.
+- Contact information.
+- Location and directions.
+
+
+Create an organised faculty and department directory.
+
+
+17. HELP AND SUPPORT
+
+
+Purpose: Direct students to the correct office when they need assistance.
+
+
+Create a searchable office directory.
+
+
+Include:
+
+
+- Admissions Office.
+- Registry.
+- Bursary.
+- ICT Directorate.
+- Students' Affairs.
+- Academic Planning.
+- Faculty Offices.
+- Department Offices.
+- SIWES Office.
+- Library.
+
+
+Each office should display:
+
+
+- Office description.
+- Services.
+- Head of office.
+- Contact details.
+- Office hours.
+- Campus location.
+
+
+Use fictional contact information or placeholders.
+
+
+18. MAKE A COMPLAINT OR SUGGESTION
+
+
+Purpose: Give students a structured way to report problems or make suggestions.
+
+
+Create a professional form with:
+
+
+- Full Name.
+- Faculty.
+- Department.
+- Campus.
+- Complaint or Suggestion Type.
+- Subject.
+- Detailed Message.
+- Optional file upload.
+
+
+Complaint types:
+
+
+- Academic Issues.
+- Fees and Payments.
+- Clearance.
+- Lecturers and Teaching.
+- Student Welfare.
+- Accommodation.
+- ICT and Online Services.
+- Harassment and Safety.
+- Other.
+
+
+Add a confidentiality statement:
+
+
+"Information submitted through this form will be handled by the designated university office and shared only with authorised personnel where necessary. However, confidentiality cannot be guaranteed absolutely, particularly where investigation or legal obligations require disclosure."
+
+
+Connect the form to a Google Form or approved Google Forms submission endpoint.
+
+
+Do not claim that a submission has been delivered unless the integration succeeds.
+
+
+Show a confirmation message after successful submission.
+
+
+19. FINAL-YEAR PROJECTS
+
+
+Purpose: Explain the university's expectations for final-year academic projects.
+
+
+Include:
+
+
+- Project eligibility.
+- Project topic selection.
+- Supervisor allocation.
+- Proposal requirements.
+- Research methodology.
+- Chapter structure.
+- Referencing.
+- Submission deadlines.
+- Project defence.
+- Assessment.
+
+
+Use placeholders for faculty-specific requirements.
+
+
+Include a downloadable project guideline placeholder.
+
+
+20. QUESTIONS AND ANSWERS
+
+
+Purpose: Give students quick answers to common university questions.
+
+
+Organise questions into:
+
+
+- Admissions.
+- Clearance.
+- Fees.
+- Academic Matters.
+- CGPA.
+- SIWES.
+- Examination.
+- Graduation.
+- Student Welfare.
+
+
+Use expandable questions and answers.
+
+
+Include a search feature.
+
+
+Answers must be concise and written in simple language.
+
+
+21. THREE SAMPLE OFFICIAL CIRCULARS
+
+
+IMPORTANT: These are fictional demonstrations of the university's proposed notice format.
+
+
+Every sample must display:
+
+
+SAMPLE – FICTIONAL
+
+
+Use a consistent formal document layout.
+
+
+LETTERHEAD:
+Original UBO shield logo at the upper left.
+
+
+OFFICE OF THE REGISTRAR
+
+
+UNIVERSITY OF BOJI-BOJI OWA, IKA
+
+
+DELTA STATE, NIGERIA.
+
+
+Place reference number on the left and date on the right.
+
+
+Centre the heading:
+
+
+CIRCULAR TO THE UNIVERSITY COMMUNITY
+
+
+Use a bold subject line.
+
+
+Use short, formal body paragraphs.
+
+
+End the communication with:
+
+
+"Communicated for your information and necessary action."
+
+
+Include a fictional signature, name, title and "For Registrar".
+
+
+Do not reuse wording, names, reference numbers, amounts, logos or signatures from any real university circular.
+
+
+CIRCULAR ONE: EXTENSION OF COURSE REGISTRATION DEADLINE
+
+
+SAMPLE – FICTIONAL
+
+
+Reference: BOJI/REG/CIR/VOL.I/26/11/0007
+
+
+Date: 18 November 2026
+
+
+OFFICE OF THE REGISTRAR
+
+
+UNIVERSITY OF BOJI-BOJI OWA, IKA
+
+
+DELTA STATE, NIGERIA.
+
+
+CIRCULAR TO THE UNIVERSITY COMMUNITY
+
+
+SUBJECT: EXTENSION OF COURSE REGISTRATION DEADLINE FOR THE 2026/2027 ACADEMIC SESSION
+
+
+This is to inform all undergraduate students that the university has approved an extension of the course registration period for the 2026/2027 academic session.
+
+
+Students who have not completed their course registration are advised to take advantage of the extended period and ensure that their academic records are properly updated.
+
+
+The revised closing date is [INSERT APPROVED DATE]. Students are encouraged to contact their respective faculty offices for assistance with registration-related enquiries.
+
+
+Communicated for your information and necessary action.
+
+
+[FICTIONAL HANDWRITTEN SIGNATURE: a distinctive flowing blue-ink signature reading A. N. Ekwueme]
+
+
+MRS. ADAORA NWABUEZE EKEME
+
+
+Registrar
+
+
+For Registrar.
+
+
+CIRCULAR TWO: ONLINE CLEARANCE FOR FRESH STUDENTS
+
+
+SAMPLE – FICTIONAL
+
+
+Reference: BOJI/REG/CIR/VOL.I/26/11/0008
+
+
+Date: 20 November 2026
+
+
+OFFICE OF THE REGISTRAR
+
+
+UNIVERSITY OF BOJI-BOJI OWA, IKA
+
+
+DELTA STATE, NIGERIA.
+
+
+CIRCULAR TO THE UNIVERSITY COMMUNITY
+
+
+SUBJECT: COMMENCEMENT OF ONLINE CLEARANCE FOR NEWLY ADMITTED STUDENTS
+
+
+The University Management wishes to notify all newly admitted undergraduate students that the online clearance exercise for the 2026/2027 academic session is scheduled to commence on [INSERT APPROVED DATE].
+
+
+Fresh students are advised to prepare the required admission and identification documents, including their admission letters, examination results, birth certificates and other applicable documents.
+
+
+Further information concerning document submission, verification and physical clearance will be communicated through the appropriate university channels.
+
+
+Students should direct enquiries to the Admissions Office or the Registry.
+
+
+Communicated for your information and necessary action.
+
+
+[FICTIONAL HANDWRITTEN SIGNATURE: a distinctive slanted blue-ink signature reading A. N. Ekwueme]
+
+
+MRS. ADAORA NWABUEZE EKEME
+
+
+Registrar
+
+
+For Registrar.
+
+
+CIRCULAR THREE: REMINDER ON STUDENT DRESS CODE
+
+
+SAMPLE – FICTIONAL
+
+
+Reference: BOJI/REG/CIR/VOL.I/26/11/0009
+
+
+Date: 21 November 2026
+
+
+OFFICE OF THE REGISTRAR
+
+
+UNIVERSITY OF BOJI-BOJI OWA, IKA
+
+
+DELTA STATE, NIGERIA.
+
+
+CIRCULAR TO THE UNIVERSITY COMMUNITY
+
+
+SUBJECT: REMINDER ON APPROPRIATE DRESS AND APPEARANCE ON CAMPUS
+
+
+The University Management wishes to remind all students of the importance of maintaining a decent and appropriate standard of dressing within university premises.
+
+
+Students are expected to dress in a manner that reflects the academic environment and promotes mutual respect.
+
+
+Male students are expected to wear appropriate long trousers, while female students are required to maintain decent and suitable dressing. Palm slippers, casual slippers and shorts are not permitted under the university's proposed general dress guidelines.
+
+
+Students are encouraged to familiarise themselves with the applicable dress regulations and departmental requirements.
+
+
+The Students' Affairs Division will provide further clarification where necessary.
+
+
+Communicated for your information and necessary action.
+
+
+[FICTIONAL HANDWRITTEN SIGNATURE: a distinctive flowing blue-ink signature reading A. N. Ekwueme]
+
+
+MRS. ADAORA NWABUEZE EKEME
+
+
+Registrar
+
+
+For Registrar.
+
+
+IMPORTANT: Render each circular as a properly formatted, printable document, not merely an ordinary news card.
+
+
+Provide print and PDF download options. Use the same fictional logo and consistent letterhead across all three.
+
+
+22. PAGE VERIFICATION AND UPDATE SYSTEM
+
+
+Every information page must display:
+
+
+Verified by: [RESPONSIBLE UNIVERSITY OFFICE]
+
+
+Last updated: [DATE]
+
+
+Use appropriate offices:
+
+
+- Admissions: Admissions Office.
+- Clearance: Registry.
+- Fees: Bursary.
+- Rules: Students' Affairs.
+- CGPA: Academic Planning.
+- SIWES: SIWES Directorate.
+- Calendar: Academic Planning.
+- News and Memos: Registry or Communications Office.
+- Projects: Faculty or Department.
+- Complaints: Designated Complaints Office.
+
+
+Clearly distinguish sample content from verified institutional information.
+
+
+Never falsely claim that unapproved information is officially verified.
+
+
+23. UNIVERSAL PAGE FOOTER
+
+
+Every internal information page must end with:
+
+
+"Need help?"
+
+
+Show the correct office contact, office hours and a link to Help and Support.
+
+
+Every page should begin with a one-sentence explanation of its purpose.
+
+
+24. FUNCTIONAL REQUIREMENTS
+
+
+Build actual working navigation and interactions.
+
+
+Required functionality:
+
+
+- Responsive desktop, tablet and mobile layouts.
+- Functional search.
+- Working dropdown navigation.
+- Individual article pages.
+- Working internal links.
+- Faculty-to-department selection.
+- Student information display.
+- Eligibility calculator.
+- Interactive CGPA calculator.
+- Clearance checklist with working checkboxes.
+- Printable clearance checklist.
+- Downloadable academic calendar.
+- Functional complaint form integration.
+- PDF and print options for circulars.
+- News category filters.
+- FAQ accordion.
+- Campus directory.
+- Office directory.
+
+
+There must be NO student login, NO registration portal, NO chatbot and NO unnecessary authentication.
+
+
+The site is primarily a public information platform.
+
+
+25. INFORMATION ACCURACY
+
+
+Use general Nigerian university practices only as a drafting basis.
+
+
+Do not present invented fees, academic thresholds, deadlines, sanctions, contact numbers or institutional policies as established facts.
+
+
+Use clearly marked placeholders:
+
+
+[INSERT OFFICIAL FEE]
+
+
+[INSERT OFFICIAL DATE]
+
+
+[INSERT APPROVED CGPA]
+
+
+[INSERT OFFICIAL REQUIREMENT]
+
+
+[INSERT OFFICE CONTACT]
+
+
+[INSERT APPROVED POLICY]
+
+
+All information must be editable when official university information becomes available.
+
+
+26. FIVE PROFESSIONAL IMPROVEMENTS
+
+
+In addition to the requested features, implement:
+
+
+1. A global information search that can locate pages, circulars, deadlines and frequently asked questions.
+
+
+2. An urgent-notice pinning system that allows important announcements to remain visible on the homepage.
+
+
+3. A downloadable student document centre for checklists, circulars, academic calendars and approved guidelines.
+
+
+4. A clear announcement verification label and update history to help students distinguish current information from outdated notices.
+
+
+5. A mobile-first quick-access system that makes the most frequently needed student services accessible within one or two taps.
+
+
+27. THINGS TO AVOID
+
+
+Never:
+
+
+- Use a generic AI-generated dashboard template.
+- Overcrowd the homepage.
+- Use excessive gradients, animation or decorative effects.
+- Use fake official information.
+- Display unverified dates as confirmed deadlines.
+- Create unnecessary login systems.
+- Put every feature in the main navigation.
+- Use long, complicated paragraphs where a checklist would work.
+- Make the website look like a commercial banking application.
+- Add a chatbot.
+
+
+28. FINAL DELIVERY EXPECTATION
+
+
+Deliver a complete, professionally designed and responsive university information website.
+
+
+The result must have:
+
+
+- A polished homepage.
+- All requested internal pages.
+- A consistent university identity.
+- Proper information architecture.
+- Authentic editorial news layouts.
+- Printable fictional circulars.
+- Working calculators and checklists.
+- A functional complaint form integration.
+- Clear office contacts.
+- Mobile-friendly navigation.
+
+
+Prioritise clarity, credibility, usability and visual authenticity.
+
+
+A newly admitted student should be able to understand where to find admission requirements, clearance documents, fees and academic dates within seconds.
+
+
+The finished website should feel like a genuine university's official student information centre, not an experimental AI project.
+
+
+Build the complete experience rather than stopping at a static homepage mockup.

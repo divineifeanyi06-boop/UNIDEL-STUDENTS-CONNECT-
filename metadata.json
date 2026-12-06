@@ -1,0 +1,6 @@
+{
+  "name": "UNIDEL Student Information & Engagement Portal",
+  "description": "Public student information, academic resources, multi-campus faculty directory, Student Help Centre, welfare reporting, and campus engagement platform for the University of Delta (UNIDEL), Agbor, Delta State, Nigeria.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

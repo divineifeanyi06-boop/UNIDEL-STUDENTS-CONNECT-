@@ -1,0 +1,924 @@
+﻿# UNIVERSITY OF BOJI-BOJI OWA, IKA
+## EXISTING WEBSITE — PROFESSIONAL UI/UX REFINEMENT AND FEATURE IMPLEMENTATION
+
+
+### PRIMARY INSTRUCTION
+
+
+Edit the existing project. Do not rebuild it.
+
+
+Use the newly attached UI/UX reference image as the primary visual design authority. Reproduce its layout, proportions, section positioning, colour hierarchy, typography, card arrangement, navigation, spacing and overall visual identity as closely as possible.
+
+
+The attached UI image determines how the website should LOOK.
+
+
+The instructions below determine how the website should WORK.
+
+
+Do not generate, replace, redraw or invent any photographs, people, buildings, logos or university identity assets. Use only the photographs, logo and portraits already uploaded to the existing project.
+
+
+Do not add features that are not specified here.
+
+
+Do not remove existing working functionality.
+
+
+Do not replace the existing backend, database, routing, authentication architecture or application structure unnecessarily.
+
+
+This is an existing university website. Refine and complete it professionally.
+
+
+---
+
+
+# 1. GLOBAL BRAND IDENTITY
+
+
+Replace every previous blue colour throughout the entire website with the following University of Delta-inspired cobalt-blue palette.
+
+
+- Primary cobalt blue: #0B3FB0
+- Deep blue: #072A7A
+- Bright blue: #1B5BD8
+- Light blue section background: #EAF1FF
+- Main page background: #F4F8FF
+- Main text: #0F172A
+- Gold: #F5B800
+- News red: #C8102E
+
+
+Apply these colours consistently to:
+- Top contact bar.
+- Main navigation.
+- Active navigation indicators.
+- Hero background overlay.
+- Search buttons.
+- Information cards.
+- Icons.
+- Section headings.
+- Memo preview.
+- Suggestion form.
+- Inner pages.
+- Important dates.
+- Footer.
+- Links and hover states.
+
+
+Remove the old blue colours, including #083B82, #1F6FD1 and #0B4DA2.
+
+
+Blue bands may use a very subtle vertical gradient between #0B3FB0 and #072A7A.
+
+
+Do not introduce other decorative gradients.
+
+
+### Visual character
+
+
+The website must look like an established Nigerian university website.
+
+
+Use:
+- Sharp professional layouts.
+- Six-pixel corner radius.
+- Thin borders.
+- Subtle shadows.
+- Clean alignment.
+- Consistent spacing.
+- Professional line icons.
+
+
+Avoid:
+- Childish illustrations.
+- Bright yellow background blocks.
+- Excessive rounded cards.
+- Glowing effects.
+- Heavy shadows.
+- Glassmorphism.
+- Unnecessary decorative shapes.
+- Generic AI website-template styling.
+
+
+Gold is reserved for primary calls to action and small highlights.
+
+
+---
+
+
+# 2. HEADER AND NAVIGATION
+
+
+Preserve the existing UBO shield logo and university name.
+
+
+Preserve the existing navigation structure.
+
+
+The top contact bar must display:
+
+
+Phone icon: +2349069710687
+
+
+Desktop:
+- Contact information on the left.
+- Website search field on the right.
+
+
+Main navigation:
+- Home
+- Freshers' Guide
+- Fees and Dues
+- Student Handbook
+- Calendar
+- Projects and SIWES
+- Help and Suggestions
+
+
+Under Help and Suggestions, include a Student Services subsection containing:
+- University Library
+- Centre for Entrepreneurship Development
+
+
+Both links must open their respective pages.
+
+
+Use the existing hamburger menu on phones.
+
+
+### Header positioning
+
+
+Correct the mobile header overlap permanently.
+
+
+Use position: sticky; top: 0.
+
+
+Do not use position: fixed.
+
+
+The header must occupy its natural layout space.
+
+
+Add appropriate scroll-padding-top to the HTML element.
+
+
+Remove negative hero margins and any CSS causing the hero heading to disappear behind the header.
+
+
+The header must work in normal mobile mode and Chrome Desktop Site mode.
+
+
+---
+
+
+# 3. HOMEPAGE HERO
+
+
+Match the attached UI image.
+
+
+Use the existing campus-and-students photograph as the background.
+
+
+Do not generate another photograph.
+
+
+Desktop:
+- Full-width hero.
+- Text positioned on the left.
+- Campus building and students visible on the right.
+- Thick cobalt/deep-blue overlay on the text side.
+- Smooth horizontal fade toward the photograph.
+
+
+Use this overlay:
+
+
+linear-gradient(
+90deg,
+rgba(7,42,122,0.97) 0%,
+rgba(7,42,122,0.94) 45%,
+rgba(7,42,122,0.55) 65%,
+rgba(7,42,122,0) 90%
+)
+
+
+Phone:
+- Text area occupies the top portion on a solid deep-blue background.
+- Photograph occupies the lower portion.
+- Fade vertically into the photograph.
+- Never allow students' faces to appear behind the heading.
+
+
+Heading:
+
+
+"Verified Information for Every Student"
+
+
+Use Arial Black, bold, white.
+
+
+Supporting text:
+
+
+"Find official university announcements, academic information, clearance requirements, fee guidance and more."
+
+
+Add a white search field with the placeholder:
+
+
+"Search for news, memos or information..."
+
+
+Add a cobalt-compatible gold Search button.
+
+
+Below the search field, display three rectangular outlined shortcuts:
+- Freshers' Guide
+- Fees and Dues
+- Academic Calendar
+
+
+Use white borders, four-pixel radius and no pill styling.
+
+
+Hero CTA:
+
+
+"Want to suggest an improvement to the university? Send us your proposal."
+
+
+Make the link open the Suggest Something form.
+
+
+The hero must grow according to its content. Never use a fixed height that clips the heading.
+
+
+---
+
+
+# 4. FIND WHAT YOU NEED
+
+
+Reproduce the information-card grid in the attached UI image.
+
+
+Use the final card order below:
+
+
+1. Freshers' Guide
+   Admission requirements, campus guide and clearance.
+
+
+2. Student Handbook
+   Conduct, regulations and student policies.
+
+
+3. My CGPA
+   Calculate your overall CGPA session by session.
+
+
+4. Change of Course
+   Eligibility, requirements and restricted programmes.
+
+
+5. Projects and SIWES
+   Final-year projects and industrial training.
+
+
+6. Library
+   Reading library and free e-library on the main campus.
+
+
+7. Centre for Entrepreneurship Development
+   Training and business skills.
+
+
+8. Fees and Dues
+   School fees, faculty dues and departmental dues.
+
+
+9. Academic Calendar
+   Registration, lectures, examinations and results.
+
+
+10. Questions and Answers
+    Quick answers to common student questions.
+
+
+Layout:
+- Desktop: five cards per row.
+- Phone: two cards per row.
+- Tablet: adapt naturally to available width.
+
+
+All ten cards must appear.
+
+
+Each card must:
+- Have a white background.
+- Have a thin border.
+- Have a six-pixel radius.
+- Use a consistent thin-line blue icon.
+- Have a readable title.
+- Have a description with adequate font size.
+- Grow naturally with its content.
+- Open the correct page when clicked.
+
+
+Do not use filled coloured circles behind icons.
+
+
+---
+
+
+# 5. NEWS AND MEMOS
+
+
+Keep the existing three news stories, headlines, categories and dates unchanged.
+
+
+Use red #C8102E exclusively for the News section.
+
+
+Preserve the three-column desktop news layout.
+
+
+Keep the existing memo content and PDF functionality.
+
+
+### Memo panel
+
+
+Position the memo panel beside the news and university information sections, following the attached UI image.
+
+
+Use the heading:
+
+
+"Get the Latest Memos"
+
+
+Supporting text:
+
+
+"Read and download the latest official circulars from the Registrar's Office."
+
+
+The memo preview must:
+- Be compact.
+- Display the supplied university logo.
+- Show the official Registrar's Office letterhead.
+- Rotate between the existing three memos.
+- Fade smoothly between memos.
+- Pause on hover and touch.
+- Respect reduced-motion preferences.
+- Have three navigation dots.
+- Include Download PDF.
+- Include View All Memos.
+
+
+Do not enlarge the memo preview excessively.
+
+
+Maintain its original A4 document proportions.
+
+
+---
+
+
+# 6. WHY THIS WEBSITE WAS CREATED
+
+
+Keep this panel beside the memo panel on desktop.
+
+
+Use the attached design's layout and proportions.
+
+
+Heading:
+
+
+"Why This Website Was Created"
+
+
+Use this copy:
+
+
+"Every student deserves a clear, reliable place to find out what is happening in the university. This website brings official announcements, requirements, regulations and guidance together in one trusted space, so students do not have to depend on rumours or half-true messages.
+
+
+It also gives every student a voice. Through the suggestion form, students can share ideas, raise concerns and help shape a better university. We invite new students, returning students and applicants to explore the University of Boji-Boji Owa, Ika, and discover a community committed to academic excellence, integrity and service."
+
+
+Use two paragraphs.
+
+
+Do not convert this section into a checklist or bullet list.
+
+
+---
+
+
+# 7. SUGGEST SOMETHING
+
+
+Preserve the existing Suggest Something functionality.
+
+
+Use:
+- A clear section heading.
+- A short explanation.
+- A prominent gold CTA button.
+- A professional suggestion form.
+
+
+Button:
+
+
+"Click Here to Send Your Proposal"
+
+
+Form fields:
+- Name
+- Faculty
+- Department
+- Your Proposal
+
+
+Department must depend on the selected faculty.
+
+
+Use the existing GOOGLE_FORM_URL variable.
+
+
+If the variable is empty, display:
+
+
+"Suggestion submission is not yet connected."
+
+
+Never show a false success message.
+
+
+Do not invent a successful submission when no submission has occurred.
+
+
+---
+
+
+# 8. UNIVERSITY LIBRARY PAGE
+
+
+Create a fully functional University Library information page.
+
+
+Page title:
+
+
+"University Library"
+
+
+Opening:
+
+
+"The University Library serves students with a reading library and an e-library, both in one building on the Abgor-Nta main campus."
+
+
+Sections:
+
+
+LOCATION
+
+
+"The Library is located on the Abgor-Nta main campus. [INSERT BUILDING NAME AND DIRECTIONS]. Students on the Abavo and Owanta campuses are encouraged to visit the main campus library."
+
+
+READING LIBRARY
+
+
+Explain that the physical library provides:
+- Books.
+- Textbooks.
+- Journals.
+- Quiet study space.
+
+
+Access requirements:
+- Valid library card.
+- Student identity card.
+
+
+Explain that students obtain a library card by paying the library charge through the approved payment process and presenting the receipt at the library for registration.
+
+
+Display:
+
+
+"Confirm the current charge on the official fee schedule."
+
+
+E-LIBRARY
+
+
+Explain that the e-library is located in the same building and is free for students.
+
+
+Services:
+- Online research.
+- Journals and databases.
+- Online assignments.
+- Project research.
+
+
+Students should bring their student ID card.
+
+
+RULES AND TIPS
+
+
+Include:
+- Maintain silence.
+- No food in reading areas.
+- Handle books carefully.
+- Follow borrowing and return procedures.
+- Photocopying where available.
+
+
+OPENING HOURS
+
+
+[INSERT OFFICIAL HOURS]
+
+
+### Library page visual layout
+
+
+Use a professional two-column layout on desktop.
+
+
+Reading Library and E-Library must appear side by side.
+
+
+On phones, stack the cards vertically.
+
+
+Use the uploaded assets:
+- library-building.jpg
+- reading-hall.jpg
+- e-library.jpg
+
+
+If any image is missing, show a calm light-blue panel with a thin blue book icon.
+
+
+Do not generate or substitute photographs.
+
+
+End with:
+
+
+"Need help?"
+
+
+Phone: +2349069710687
+
+
+---
+
+
+# 9. CENTRE FOR ENTREPRENEURSHIP DEVELOPMENT PAGE
+
+
+Create the Centre for Entrepreneurship Development page.
+
+
+Page title:
+
+
+"Centre for Entrepreneurship Development (CED)"
+
+
+Opening:
+
+
+"The CED is the university's training centre for business, entrepreneurship and practical skills. Every student takes part through structured training during their studies."
+
+
+ABOUT THE CED
+
+
+Explain the centre's role in entrepreneurship, business skills and practical skill acquisition.
+
+
+200 LEVEL — ONLINE ENTREPRENEURSHIP TRAINING
+
+
+Include:
+- Branding.
+- Storytelling for business.
+- Digital marketing basics.
+- Business idea development.
+- Pitching.
+
+
+Explain module completion and assessment.
+
+
+Add:
+
+
+"Confirm the current module list and deadlines with the CED office."
+
+
+300 LEVEL — SKILL ACQUISITION
+
+
+Explain that students select a practical skill, receive training and undergo assessment.
+
+
+Typical skills:
+- Fashion design.
+- Catering and baking.
+- Web development.
+- Graphic design.
+- Photography and video.
+- Make-up and beauty.
+
+
+Add:
+
+
+"The approved skill list for the session is available at the CED office."
+
+
+HOW TO REGISTER
+
+
+Students should:
+- Visit the CED office on their campus.
+- Bring their student identity card.
+- Confirm current training arrangements.
+
+
+WHY IT MATTERS
+
+
+Explain practical skills, certificates, self-reliance and business confidence.
+
+
+Use ced-training.jpg if available.
+
+
+If missing, use a calm light-blue panel with a thin-line lightbulb icon.
+
+
+Never generate people or photographs.
+
+
+End with:
+
+
+"Need help?"
+
+
+Phone: +2349069710687
+
+
+---
+
+
+# 10. EMAIL CONTACT
+
+
+Add a professional university email contact card to Help and Suggestions and the footer.
+
+
+Display:
+- Envelope icon.
+- Email the University.
+- info@ubo.edu.ng.
+- Email Us button.
+
+
+Button destination:
+
+
+mailto:info@ubo.edu.ng?subject=Enquiry%20from%20the%20student%20information%20website
+
+
+Keep the phone number beside it:
+
+
++2349069710687
+
+
+Use a white card, thin border and cobalt-blue icon.
+
+
+---
+
+
+# 11. FOOTER
+
+
+Follow the attached UI image.
+
+
+Keep:
+- UBO logo.
+- University name.
+- Motto.
+- Quick Links.
+- Resources.
+- Contact information.
+- Disclaimer.
+- Privacy Policy.
+- Terms of Use.
+- Accessibility.
+
+
+Under Resources, include:
+- Student Handbook.
+- Academic Calendar.
+- Library.
+- Centre for Entrepreneurship Development.
+- Contact Us.
+
+
+Contact:
++2349069710687
+info@ubo.edu.ng
+
+
+Include the Email Us button.
+
+
+Preserve the existing footer structure and gold curved accent.
+
+
+---
+
+
+# 12. INNER PAGE DESIGN SYSTEM
+
+
+All existing inner pages must use one consistent institutional design system.
+
+
+Do not redesign each page independently.
+
+
+Use:
+- Shared sticky header.
+- Consistent page-title band.
+- Breadcrumb navigation.
+- Short introductory paragraph.
+- Clean information cards.
+- Clear section headings.
+- Thin gold accent lines.
+- Professional tables where necessary.
+- Consistent page spacing.
+- Responsive two-column layouts where appropriate.
+- A clear Need Help section at the bottom.
+
+
+Maintain the existing content and functionality of:
+- Freshers' Guide.
+- Fees and Dues.
+- Student Handbook.
+- My CGPA.
+- Change of Course.
+- Academic Calendar.
+- Projects and SIWES.
+- Questions and Answers.
+- Help and Support.
+- Campuses and Departments.
+
+
+Do not invent new institutional policies or financial figures.
+
+
+---
+
+
+# 13. TECHNICAL AND RESPONSIVE REQUIREMENTS
+
+
+Use the existing technology stack and project architecture.
+
+
+Do not replace working backend integrations.
+
+
+Use reusable components and structured content data.
+
+
+Maintain working routes.
+
+
+Ensure every card and navigation link opens its correct page.
+
+
+Use responsive sizing with rem and clamp().
+
+
+Maximum content width: 1200px.
+
+
+Phone side padding: 16px.
+
+
+Text columns must have min-width: 0.
+
+
+Cards must grow naturally with content.
+
+
+No fixed card heights.
+
+
+No horizontal overflow.
+
+
+Test at:
+- 360px.
+- 390px.
+- 768px.
+- 980px.
+- 1280px.
+- 1440px.
+
+
+The complete hero heading and supporting content must remain visible.
+
+
+Pay special attention to Chrome Desktop Site mode on Android phones.
+
+
+All images must use existing uploaded assets and preserve their natural appearance.
+
+
+Never use external stock-photo URLs.
+
+
+---
+
+
+# 14. FINAL QUALITY ASSURANCE
+
+
+Before declaring completion, test the actual website.
+
+
+1. Confirm the new cobalt palette is applied throughout.
+2. Confirm no old blue colour remains.
+3. Confirm the header no longer overlaps the hero.
+4. Confirm the hero photograph and fade match the attached reference.
+5. Confirm all ten information cards are visible.
+6. Open every information card.
+7. Open the Library page from the homepage, dropdown and footer.
+8. Open the CED page from the homepage, dropdown and footer.
+9. Test the library and CED image paths.
+10. Test the email button and mailto link.
+11. Test the suggestion form and disconnected state.
+12. Test the memo carousel.
+13. Test the memo PDF downloads.
+14. Test existing clearance checklist PDF downloads.
+15. Confirm all PDFs are one-page, non-blank documents.
+16. Test the hamburger menu.
+17. Test global search.
+18. Confirm +2349069710687 appears everywhere a phone number is displayed.
+19. Confirm there is no horizontal scrolling.
+20. Confirm no overlapping text or clipped headings.
+21. Test all responsive widths.
+22. Test in Chrome Desktop Site mode on a phone.
+
+
+Fix all discovered problems before finishing.
+
+
+### FINAL REPORT
+
+
+When finished, provide:
+- Summary of completed changes.
+- List of files modified.
+- List of files added.
+- Confirmation of the pages tested.
+- Confirmation of the responsive tests.
+- Any remaining issues that genuinely require external information or configuration.
+
+
+Do not simply report that everything works without actually testing it.
+
+
+**FINAL DIRECTIVE: Use the attached new UI reference as the visual blueprint. Preserve the existing project, assets, data and working features. Implement only the specified changes, with professional attention to visual accuracy, responsive behaviour and functional reliability.**

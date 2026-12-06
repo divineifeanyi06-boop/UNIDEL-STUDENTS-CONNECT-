@@ -1,0 +1,598 @@
+﻿Edit the existing project. Do not rebuild it. Change only the items below. Do not remove existing features. Do not add anything not listed.
+
+
+Keep all existing accuracy rules: never invent university information, never invent memos, dates, fees or contacts, and keep the statement that this is an independent student information initiative proposed for UNIDEL.
+
+
+The attached mobile UI image is the visual reference for the corrected homepage. Match its layout, spacing, hierarchy and visual direction while preserving the existing application's working functionality and content.
+
+
+IMPORTANT:
+- This is a correction to the existing working project, NOT a new website build.
+- Preserve the existing project architecture, routes, components, functionality and working integrations.
+- Do not unnecessarily rewrite or replace existing code.
+- Do not remove any existing feature unless a specific instruction below explicitly requires changing its presentation.
+- Do not invent information to fill empty sections.
+- Do not delete, rename, replace or regenerate any existing image asset.
+- Make only the changes specified below.
+
+
+1. TOP INFORMATION BAR
+
+
+Remove the entire top information bar permanently.
+
+
+Delete the bar containing:
+- "UNIDEL, Agbor, Delta State, Nigeria"
+- "Student Help Centre"
+- "FAQs"
+
+
+The website must begin directly with the white university header.
+
+
+Remove the empty space previously occupied by the bar.
+
+
+Do not remove the Student Help Centre or FAQs pages and functionality. Only remove their links from this top information bar.
+
+
+2. UNIVERSITY LOGO
+
+
+Use this image as the university logo throughout the application:
+
+
+https://i.postimg.cc/fRfGd2FT/images.jpg
+
+
+Apply it to:
+- Main website header.
+- Footer.
+- Mobile navigation menu.
+- Browser tab favicon, if technically possible.
+
+
+Requirements:
+- Preserve the image's original aspect ratio.
+- Never stretch, distort or crop it.
+- Use object-fit: contain.
+- Set alt text to "University of Delta crest".
+- If the image fails to load, display the text "UNIDEL" instead of a broken image.
+
+
+Do not overwrite or delete existing image files. Update the displayed logo source without destroying existing assets.
+
+
+3. HERO SECTION
+
+
+Keep:
+- Existing deep-blue hero background.
+- Heading: "Welcome to the University of Delta (UNIDEL)".
+- Existing campus photograph.
+- "Explore Our Campuses" button.
+
+
+Remove the "Discover UNIDEL" button.
+
+
+Use this supporting text:
+
+
+"Find official university announcements, academic information, clearance requirements, fee guidance and more."
+
+
+Add a large search bar with this placeholder:
+
+
+"Search for news, memos or information..."
+
+
+Add a Search button.
+
+
+The Search button must use the existing Student Help Centre search functionality. Do not create a duplicate search system or a separate search database.
+
+
+Under the search bar, display three small text shortcuts:
+- Freshers' Guide
+- Fees and Dues
+- Academic Calendar
+
+
+Each shortcut must navigate to its existing relevant page.
+
+
+Add this call-to-action line:
+
+
+"Want to suggest an improvement to the university? Send us your proposal."
+
+
+Make "Send us your proposal" a functional link to the existing Student Welfare and Feedback form.
+
+
+Keep the hero visually balanced, readable and premium.
+
+
+The hero text must never sit underneath the sticky header.
+
+
+Use position: sticky for the header, with an appropriate z-index and correct spacing so that the hero content is never obscured.
+
+
+4. REMOVE GENERIC DECORATIVE ICONS
+
+
+Remove every generic UI icon used as decoration throughout the website.
+
+
+This includes:
+- Circled line icons on quick-access cards.
+- Gold decorative icons in Campus Life cards.
+- Icons in section headers.
+- Decorative icons inside information cards.
+- Similar generic icon illustrations.
+
+
+Replace them as follows:
+
+
+Where a relevant real photograph already exists in the uploaded assets or current project, display that photograph.
+
+
+Where no relevant photograph exists, use a text-only card containing:
+- The title.
+- A one-sentence description.
+- A clear text call to action.
+
+
+Do not use:
+- Decorative icons.
+- Emojis.
+- Placeholder graphics.
+- Generic illustrations.
+
+
+Keep only essential functional interface icons:
+- Search magnifier.
+- Hamburger menu.
+- Dropdown arrows.
+- Right-pointing arrows on links.
+
+
+Do not remove actual photographs to satisfy this instruction.
+
+
+5. PRESERVE ALL EXISTING IMAGES
+
+
+This instruction is mandatory.
+
+
+Never delete, rename, replace or regenerate any image already in the project or uploaded by me.
+
+
+This includes:
+- Hero campus photograph.
+- Campus photographs.
+- Existing university logo asset.
+- Memo image.
+- All other existing uploaded photographs.
+
+
+Keep all existing image file references.
+
+
+If an image fails to load, hide only that failed image from the rendered interface. Keep its file reference in the code.
+
+
+Do not replace existing photographs with AI-generated images.
+
+
+Do not use an AI-generated portrait as an actual university official.
+
+
+6. BACKGROUND COLOURS
+
+
+Update the backgrounds throughout the website.
+
+
+Use the following exact colour system:
+
+
+Page background:
+#E4EEFB
+
+
+Large containers and section panels:
+#EEF4FD
+
+
+Large container border:
+1px solid #C9DBF5
+
+
+Cards inside containers:
+#F7FAFF
+
+
+Card border:
+1px solid #D4E2F7
+
+
+Pure white (#FFFFFF) must only be used for:
+- Header.
+- Search fields.
+- Form inputs.
+
+
+Retain these existing colours:
+- Deep navy: #071F49.
+- Cobalt: #1764C0.
+- Institutional blue: #103B82.
+- Gold: #D6A52C.
+- Red: #C62838.
+
+
+Blue must remain the dominant visual identity.
+
+
+Avoid stark white backgrounds across the main page. Use the specified light-blue backgrounds consistently.
+
+
+7. INNER PAGE DESIGN
+
+
+Update the visual appearance of every existing inner page without changing its content or removing any functionality.
+
+
+Use the following structure.
+
+
+PAGE BANNER:
+- Deep navy gradient from #071F49 to near-black #0B1220.
+- White page title.
+- One-line page description.
+- Breadcrumb navigation.
+
+
+PAGE BODY:
+- Light-blue page background #E4EEFB.
+- Light-blue containers #EEF4FD.
+- Card backgrounds #F7FAFF.
+- Consistent borders and spacing.
+
+
+ADDITIONAL STYLING:
+- Use near-black #0B1220 for table headers and important labels.
+- Add restrained blue and gold accents.
+- Add a slim near-black strip above the footer.
+- Use clear headings.
+- Maintain comfortable spacing.
+- Keep tables readable.
+- Maintain consistent button styles.
+
+
+Do not change the information, route structure or functionality of existing inner pages.
+
+
+8. HOMEPAGE ORDER — ACADEMIC RESOURCES FIRST
+
+
+Immediately after the hero, display ONE section titled:
+
+
+"Academic Resources"
+
+
+It must be a card grid.
+
+
+Remove the current eight-card quick-access grid and replace it with these nine Academic Resources cards.
+
+
+Each card must contain a title, one-sentence description and a clear text call to action. Do not use decorative icons or placeholder graphics.
+
+
+CARD 1
+
+
+Title: Freshers' Guide
+
+
+Description: Admission, campus orientation and clearance guidance.
+
+
+CARD 2
+
+
+Title: Student Handbook
+
+
+Description: Conduct, regulations and student policies.
+
+
+CARD 3
+
+
+Title: CGPA Calculator
+
+
+Description: Work out your GPA and cumulative GPA.
+
+
+CARD 4
+
+
+Title: Change of Course
+
+
+Description: Eligibility and the process for changing programmes.
+
+
+CARD 5
+
+
+Title: Fees and Dues
+
+
+Description: School fees, faculty dues and departmental dues explained.
+
+
+CARD 6
+
+
+Title: Academic Calendar
+
+
+Description: Registration, lectures, examinations and results.
+
+
+CARD 7
+
+
+Title: Projects and SIWES
+
+
+Description: Final-year projects and industrial training guidance.
+
+
+CARD 8
+
+
+Title: Library Services
+
+
+Description: Reading library and e-library information.
+
+
+CARD 9
+
+
+Title: Centre for Entrepreneurship Development
+
+
+Description: Training and business skills.
+
+
+LAYOUT:
+- Mobile phones: two cards per row.
+- Desktop: three cards per row.
+
+
+Make sure card titles and descriptions remain readable on small screens.
+
+
+All nine cards must link to their existing relevant pages or tools.
+
+
+Below Academic Resources, arrange the homepage sections in exactly this order:
+
+
+1. Latest News and Official Memos.
+2. Explore UNIDEL.
+3. Opportunities.
+4. Vice-Chancellor Message.
+5. Footer.
+
+
+Remove the separate Academic Resources column from the existing three-column information area. Academic Resources must appear only once on the homepage.
+
+
+EXPLORE UNIDEL:
+
+
+Create text-based cards for:
+
+
+- Our Campuses.
+- Campus Life, including Student Union, Sports and Associations.
+- Student Welfare and Feedback.
+- Student Help Centre.
+
+
+Each card must have a title, one-sentence description and a functional text call to action.
+
+
+Keep the existing relevant pages and functionality.
+
+
+9. LATEST OFFICIAL MEMO BOX AND REAL PDF DOWNLOAD
+
+
+Inside the Latest News and Official Memos section, create a bordered container titled:
+
+
+"Latest Official Memo"
+
+
+Use the real uploaded image named:
+
+
+memo-0018.jpg
+
+
+Display it as the memo preview.
+
+
+Use the following memo information supplied for this project:
+
+
+Title:
+"Upward Review of Payment for Portal Reopening Beyond the Deadline"
+
+
+Reference:
+UNIDEL/REG/CIR/VOL.I/26/10/0018
+
+
+Date:
+15 October 2026
+
+
+Issuing authority:
+Office of the Registrar
+
+
+Add a gold button labelled:
+
+
+"Download PDF"
+
+
+MEMO IMAGE DISPLAY:
+- Desktop maximum width: approximately 460px.
+- Mobile: full available container width.
+- Use object-fit: contain.
+- Never stretch or crop the memo.
+- Keep the preview within its bordered container.
+- Do not make it oversized.
+
+
+PDF DOWNLOAD FUNCTIONALITY:
+
+
+The Download PDF button must generate a genuine, non-blank, one-page A4 PDF from the actual memo image.
+
+
+Use html2pdf.js or jsPDF loaded from cdnjs.
+
+
+PDF requirements:
+- A4 page size.
+- White background.
+- 10mm margins.
+- Memo image fitted proportionally inside the page.
+- No stretching.
+- No cropping.
+- File name: UNIDEL_Circular_0018.pdf.
+
+
+The PDF must download to the user's device.
+
+
+If downloading is blocked, open the generated PDF in a new browser tab.
+
+
+Do not use window.print() as the only PDF generation method.
+
+
+Ensure the implementation works on mobile browsers.
+
+
+Use only actual memo images uploaded by me. Never invent memo text or create a fake official memo.
+
+
+If memo-0018.jpg is not available in the project, do not create a replacement. Show the existing empty-state message.
+
+
+DESKTOP LAYOUT:
+- News list on the left.
+- Latest Official Memo box on the right.
+
+
+MOBILE LAYOUT:
+- News list first.
+- Memo box immediately after the news list.
+
+
+10. TYPOGRAPHY
+
+
+Keep Manrope for headings.
+
+
+Keep the current body text scale.
+
+
+Do not reduce text sizes.
+
+
+Maintain readable text, suitable line height and consistent typography throughout the website.
+
+
+Do not remove existing content or functionality while making these corrections.
+
+
+FINAL VERIFICATION CHECKLIST
+
+
+Before completing the changes, test and verify each item:
+
+
+[ ] Top information bar is completely gone.
+[ ] Website begins directly with the white header.
+[ ] Correct university logo displays everywhere.
+[ ] Logo proportions are preserved.
+[ ] Logo has the required alt text.
+[ ] Logo fallback displays UNIDEL if the image fails.
+[ ] Hero displays the correct heading.
+[ ] Hero displays the specified supporting text.
+[ ] Hero search connects to the existing Student Help Centre search.
+[ ] Freshers' Guide shortcut works.
+[ ] Fees and Dues shortcut works.
+[ ] Academic Calendar shortcut works.
+[ ] Explore Our Campuses button works.
+[ ] Proposal link opens the Student Welfare and Feedback form.
+[ ] Decorative generic icons have been removed.
+[ ] Text-only cards contain titles, descriptions and calls to action.
+[ ] Existing images have not been deleted, renamed, replaced or regenerated.
+[ ] Backgrounds follow the specified light-blue colour system.
+[ ] Every existing inner page has the specified page banner.
+[ ] Academic Resources appears immediately after the hero.
+[ ] All nine Academic Resources cards are present.
+[ ] Phone layout displays two cards per row.
+[ ] Desktop layout displays three cards per row.
+[ ] No duplicate Academic Resources column remains.
+[ ] Latest News and Official Memos section is present.
+[ ] Latest Official Memo box uses the actual uploaded memo image.
+[ ] Memo information matches the supplied details.
+[ ] Download PDF button creates a real, non-blank, one-page A4 PDF.
+[ ] PDF uses the filename UNIDEL_Circular_0018.pdf.
+[ ] PDF works on a phone.
+[ ] PDF opens in a new tab if downloading is blocked.
+[ ] If no memo image is available, the existing empty-state message is displayed.
+[ ] No broken images appear.
+[ ] No horizontal scrolling at 360px.
+[ ] No horizontal scrolling at 390px.
+[ ] No horizontal scrolling at 768px.
+[ ] No horizontal scrolling at 1280px.
+
+
+Make the corrections directly in the existing project.
+
+
+Do not rebuild the application.
+
+
+Do not remove existing features.
+
+
+Do not add unrequested sections or functionality.
+
+
+Preserve the existing working application and complete only the specified corrections.

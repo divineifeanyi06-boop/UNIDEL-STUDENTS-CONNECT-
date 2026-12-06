@@ -1,0 +1,1047 @@
+﻿# UNIVERSITY OF BOJI-BOJI OWA, IKA — EXISTING WEBSITE FINISHING INSTRUCTIONS
+
+
+## 1. NON-NEGOTIABLE INSTRUCTIONS
+
+
+Edit the existing project. Do not rebuild it. Match the attached UI images exactly. Do not generate, replace or add images; use only the uploaded assets. Change only the items below.
+
+
+You are acting as a senior front-end engineer, UI/UX designer and software quality assurance engineer.
+
+
+The existing University of Boji-Boji Owa, Ika website has already been built. Your task is to improve and finish that existing implementation.
+
+
+IMPORTANT:
+
+
+- Preserve the existing React project and its architecture.
+- Preserve the existing routing, working components and functionality.
+- Do not delete working features.
+- Do not change the university identity.
+- Do not replace the UBO shield logo.
+- Do not replace the existing campus and student photographs.
+- Do not replace the existing Vice-Chancellor portrait.
+- Do not generate AI photographs.
+- Do not introduce external image URLs.
+- Do not invent additional features.
+- Do not redesign sections that are not included in this instruction.
+
+
+The attached updated UI images are the visual design reference. Use them to understand the intended layout, visual hierarchy, proportions, spacing, colours, typography and responsive behaviour.
+
+
+The original project assets are the actual image sources.
+
+
+Where the reference images and the written instructions differ in exact wording, follow the written instructions.
+
+
+Do not introduce new content, sections or functionality outside the requirements below.
+
+
+---
+
+
+## 2. PHONE NUMBER — GLOBAL UPDATE
+
+
+Replace every existing university telephone number throughout the website with:
+
+
++2349069710687
+
+
+This applies to:
+
+
+- Top contact bar.
+- Footer.
+- Help and Support page.
+- Office directory.
+- Contact sections.
+- Any existing contact cards.
+- Any other visible telephone reference.
+
+
+Do not leave the old number anywhere.
+
+
+On desktop, the top bar must display the telephone icon and number on the left and the existing website search field on the right.
+
+
+On mobile, retain the telephone number and compact search/hamburger controls.
+
+
+Remove the location text from the top bar.
+
+
+---
+
+
+## 3. GLOBAL DESIGN SYSTEM
+
+
+Preserve the existing university branding.
+
+
+Use these exact colours:
+
+
+- Deep navy: #083B82
+- Primary blue: #1F6FD1
+- Dark blue: #052B65
+- Light blue: #EEF5FD
+- Pale blue: #DCEBFC
+- White: #FFFFFF
+- Gold: #F2B705
+- Red: #C8102E
+- Main text: #111827
+- Border: #DCE3ED
+
+
+Red must ONLY be used in the News section.
+
+
+Typography:
+
+
+- Hero heading: Arial Black, bold.
+- Other headings: Inter.
+- Body: Inter.
+- Body text on phone: 16px.
+- Body text on desktop: 18px.
+- Card descriptions: minimum 15px.
+- Phone section headings: 24px.
+- Desktop section headings: 32px.
+- Hero heading: approximately 36px on phone and 56px on desktop.
+
+
+Use the existing content container widths.
+
+
+Cards must have:
+- White backgrounds.
+- 8px corner radius.
+- 1px #DCE3ED border.
+- Restrained shadows.
+- Natural height.
+- No clipped text.
+
+
+Buttons must have:
+- Minimum 44px height.
+- 8px radius.
+- Gold for primary actions.
+- Blue for secondary actions.
+
+
+Use 8px spacing increments.
+
+
+Do not introduce glass effects, excessive gradients, glowing borders, floating decorations or unnecessary animations.
+
+
+---
+
+
+## 4. HERO SECTION
+
+
+Keep the existing hero photograph.
+
+
+Do not replace it.
+
+
+Desktop:
+- Full-width photograph.
+- Deep navy overlay.
+- Approximately 92% opacity on the left.
+- Gradually reduce the overlay towards approximately 35% on the right.
+- Keep the students and university building visible.
+
+
+Mobile:
+- Place the text in a solid deep-blue section at the top.
+- Display the existing photograph beneath the text.
+- Do not position students' faces behind the heading.
+
+
+Heading:
+
+
+"Verified Information for Every Student"
+
+
+Supporting text:
+
+
+"Find official university announcements, academic information, clearance requirements, fee guidance and more."
+
+
+Search:
+- White search input.
+- Placeholder: "Search for news, memos or information..."
+- Gold Search button.
+
+
+Three shortcut pills:
+1. Freshers' Guide
+2. Fees and Dues
+3. Academic Calendar
+
+
+Hero CTA:
+
+
+"Want to suggest an improvement to the university? Send us your proposal."
+
+
+Make this CTA clickable. It must open the suggestion form directly.
+
+
+CRITICAL RESPONSIVE REQUIREMENT:
+
+
+The hero must size itself according to its content.
+
+
+Never use a fixed hero height that clips text.
+
+
+Never use overflow:hidden on the hero text column.
+
+
+The heading must remain completely visible at:
+
+
+360px, 390px, 768px, 980px, 1280px and 1440px.
+
+
+The sticky header must never overlap the hero.
+
+
+Add appropriate top padding equal to the actual fixed-header height and scroll-margin-top to navigable sections.
+
+
+Test Chrome Desktop Site mode on an Android phone.
+
+
+---
+
+
+## 5. FIND WHAT YOU NEED
+
+
+Keep this section immediately below the hero.
+
+
+Background: #EEF5FD.
+
+
+Heading:
+
+
+"Find What You Need"
+
+
+Supporting line:
+
+
+"Choose your stage and we will guide you to the right information."
+
+
+Create eight independent cards:
+
+
+1. Freshers' Guide
+   Description: Admission requirements, campus guide and clearance.
+
+
+2. Student Handbook
+   Description: Conduct, regulations and student policies.
+
+
+3. My CGPA
+   Description: Calculate your overall CGPA session by session.
+
+
+4. Change of Course
+   Description: Eligibility, requirements and restricted programmes.
+
+
+5. Projects and SIWES
+   Description: Final-year projects and industrial training.
+
+
+6. Fees and Dues
+   Description: School fees, faculty dues and departmental dues.
+
+
+7. Academic Calendar
+   Description: Registration, lectures, examinations and results.
+
+
+8. Questions and Answers
+   Description: Quick answers to common student questions.
+
+
+Every card must have:
+- A blue circular icon.
+- A clear heading.
+- One short description.
+- A working navigation action.
+
+
+Desktop: four cards per row.
+
+
+Phone: two cards per row.
+
+
+Remove the combined Current Students card completely.
+
+
+Do not merge the individual services.
+
+
+---
+
+
+## 6. NEWS AND MEMOS
+
+
+Keep the current News design exactly as it is.
+
+
+Do not redesign the three existing news cards.
+
+
+Preserve:
+
+
+- Red LATEST label.
+- Red category labels.
+- Three text-based cards.
+- Existing headline hierarchy.
+- Existing dates.
+- Thin dividing lines.
+- Read More actions.
+
+
+The three stories must remain:
+
+
+1. Understanding Your Final-Year Project
+   Category: Academic Updates
+   Date: November 18, 2026.
+
+
+2. Industrial Training (SIWES): What Students Must Prepare
+   Category: Student Affairs
+   Date: November 17, 2026.
+
+
+3. Academic Calendar for the 2026/2027 Session Released
+   Category: Academic Calendar
+   Date: November 15, 2026.
+
+
+Do not add photographs to these cards.
+
+
+Do not change their visual identity.
+
+
+---
+
+
+## 7. MEMO PANEL AND WHY THIS WEBSITE WAS CREATED
+
+
+Replace the current memo layout with the following improved arrangement.
+
+
+DESKTOP:
+
+
+Create a two-column section.
+
+
+LEFT COLUMN — approximately 45% width.
+
+
+Heading:
+
+
+"Get the Latest Memos"
+
+
+Description:
+
+
+"Read and download the latest official circulars from the Registrar's Office."
+
+
+Display a compact memo preview.
+
+
+The preview must:
+- Show the top portion of the actual A4 memo.
+- Use the existing UBO logo.
+- Show the Registrar's Office letterhead.
+- Show the reference number.
+- Show the date.
+- Show the circular heading.
+- Have a maximum width of approximately 460px.
+- Remain contained inside its panel.
+
+
+Below the preview:
+- Three small navigation dots.
+- Gold Download PDF button.
+- View All Memos link.
+
+
+Memo carousel:
+
+
+There are three memos.
+
+
+Rotate automatically:
+- Fade in.
+- Stay visible for approximately six seconds.
+- Fade out.
+- Display the next memo.
+
+
+Add:
+- Three clickable dots.
+- Pause on hover.
+- Pause on touch interaction.
+- Respect prefers-reduced-motion.
+
+
+Do not allow the preview to become oversized.
+
+
+RIGHT COLUMN — approximately 55% width.
+
+
+Heading:
+
+
+"Why This Website Was Created"
+
+
+Use two short, readable paragraphs.
+
+
+Use this approved content:
+
+
+"Every student deserves a clear, reliable place to find out what is happening in the university. This website was created to bring official announcements, requirements, regulations and guidance together in one trusted space, so that no student has to depend on rumours or half-true messages.
+
+
+It also gives every student a voice: through the suggestion form, you can share ideas, raise concerns and help shape a better university. We invite new students, returning students and applicants to explore the University of Boji-Boji Owa, Ika, and discover a community committed to academic excellence, integrity and service."
+
+
+Do not use bullet points or checklist formatting here.
+
+
+PHONE:
+
+
+Stack the memo panel first, followed by the institutional-purpose panel.
+
+
+Preserve the approved phone visual proportions.
+
+
+---
+
+
+## 8. SUGGEST SOMETHING
+
+
+Keep a visible homepage section.
+
+
+Heading:
+
+
+"Suggest Something"
+
+
+Description:
+
+
+"Do you have an idea that could improve the university? Tell us which area needs attention and send your proposal to the university office."
+
+
+Gold button:
+
+
+"Click Here to Send Your Proposal"
+
+
+Clicking the button must open the form immediately.
+
+
+The hero CTA must open the same form.
+
+
+Form fields:
+
+
+1. Name.
+2. Faculty.
+3. Department.
+4. Your Proposal.
+5. Send.
+
+
+The Department dropdown must depend on the selected Faculty.
+
+
+Use a large text area for the proposal.
+
+
+Desktop:
+- Centred modal panel.
+
+
+Phone:
+- Full-screen form panel.
+- Easy-to-use fields.
+- Visible close control.
+- Keyboard-safe layout.
+
+
+Display this privacy note:
+
+
+"Your name helps us respond. Your message is handled by the designated office and shared only with authorised staff where necessary."
+
+
+Create exactly one editable configuration variable:
+
+
+GOOGLE_FORM_URL
+
+
+Do not duplicate the URL in multiple places.
+
+
+Submission states:
+
+
+- If the URL is empty, show: "Suggestion submission is not yet connected."
+- If submission genuinely succeeds, show a success message.
+- If submission fails, show an error message.
+- Never display a success message before a successful response.
+
+
+Do not create fake submissions.
+
+
+---
+
+
+## 9. PROJECTS AND SIWES PAGE
+
+
+Keep one merged page called:
+
+
+"Projects and SIWES"
+
+
+Provide two clear sections using tabs or anchor navigation.
+
+
+SECTION ONE: FINAL-YEAR PROJECTS
+
+
+Explain:
+
+
+- Eligibility.
+- Topic selection.
+- Supervisor allocation.
+- Project proposal.
+- Research methodology.
+- Chapter structure.
+- Referencing.
+- Draft submission.
+- Corrections.
+- Final submission.
+- Project defence.
+
+
+Explain each stage in simple academic language.
+
+
+SECTION TWO: INDUSTRIAL TRAINING (SIWES)
+
+
+Explain:
+
+
+- What SIWES means.
+- Eligible departments.
+- Industrial placement.
+- Logbook requirements.
+- Industrial supervisor.
+- University supervisor.
+- Assessment.
+- SIWES report.
+- Final submission.
+
+
+SECTION THREE: UNIVERSITY LIBRARY
+
+
+Use this exact information:
+
+
+"The University Library is located at the Abgor-Nta main campus. Students on the Abavo and Owanta campuses are encouraged to visit the main library for research materials, project resources and quiet study space."
+
+
+Opening hours:
+
+
+[INSERT OFFICIAL HOURS]
+
+
+Do not invent library hours.
+
+
+Use the existing university design system.
+
+
+---
+
+
+## 10. STUDENT HANDBOOK
+
+
+Preserve the Student Handbook page.
+
+
+It must be searchable.
+
+
+Keep the six expected-conduct entries and twelve punishable-offence entries already specified in the existing project.
+
+
+Expected Conduct:
+
+
+1. Courtesy and Respect.
+2. Dress Code.
+3. Class Attendance.
+4. Use of University Property.
+5. Student Identity Card.
+6. Respect for Lecturers and Staff.
+
+
+Punishable Offences:
+
+
+1. Examination Malpractice.
+2. Impersonation.
+3. Cultism.
+4. Plagiarism.
+5. Sexual Harassment.
+6. Bullying.
+7. Drug Possession or Use.
+8. Theft.
+9. Vandalism.
+10. Forgery of Documents.
+11. Unauthorised Protest or Disruption.
+12. Fighting.
+
+
+Each entry must include:
+- Meaning.
+- Expected behaviour or prohibited conduct.
+- Typical sanctions.
+- Responsible office.
+- Reporting channel.
+
+
+Sanctions must be proportionate and subject to applicable university regulations.
+
+
+Keep the eight-step disciplinary procedure, fair-hearing provisions and right of appeal.
+
+
+Do not invent specific fines.
+
+
+---
+
+
+## 11. MY CGPA
+
+
+Keep the earlier session-based calculator design.
+
+
+Do not introduce course-by-course calculations.
+
+
+Start with:
+
+
+"What would you like to calculate?"
+
+
+Two options:
+
+
+1. Calculate my CGPA across sessions.
+2. Calculate a single session.
+
+
+DEFAULT CALCULATOR:
+
+
+Show two session fields:
+
+
+- 100 Level CGPA.
+- 200 Level CGPA.
+
+
+Each session must have:
+- GPA input.
+- Optional total credit-units input.
+
+
+Add a + button to add:
+
+
+- 300 Level.
+- 400 Level.
+- 500 Level.
+
+
+Allow users to remove an added level.
+
+
+Calculation button:
+
+
+"Calculate My Total CGPA"
+
+
+Formula:
+
+
+Total CGPA = Sum of (Session GPA × Credit Units) / Sum of Credit Units.
+
+
+If credit units are blank, calculate the equally weighted average of the entered session GPAs and clearly explain this assumption.
+
+
+Validate GPA values.
+
+
+Do not calculate using empty or invalid inputs.
+
+
+Show the final result immediately after the user presses the calculation button.
+
+
+Display:
+
+
+"Your Current CGPA"
+
+
+Show the result prominently.
+
+
+Include:
+
+
+"This is an estimate for guidance, not an official result."
+
+
+Remove course rows, grade tables and grading configuration.
+
+
+---
+
+
+## 12. RESPONSIVE DESIGN AND LAYOUT SAFETY
+
+
+Do not change existing container widths.
+
+
+Use the following responsive behaviour:
+
+
+Below 768px:
+- Mobile navigation.
+- Two cards per row.
+- Single-column content where appropriate.
+- Full-screen suggestion form.
+- Memo panel above institutional-purpose panel.
+
+
+768px–1024px:
+- Adaptive grid.
+- Responsive navigation.
+- Hero text fully visible.
+- No clipping.
+
+
+Above 1024px:
+- Full desktop navigation.
+- Four cards per row.
+- Two-column memo and institutional-purpose section.
+
+
+Technical layout rules:
+
+
+- Use rem, percentages or clamp() for flexible sizing.
+- Cards must grow with content.
+- Never use fixed card heights that clip text.
+- Add min-width: 0 to flex and grid text columns.
+- Use box-sizing: border-box.
+- Prevent horizontal scrolling.
+- Ensure long headings wrap correctly.
+- Ensure modal panels fit phone screens.
+- Ensure dropdowns remain usable with the mobile keyboard open.
+
+
+The sticky header must never cover page content.
+
+
+Use scroll-margin-top for section navigation.
+
+
+Test at:
+
+
+360px, 390px, 768px, 980px, 1280px and 1440px.
+
+
+Specifically test Android Chrome with Desktop Site enabled at approximately 980px.
+
+
+---
+
+
+## 13. PRESERVE EXISTING MEMO PDF FUNCTIONALITY
+
+
+Keep the existing three memo records and their Download PDF functionality.
+
+
+Each memo must be exported as a real A4 PDF, not a screenshot of the carousel panel.
+
+
+Use a dedicated A4 document layout:
+
+
+- Width: 210mm.
+- Height: 297mm.
+- White background.
+- 15mm margins.
+- Times New Roman.
+- Body text 12px.
+- Line height 1.5.
+
+
+Use html2pdf.js from cdnjs, or the existing working PDF implementation.
+
+
+Configure:
+- jsPDF format: a4.
+- Orientation: portrait.
+- html2canvas scale: 2.
+- windowWidth: 794.
+- Page-break mode: avoid-all.
+
+
+The document must fit exactly one A4 page.
+
+
+If content exceeds the available page, scale the content down to fit instead of generating additional pages.
+
+
+Never use display:none on the element being captured.
+
+
+Test that every memo:
+- Exports successfully.
+- Is exactly one page.
+- Is not blank.
+- Displays the logo and letterhead.
+- Downloads as a real PDF on Android.
+- Can be opened if direct download is blocked.
+
+
+Preserve the existing memo records and dates.
+
+
+---
+
+
+## 14. GLOBAL SEARCH
+
+
+Preserve and improve the existing website search.
+
+
+Search should find relevant results across:
+- Existing pages.
+- News articles.
+- Memos.
+- Student Handbook entries.
+- Questions and Answers.
+
+
+Search results must open the correct page or content.
+
+
+Do not introduce a chatbot.
+
+
+---
+
+
+## 15. FOOTER
+
+
+Preserve the existing dark-blue and gold footer.
+
+
+Keep:
+- UBO shield logo.
+- University name.
+- Motto: Knowledge • Service • Progress.
+- Quick Links.
+- Resources.
+- Contact Us.
+- Disclaimer.
+- Privacy Policy.
+- Terms of Use.
+- Accessibility.
+
+
+Update the telephone number everywhere to:
+
+
++2349069710687
+
+
+Do not redesign the footer unnecessarily.
+
+
+---
+
+
+## 16. FINAL QUALITY ASSURANCE
+
+
+Before declaring the project complete, test everything.
+
+
+DESIGN:
+- Compare the actual implementation with the attached UI images.
+- Preserve the existing photographs and logo.
+- Check spacing and typography.
+- Check the hero overlay.
+- Check desktop and mobile layouts.
+
+
+NAVIGATION:
+- Test every navigation item.
+- Test every quick-access card.
+- Test every footer link.
+- Test the mobile hamburger menu.
+
+
+HERO:
+- Confirm the complete heading is visible.
+- Confirm the text does not overlap the fixed header.
+- Test all six screen widths.
+- Test Chrome Desktop Site mode.
+
+
+SUGGESTION FORM:
+- Test opening from the hero.
+- Test opening from the homepage button.
+- Test dependent Faculty and Department fields.
+- Test empty submission.
+- Test successful submission.
+- Test failed submission.
+- Verify that no false success message appears.
+
+
+MEMOS:
+- Test all three memo previews.
+- Test automatic rotation.
+- Test navigation dots.
+- Test pause on hover and touch.
+- Test reduced-motion behaviour.
+- Download each memo.
+- Confirm each PDF is exactly one A4 page.
+
+
+MY CGPA:
+- Test two sessions.
+- Test additional sessions.
+- Test blank credit units.
+- Test invalid GPA.
+- Test single-session calculation.
+- Verify the mathematical formula.
+
+
+RESPONSIVENESS:
+- Test 360px.
+- Test 390px.
+- Test 768px.
+- Test 980px.
+- Test 1280px.
+- Test 1440px.
+- Confirm there is no horizontal scrolling.
+
+
+ASSETS:
+- Check every existing image path.
+- Confirm the original UBO logo appears correctly.
+- Confirm the original hero photograph appears correctly.
+- Confirm all three original campus photographs appear correctly.
+- Confirm the original Vice-Chancellor portrait appears correctly.
+- Do not substitute missing images with AI-generated images.
+
+
+GLOBAL CONTACT:
+- Search the entire project for old phone numbers.
+- Confirm every visible contact number is +2349069710687.
+
+
+FINAL INSTRUCTION:
+
+
+Do not stop after changing the visual appearance.
+
+
+Make sure all existing and modified features work.
+
+
+Fix all detected errors before finishing.
+
+
+Deliver the completed, responsive, functional website within the existing project.

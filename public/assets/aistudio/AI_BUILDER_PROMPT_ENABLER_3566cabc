@@ -1,0 +1,1216 @@
+﻿# MASTER BUILD PROMPT — UNIVERSITY OF BOJI-BOJI OWA, IKA
+
+
+## 1. MANDATORY DESIGN RULES
+
+
+1. The attached UI/UX design image is the PRIMARY and ONLY visual design reference. Reproduce its layout, colours, spacing, typography, section hierarchy, card arrangements, navigation and footer as closely as possible.
+2. Do not generate, redesign, replace or substitute any photographs, people, buildings, university logos or other visual assets.
+3. Use the original uploaded UBO shield logo, campus-and-students hero photograph, three campus photographs and Vice-Chancellor portrait. These assets must remain visually authentic.
+4. If an original image asset is missing, display a plain grey box with the exact expected filename. Never generate a replacement.
+5. Do not introduce new visual styles, sections, colours, decorations or features that are not specified here or represented in the reference image.
+6. This is a real website implementation, not a static reproduction of a screenshot. Every button, link, form, calculator, search feature and navigation item must work.
+7. Do not invent university policies, fees, bank details, official dates, departments or contact information. Use editable configuration values for information that requires confirmation.
+8. Build all pages using the same visual identity and design system as the attached homepage.
+
+
+## 2. PROJECT IDENTITY
+
+
+University of Boji-Boji Owa, Ika.
+
+
+Main Campus: Abgor-Nta, Ika LGA, Delta State, Nigeria.
+
+
+Other campuses:
+- Abavo Campus.
+- Owanta Campus.
+
+
+Motto: Knowledge • Service • Progress.
+
+
+Telephone: +234 803 555 0101.
+
+
+Email: info@ubo.edu.ng.
+
+
+This is a public university information website.
+
+
+The website must NOT have:
+- Login or authentication.
+- Student portal.
+- Staff portal.
+- Registration system.
+- Chatbot.
+- Aggregate eligibility calculator.
+- Unrequested administrative dashboards.
+
+
+Do not display the words Sample, Fictional, Demo or Placeholder anywhere on the public website.
+
+
+## 3. DESIGN SYSTEM
+
+
+Follow the attached UI image.
+
+
+Colours:
+- Deep navy: #083B82.
+- Primary blue: #1F6FD1.
+- Dark text: #111827.
+- Page background: #F4F7FC.
+- Light blue: #DCEBFC.
+- Gold: #F2B705.
+- White: #FFFFFF.
+- News red: #C8102E.
+
+
+Use red ONLY for the News section accents.
+
+
+Typography:
+- Hero heading: Arial Black, bold.
+- Other headings and body: Inter or Source Sans 3.
+- Memo documents: Times New Roman.
+
+
+Desktop typography:
+- Hero: 56px.
+- Section headings: 32px.
+- Card headings: 20px.
+- Body: 18px.
+- Notes: 14px.
+
+
+Mobile typography:
+- Hero: 36px, line-height 1.15.
+- Section headings: 24px.
+- Card headings: 18px.
+- Body: 16px, line-height 1.6.
+- Notes: 14px.
+
+
+Use:
+- 8px spacing increments.
+- 8px card corner radius.
+- Thin #DCE3ED borders.
+- Restrained shadows.
+- Gold primary buttons.
+- Minimum 44px touch targets.
+- Maximum content width 1200px.
+
+
+Avoid glass effects, glowing elements, excessive gradients, oversized decorative shapes and generic AI-template styling.
+
+
+## 4. HEADER AND NAVIGATION
+
+
+Create a sticky responsive header.
+
+
+Top contact bar:
+- Location: Abgor-Nta, Ika LGA, Delta State.
+- Telephone: +234 803 555 0101.
+- Desktop: website search field.
+
+
+Main navigation:
+- UBO shield logo.
+- University of Boji-Boji Owa, Ika.
+- Knowledge • Service • Progress.
+
+
+Navigation:
+1. Home.
+2. Freshers' Guide.
+3. Fees and Dues.
+4. Student Handbook.
+5. Calendar.
+6. Projects and SIWES.
+7. Help and Suggestions.
+
+
+No Portal, Alumni or Staff links.
+
+
+Mobile:
+- Show the logo and university name.
+- Use a working hamburger menu.
+- Provide accessible search.
+- Close the menu after selecting a page.
+
+
+The sticky header must never cover content. Add sufficient top padding to account for its actual height and scroll-margin-top to page sections.
+
+
+## 5. HOMEPAGE
+
+
+Reproduce the attached homepage design.
+
+
+### SECTION 1: HERO
+
+
+Use the original uploaded hero photograph.
+
+
+Do not replace it.
+
+
+Use a deep-blue overlay on the left side to ensure text readability.
+
+
+Heading:
+
+
+"Verified Information for Every Student"
+
+
+Supporting text:
+
+
+"Find official university announcements, academic information, clearance requirements, fee guidance and more."
+
+
+Include:
+- Search input.
+- Gold Search button.
+- Freshers' Guide shortcut.
+- Fees and Dues shortcut.
+- Academic Calendar shortcut.
+
+
+Call to action:
+
+
+"Have an idea to improve the school? Send us a message."
+
+
+This CTA opens the Suggest Something form.
+
+
+The hero must grow according to its content. Never use a fixed height or hide the text column with overflow:hidden.
+
+
+The complete heading must remain visible at 360px, 390px, 768px, 980px, 1280px and 1440px.
+
+
+### SECTION 2: FIND WHAT YOU NEED
+
+
+Use six information cards:
+
+
+1. Freshers — admission, campus and clearance guidance.
+2. Current Students — handbook, CGPA and change of course.
+3. Final-Year Students — research projects and defence.
+4. SIWES — industrial training guidance.
+5. Fees and Dues — university charges and payment guidance.
+6. Academic Calendar — important academic dates.
+
+
+Add the highlighted gold Suggest an Improvement card/button.
+
+
+Each card must navigate to its correct page.
+
+
+### SECTION 3: NEWS AND MEMOS
+
+
+Preserve the exact visual presentation in the attached image.
+
+
+Use a red LATEST label and the heading News and Memos.
+
+
+Display exactly three stories:
+
+
+1. Understanding Your Final-Year Project.
+Category: Academic Updates.
+Date: November 18, 2026.
+
+
+2. Industrial Training (SIWES): What Students Must Prepare.
+Category: Student Affairs.
+Date: November 17, 2026.
+
+
+3. Academic Calendar for the 2026/2027 Session Released.
+Category: Academic Calendar.
+Date: November 15, 2026.
+
+
+Each story must have:
+- Headline.
+- Category.
+- Date.
+- Short summary.
+- Read More link.
+
+
+Create a separate article view for each story.
+
+
+The project article must explain topic selection, supervisor allocation, proposal, methodology, chapters, referencing, submission and defence.
+
+
+The SIWES article must explain eligibility, placement, logbook, supervisors, assessment and report preparation.
+
+
+### SECTION 4: MEMO PREVIEW
+
+
+Place the memo preview beside News, following the attached UI arrangement.
+
+
+Show the actual top half of the printable A4 memo, including:
+- UBO logo.
+- Office of the Registrar.
+- University name.
+- Reference number.
+- Date.
+- Circular heading.
+- Subject.
+
+
+Three memos:
+
+
+Memo 0007:
+Extension of Course Registration Deadline.
+Date: 18 November 2026.
+New closing date: 30 November 2026.
+
+
+Memo 0008:
+Commencement of Online Clearance for Newly Admitted Students.
+Date: 20 November 2026.
+Clearance opens: 25 November 2026.
+
+
+Memo 0009:
+Reminder on Appropriate Dress and Appearance on Campus.
+Date: 21 November 2026.
+
+
+Write complete, professional circulars for all three.
+
+
+Carousel behaviour:
+- Display one memo at a time.
+- Fade in, remain visible for approximately six seconds, fade out and display the next.
+- Three clickable navigation dots.
+- Pause on hover or touch.
+- Respect prefers-reduced-motion.
+- Gold Download PDF button.
+- View All Memos link.
+
+
+The full News and Memos page must show all three complete memo previews.
+
+
+### SECTION 5: SUGGEST SOMETHING
+
+
+Create a suggestion section.
+
+
+Heading: Suggest Something.
+
+
+Explanation:
+
+
+"Tell us what the school should improve, or report a concern you want the university to look at. Your message goes to the designated university office."
+
+
+Button: Send a Message.
+
+
+Open a centred modal on desktop and a full-screen form on phones.
+
+
+Fields:
+- Name.
+- Faculty.
+- Department.
+- Message.
+- Send.
+
+
+The Department field must depend on the selected Faculty.
+
+
+Create one editable configuration variable:
+
+
+GOOGLE_FORM_URL
+
+
+If the variable is empty, show:
+
+
+"Suggestion submission is not yet connected."
+
+
+Never display a successful submission message unless the external submission actually succeeds.
+
+
+Also provide the Suggest an Improvement shortcut in the hero and quick-access area.
+
+
+### SECTION 6: OUR CAMPUSES
+
+
+Use the three original uploaded campus photographs.
+
+
+Campus cards:
+- Abgor-Nta (Main Campus).
+- Abavo Campus.
+- Owanta Campus.
+
+
+Include a short introduction and clickable campus detail pages.
+
+
+Never generate or replace campus photographs.
+
+
+### SECTION 7: WHY THIS WEBSITE EXISTS
+
+
+Four information points:
+
+
+- Express Yourself.
+- Accurate Information.
+- Fewer Rumours.
+- Stay Informed.
+
+
+Give each a simple icon and short explanation.
+
+
+### SECTION 8: VICE-CHANCELLOR WELCOME
+
+
+Use the original supplied Vice-Chancellor photograph.
+
+
+Heading: A Welcome from the Vice-Chancellor.
+
+
+Text:
+
+
+"Our university remains committed to academic excellence, innovation and character development. Together, we will build a brighter future."
+
+
+Name: Prof. Emmanuel Chukwueze Nwankwo.
+
+
+Position: Vice-Chancellor.
+
+
+Do not generate another portrait.
+
+
+### SECTION 9: IMPORTANT DATES
+
+
+Create a strong blue information panel.
+
+
+Show:
+- Registration Period.
+- Lectures Commence.
+- First Semester Examinations.
+
+
+Dates must be editable through a central configuration object.
+
+
+Do not invent official dates.
+
+
+Gold button: View Academic Calendar.
+
+
+### SECTION 10: QUESTIONS AND ANSWERS
+
+
+Create a visible FAQ teaser card with a View FAQ button.
+
+
+### SECTION 11: FOOTER
+
+
+Follow the attached design.
+
+
+Include:
+- UBO logo.
+- University name.
+- Motto.
+- Quick Links.
+- Resources.
+- Contact details.
+- Disclaimer.
+- Privacy Policy.
+- Terms of Use.
+- Accessibility.
+
+
+Quick Links:
+- News and Memos.
+- Campuses and Departments.
+- Final-Year Projects.
+- Questions and Answers.
+
+
+Resources:
+- Student Handbook.
+- Academic Calendar.
+- Library.
+- Contact Us.
+
+
+Disclaimer:
+
+
+"Information published on this website is intended to guide students and applicants. Always confirm official financial and academic decisions through the appropriate university office."
+
+
+## 6. FRESHERS' GUIDE
+
+
+Create a complete Freshers' Guide page.
+
+
+Start with a welcome message introducing the university and its three campuses.
+
+
+Display three campus profile cards.
+
+
+Then show a form:
+
+
+- Full Name.
+- Faculty.
+- Department.
+- Continue.
+
+
+Department options must depend on the selected faculty.
+
+
+Use an approved, editable faculty and department dataset. Do not invent official department names or campus allocations. If authoritative information is unavailable, leave the affected records out until verified.
+
+
+After submission, show:
+
+
+"Welcome, [Student Name]"
+
+
+Display:
+- Faculty.
+- Department.
+- Assigned campus.
+- Campus directions.
+
+
+### ONLINE CLEARANCE
+
+
+Opening date: 25 November 2026.
+
+
+Closing date: 15 December 2026.
+
+
+Display these nine documents exactly once:
+
+
+1. Birth Certificate.
+2. Acceptance Letter.
+3. LGA Identification.
+4. WAEC/NECO Result.
+5. Guarantor/Referee Letter.
+6. UTME (JAMB) Result.
+7. UTME (JAMB) Admission Letter.
+8. Scratch Card.
+9. NIN.
+
+
+Give each document a short explanation.
+
+
+Include working tick boxes.
+
+
+### PHYSICAL CLEARANCE
+
+
+Display the same nine documents exactly once.
+
+
+Instructions:
+
+
+- Print FOUR copies of each document.
+- Arrange the copies in separate files or folders.
+- Submit ALL files at the Faculty Office.
+- Students must visit their Faculty Office to complete physical clearance.
+
+
+Provide:
+- Working checklist.
+- Print button.
+- Download Checklist PDF.
+
+
+The PDF must contain the actual checklist and never be blank.
+
+
+## 7. FEES AND DUES
+
+
+Create four sections.
+
+
+### School Fees
+
+
+Explain that school fees may include:
+- Registration.
+- Medical.
+- Library.
+- ICT.
+- Sports.
+- Examination.
+- Student identity card.
+- Development charges.
+- Course-specific laboratory, studio or field-work charges.
+
+
+Explain why these charges exist, who collects them, where payment is made and where the official amount can be confirmed.
+
+
+### Faculty Dues
+
+
+Explain that each faculty may set its own dues.
+
+
+Payment location: Faculty Office.
+
+
+### Departmental Dues
+
+
+Explain that each department may set its own dues.
+
+
+Payment location: Departmental Secretary.
+
+
+### Student Association Levy
+
+
+Use:
+- Faculty Students' Association.
+- Departmental Students' Association.
+
+
+Explain the purpose and where to confirm the amount.
+
+
+Never invent fee amounts, bank accounts or payment details.
+
+
+## 8. STUDENT HANDBOOK ONLINE
+
+
+Create a searchable Student Handbook Online page.
+
+
+Two groups:
+
+
+EXPECTED CONDUCT
+
+
+1. Courtesy and Respect.
+2. Dress Code.
+3. Class Attendance.
+4. Use of University Property.
+5. Student Identity Card.
+6. Respect for Lecturers and Staff.
+
+
+Dress code guidance:
+- No palm slippers or ordinary slippers.
+- Male students should wear long trousers, not shorts.
+- Female students should dress decently.
+
+
+PUNISHABLE OFFENCES
+
+
+1. Examination Malpractice.
+2. Impersonation.
+3. Cultism.
+4. Plagiarism.
+5. Sexual Harassment.
+6. Bullying.
+7. Drug Possession or Use.
+8. Theft.
+9. Vandalism.
+10. Forgery of Documents.
+11. Unauthorised Protest or Disruption.
+12. Fighting.
+
+
+Each entry must contain:
+- Explanation.
+- Typical sanction.
+- Responsible office.
+- Reporting channel.
+
+
+Use proportionate sanction descriptions such as warning, reprimand, authorised fine, suspension or disciplinary committee referral.
+
+
+End with an eight-step explanation of how disciplinary cases work.
+
+
+Include investigation, notification, fair hearing, evidence, decision, communication and right of appeal.
+
+
+Do not present general guidance as an official university regulation unless verified.
+
+
+## 9. MY CGPA
+
+
+Create a simple session-by-session calculator.
+
+
+First ask:
+
+
+"What would you like to calculate?"
+
+
+Options:
+- Calculate my CGPA across sessions.
+- Calculate a single session.
+
+
+Default flow:
+
+
+Start with:
+- 100 Level CGPA.
+- 200 Level CGPA.
+
+
+Each session has:
+- GPA.
+- Optional total credit units.
+
+
+A plus button adds:
+- 300 Level.
+- 400 Level.
+- 500 Level.
+
+
+One main button:
+
+
+"Calculate My Total CGPA"
+
+
+Formula:
+
+
+CGPA = Sum of (Session GPA × Credit Units) / Sum of Credit Units.
+
+
+If credit units are blank, average the supplied session GPAs equally and display a note explaining this assumption.
+
+
+Show:
+"Your Current CGPA"
+
+
+Validate input ranges and prevent invalid calculations.
+
+
+Disclaimer:
+
+
+"This is an estimate for guidance, not an official result."
+
+
+Do not add course rows, grading tables or grading configuration.
+
+
+## 10. CHANGE OF COURSE
+
+
+Create a clear information page.
+
+
+General eligibility:
+- 200-level students.
+- 300-level students.
+- Minimum CGPA of 3.50.
+
+
+Restricted programmes generally include:
+- Law.
+- Medicine and Surgery.
+- Nursing.
+- Pharmacy.
+- Medical Laboratory Science.
+- Dentistry.
+
+
+Present these as general restrictions subject to the university's confirmed admission and transfer policies.
+
+
+Include:
+- Eligibility requirements.
+- Application steps.
+- Required documents.
+- Departmental approval.
+- Faculty approval.
+- Registry confirmation.
+- Common reasons applications may be rejected.
+
+
+Common rejection reasons:
+- CGPA below the required minimum.
+- Programme restrictions.
+- No available capacity.
+- Missing documents.
+- Lack of departmental approval.
+- Lack of faculty approval.
+- Failure to satisfy programme requirements.
+
+
+Display:
+
+
+"Confirm eligibility with the Registry before applying."
+
+
+Do not invent application fees or deadlines.
+
+
+## 11. ACADEMIC CALENDAR
+
+
+Create:
+- Calendar list view.
+- Monthly calendar view.
+- Upcoming dates.
+- Academic event details.
+- Download and print options.
+
+
+Use editable event data.
+
+
+## 12. PROJECTS AND SIWES
+
+
+Create two clearly separated sections.
+
+
+Projects:
+- Topic selection.
+- Supervisor allocation.
+- Proposal.
+- Research methodology.
+- Chapter preparation.
+- Referencing.
+- Submission.
+- Project defence.
+
+
+SIWES:
+- Eligibility.
+- Industrial placement.
+- Logbook.
+- Workplace supervision.
+- University supervision.
+- Assessment.
+- Final report.
+
+
+## 13. NEWS AND MEMOS PAGE
+
+
+Create a searchable page.
+
+
+Show the three news articles and all three memos.
+
+
+Each memo must have a full A4 preview.
+
+
+Each memo must have an individual Download PDF button.
+
+
+## 14. QUESTIONS AND ANSWERS
+
+
+Create a dedicated FAQ page.
+
+
+Include at least 40 short questions and answers grouped under:
+
+
+1. Freshers and Clearance.
+2. Fees and Dues.
+3. Change of Course.
+4. CGPA.
+5. Student Handbook and Penalties.
+6. SIWES and Projects.
+7. Calendar and Memos.
+8. Suggestions and Help.
+
+
+Use searchable accordion components.
+
+
+The FAQ must also be accessible from the homepage and footer.
+
+
+## 15. HELP AND SUPPORT
+
+
+Create a separate Help and Support page.
+
+
+Include:
+- How to get help.
+- Which office handles which issue.
+- Searchable office directory.
+- Office hours.
+
+
+Office categories:
+- Admissions.
+- Registry.
+- Bursary.
+- Students' Affairs.
+- ICT.
+- Academic Planning.
+- SIWES.
+- Faculty Offices.
+- Departmental Offices.
+
+
+Do not invent unverified phone numbers or office addresses.
+
+
+Keep the Suggest Something form separate from this page.
+
+
+## 16. CAMPUSES AND DEPARTMENTS
+
+
+Create a dedicated page for each campus.
+
+
+Each campus page must contain:
+- Original campus photograph.
+- Campus overview.
+- Faculties.
+- Departments.
+- Administrative offices.
+- Directions.
+
+
+Use verified department and faculty records.
+
+
+## 17. INFORMATION VERIFICATION
+
+
+Every information page must display:
+
+
+"Verified by: [Responsible Office]"
+
+
+"Last updated: [Date]"
+
+
+These values must be editable in the content data.
+
+
+Do not claim that information has been officially verified when it has not.
+
+
+## 18. TECHNICAL IMPLEMENTATION
+
+
+Use React with clean, reusable components.
+
+
+Recommended architecture:
+- Shared header.
+- Shared footer.
+- Reusable navigation.
+- Reusable information cards.
+- Reusable forms.
+- Reusable modal.
+- Reusable accordion.
+- Reusable search.
+- Reusable PDF generator.
+- Centralised content data.
+
+
+Keep page content in structured JavaScript data objects rather than scattering it across components.
+
+
+Use local uploaded assets only.
+
+
+Do not use external image URLs.
+
+
+Do not generate photographs.
+
+
+## 19. REAL PDF GENERATION
+
+
+Use html2pdf.js loaded from cdnjs.
+
+
+Generate real downloadable PDF files for:
+- All three memos.
+- Clearance checklist.
+
+
+Each memo must be rendered in a dedicated A4 document element:
+
+
+- Width: 210mm.
+- Height: 297mm.
+- White background.
+- Outside the responsive page layout.
+- position:absolute.
+- left:-9999px.
+- Never use display:none.
+
+
+Memo design:
+- Times New Roman.
+- 12px body text.
+- 1.5 line spacing.
+- 15mm margins.
+- Original UBO logo.
+- Registrar letterhead.
+- Reference number.
+- Date.
+- Centred circular heading.
+- Bold subject.
+- Formal body.
+- Closing statement.
+- Blue-ink signature.
+- Printed signatory details.
+
+
+Signature:
+
+
+"Adaora N. Ekeme"
+
+
+Printed name:
+
+
+"MRS. ADAORA NWABUEZE EKEME, SENIOR ASSISTANT REGISTRAR (REGISTRAR'S OFFICE), For Registrar."
+
+
+Use these PDF options:
+
+
+- jsPDF format: a4.
+- Orientation: portrait.
+- html2canvas scale: 2.
+- useCORS: true.
+- scrollX: 0.
+- scrollY: 0.
+- windowWidth: 794.
+- pagebreak mode: avoid-all.
+- Margin: 15mm.
+
+
+Before capture:
+1. Call window.scrollTo(0,0).
+2. Wait for document fonts.
+3. Wait for all document images to load.
+4. Render the dedicated A4 element.
+
+
+If the content exceeds one page, calculate and apply a proportional scale to fit it into one A4 page.
+
+
+Every memo must export as EXACTLY ONE PAGE.
+
+
+Never allow a second page.
+
+
+Filenames:
+- UBO_Circular_0007.pdf
+- UBO_Circular_0008.pdf
+- UBO_Circular_0009.pdf
+- UBO_Clearance_Checklist.pdf
+
+
+Test that every PDF:
+- Contains actual content.
+- Is not blank.
+- Displays the logo and letterhead.
+- Fits one A4 page.
+- Downloads as a real .pdf on mobile.
+- Opens in a new tab as a fallback if downloading is blocked.
+
+
+Do not rely on window.print() alone.
+
+
+## 20. SEARCH AND FUNCTIONALITY
+
+
+Global search must find:
+- Pages.
+- News articles.
+- Memos.
+- FAQ entries.
+
+
+Show relevant results with working navigation.
+
+
+Ensure:
+- Faculty-to-department dependent dropdowns.
+- Functional Freshers' Guide.
+- Functional checklist tick boxes.
+- Working checklist PDF.
+- Working memo PDF downloads.
+- Working CGPA calculations.
+- Functional carousel controls.
+- Working hamburger menu.
+- Working suggestion submission states.
+- Functional page navigation.
+
+
+## 21. RESPONSIVENESS AND LAYOUT SAFETY
+
+
+Build mobile-first.
+
+
+Breakpoints:
+- Below 768px: mobile.
+- 768px to 1024px: tablet and compact desktop.
+- Above 1024px: desktop.
+
+
+Test at:
+360px, 390px, 768px, 980px, 1280px and 1440px.
+
+
+Requirements:
+- No horizontal overflow.
+- No clipped text.
+- No overlapping header.
+- No fixed-height hero.
+- No hidden hero text.
+- Cards must grow with their content.
+- Text columns must use min-width:0.
+- Images must preserve their aspect ratios.
+- Buttons must remain easy to tap.
+
+
+Test Chrome Desktop Site mode on an Android phone, particularly around a 980px viewport.
+
+
+## 22. FINAL QUALITY ASSURANCE
+
+
+Before declaring the website complete, test:
+
+
+1. Every navigation item.
+2. Every homepage card.
+3. Every internal link.
+4. Global search.
+5. All dependent dropdowns.
+6. Freshers' Guide form.
+7. Online clearance checklist.
+8. Physical clearance checklist.
+9. Checklist PDF download.
+10. All three memo previews.
+11. All three memo PDF downloads.
+12. One-page A4 output for every memo.
+13. Suggestion form.
+14. Submission success and failure states.
+15. CGPA calculator.
+16. Calendar.
+17. FAQ search and accordions.
+18. Carousel fade and pause behaviour.
+19. Hamburger menu.
+20. All image paths.
+21. Mobile, tablet and desktop layouts.
+22. Chrome Desktop Site mode at approximately 980px.
+
+
+Fix all errors before finishing.
+
+
+Do not simply report that everything works. Actually test the functionality.
+
+
+## FINAL INSTRUCTION
+
+
+The attached UI image determines the visual appearance of this website.
+
+
+The written specification determines the content, behaviour and functionality.
+
+
+Do not invent a different design.
+
+
+Do not replace original photographs.
+
+
+Do not add unrequested features.
+
+
+Build the actual responsive university website, preserving the supplied visual identity and making every specified feature functional.

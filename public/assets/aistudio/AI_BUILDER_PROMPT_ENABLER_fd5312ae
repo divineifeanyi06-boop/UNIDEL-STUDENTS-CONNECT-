@@ -1,0 +1,827 @@
+﻿I have attached a UI image. Use it as the exact design reference and build exactly what it shows: layout, section order, colours, container design, button style and wording. Where the current build differs from the image, the image wins. Edit the existing project; do not delete pages or rebuild everything. Do not generate, replace or remove any image. Do not add anything not listed. Never invent university information, memos, dates, fees or contacts, and keep the statement that this is an independent student information initiative proposed for UNIDEL.
+
+
+IMPORTANT EXECUTION RULE:
+This is a correction and refinement task on the EXISTING working project. Do not create a new project, replace the existing application, remove working pages, or rewrite functionality unnecessarily. First inspect the existing codebase, identify the current components, routes, styles, assets and functionality, and then make only the changes specified below.
+
+
+The attached UI image is the visual reference. Reproduce its overall appearance as closely as possible, including the layout, proportions, spacing, section sequence, card arrangement, colour relationships, typography hierarchy and visual balance. Do not retain the old design simply because it already exists. Where the current design conflicts with the attached reference, correct it.
+
+
+The detailed requirements below define exact wording, colours, behaviour and assets. Do not substitute your own interpretations.
+
+
+THE LOGO — CRITICAL
+
+
+The logo in the image is only a position marker. Use the real logo from https://i.postimg.cc/fRfGd2FT/images.jpg in the header, footer, mobile menu, browser tab icon and memo previews. Keep its proportions, alt text 'University of Delta crest', and show the text 'UNIDEL' if it fails to load. Remove any other crest.
+
+
+Use the supplied image URL as the actual image source. Do not redraw, recreate, stylise, approximate or substitute the university crest. Do not use any other shield or university logo.
+
+
+Preserve the image's natural aspect ratio using object-fit: contain. Never stretch, distort or crop the crest. If the remote image fails to load, show the text "UNIDEL" as a fallback rather than a broken-image symbol.
+
+
+If possible, use the same image as the favicon. If the browser cannot use the image directly as a favicon, use the closest supported implementation without altering the original image.
+
+
+1. TOP INFORMATION BAR
+
+
+Remove the entire top information bar permanently.
+
+
+Delete the bar containing:
+- UNIDEL, Agbor, Delta State, Nigeria
+- Student Help Centre
+- FAQs
+
+
+The first visible website element must be the white header.
+
+
+The header must contain:
+- The supplied University of Delta logo.
+- The text "University of Delta (UNIDEL), Agbor".
+- A functional search icon.
+- A functional hamburger menu.
+
+
+Keep the header clean, professional and responsive. Use position: sticky for the header. Ensure that no page content or hero text is hidden beneath it.
+
+
+2. HERO SECTION
+
+
+Create the hero exactly in the style and arrangement shown in the attached UI reference.
+
+
+Use:
+- A deep navy background (#071F49).
+- The heading: "Welcome to the University of Delta (UNIDEL)".
+- The supporting text: "Find official university announcements, academic information, clearance requirements, fee guidance and more."
+- A large search field with the placeholder: "Search for news, memos or information..."
+- A gold "Search" button.
+- Three small text shortcuts directly below the search field:
+  1. Freshers' Guide
+  2. Fees and Dues
+  3. Academic Calendar
+- The call-to-action sentence: "Want to suggest an improvement to the university? Send us your proposal."
+- A gold "Explore Our Campuses" button.
+- A Nigerian university campus photograph beneath or alongside the hero content, following the attached reference.
+
+
+The search field must connect to the EXISTING Student Help Centre search functionality. Do not create a separate search engine or duplicate search feature.
+
+
+The three shortcuts must navigate to their corresponding existing pages or sections.
+
+
+The proposal link must open the existing Student Welfare and Feedback form.
+
+
+The "Explore Our Campuses" button must navigate to the existing campus information section or page.
+
+
+There must be NO "Discover UNIDEL" button.
+
+
+Keep the hero visually strong, balanced and readable on phones, tablets and desktop screens.
+
+
+3. ACADEMIC RESOURCES — FIRST SECTION AFTER THE HERO
+
+
+Immediately after the hero and campus photograph, display one section titled:
+
+
+"Academic Resources"
+
+
+Add this supporting sentence:
+
+
+"Select a resource below to get started."
+
+
+Display the following nine cards in the exact order below.
+
+
+Each card must contain:
+- Its exact title.
+- Its exact one-sentence description.
+- Its exact call-to-action wording.
+- A gold call-to-action button at the bottom of the card.
+- Consistent spacing and equal card heights within each row.
+
+
+Use two cards per row on phones and three cards per row on desktop.
+
+
+CARD 1
+Title: Freshers' Guide
+Description: Admission, orientation and clearance guidance.
+Button: Start your clearance
+
+
+CARD 2
+Title: Student Handbook
+Description: Conduct, regulations and student policies.
+Button: Know the rules
+
+
+CARD 3
+Title: CGPA Calculator
+Description: Work out your GPA and cumulative GPA.
+Button: Calculate my CGPA
+
+
+CARD 4
+Title: Change of Course
+Description: Eligibility and the process for changing programmes.
+Button: Check eligibility
+
+
+CARD 5
+Title: Fees and Dues
+Description: School fees, faculty dues and departmental dues explained.
+Button: Understand your fees
+
+
+CARD 6
+Title: Academic Calendar
+Description: Registration, lectures, examinations and results.
+Button: Never miss a date
+
+
+CARD 7
+Title: Projects and SIWES
+Description: Final-year projects and industrial training guidance.
+Button: Plan your project
+
+
+CARD 8
+Title: Library Services
+Description: Reading library and e-library information.
+Button: Explore the library
+
+
+CARD 9
+Title: Centre for Entrepreneurship Development
+Description: Training and business skills.
+Button: Build a skill today
+
+
+All nine cards must be visible as a complete section when scrolling.
+
+
+Every button must use the specified gold CTA style. Do not replace these buttons with plain text links.
+
+
+Every card must navigate to its existing corresponding page or functionality. Do not create dead buttons.
+
+
+Do not display a separate duplicate Academic Resources list elsewhere on the homepage.
+
+
+4. ONE CONSISTENT CONTAINER DESIGN FOR THE ENTIRE WEBSITE
+
+
+Create one reusable component named Panel.
+
+
+Use this component consistently for all major content containers, including:
+- Academic Resources.
+- Latest News and Official Memos.
+- The memo box.
+- Explore UNIDEL.
+- Opportunities.
+- Campus Life.
+- Forms.
+- FAQ items.
+- Tables.
+- Inner-page content blocks.
+
+
+CONTAINER DESIGN:
+
+
+- No fill colour. Containers must be transparent so the light-blue page background remains visible through them.
+- Border: 1px solid #C9DBF5.
+- Corner radius: 8px.
+- A vertical antique-gold strip, 5px wide, must run along the full height of the left edge.
+- The gold strip must align neatly with the container's rounded corners.
+- Do not add a coloured background inside the container.
+- Do not use plain white boxes.
+- Do not use heavy shadows or glow effects.
+
+
+CONTAINER HEADINGS:
+
+
+- Colour: #071F49.
+- Add a short gold underline below each main container heading.
+- Underline width: 36px.
+- Underline height: 3px.
+- Maintain consistent heading spacing and alignment.
+
+
+CARDS INSIDE CONTAINERS:
+
+
+- Transparent background; no fill colour.
+- Border: 1px solid #D4E2F7.
+- Corner radius: 8px.
+- No gold left strip on individual cards.
+- On hover, change the border to cobalt #103B82.
+- Maintain readable text contrast.
+
+
+Do not introduce a different container design for different sections. The Panel component must provide the consistent design system across the website.
+
+
+5. COLOUR SYSTEM AND CALL-TO-ACTION BUTTONS
+
+
+Use these colours consistently:
+
+
+- Page background: #E6EFFB.
+- Deep navy: #071F49.
+- Cobalt: #103B82.
+- Antique gold: #C8962E.
+- Body text on light backgrounds: #334155.
+- Headings on light backgrounds: #0F172A.
+- Text on navy backgrounds: #FFFFFF.
+- Official memo label: #C62838.
+- Container border: #C9DBF5.
+- Inner card border: #D4E2F7.
+
+
+Pure white (#FFFFFF) is permitted only for:
+- The main header.
+- Search fields.
+- Form inputs.
+
+
+Do not use pure white as the fill colour for content cards or section containers.
+
+
+EVERY CALL-TO-ACTION BUTTON MUST USE THE SAME STYLE:
+
+
+- Background: #C8962E.
+- Text: #071F49.
+- Font weight: bold.
+- Border: 1px solid #A97C20.
+- Border radius: 6px.
+- No glow.
+- No heavy shadow.
+- Clear, comfortable horizontal and vertical padding.
+
+
+This style must apply to:
+- Search.
+- Explore Our Campuses.
+- All nine Academic Resources buttons.
+- Download PDF.
+- Explore UNIDEL buttons.
+- Opportunities buttons.
+- Form submission buttons.
+- Any other existing primary call-to-action button.
+
+
+Do not allow old blue, red, white or gradient button styles to remain on primary call-to-action buttons.
+
+
+Secondary buttons, where they already exist, may remain transparent with a navy border and navy text on light backgrounds, or a white border and white text on navy backgrounds.
+
+
+Small text links may use cobalt #103B82, with an underline on hover.
+
+
+6. LATEST NEWS AND OFFICIAL MEMOS
+
+
+After Academic Resources, display the section:
+
+
+"Latest News and Official Memos"
+
+
+Follow the attached reference for the section arrangement.
+
+
+Display the existing news list and the memo box without inventing or replacing news content.
+
+
+The memo box must contain:
+
+
+Label: "Official memo"
+
+
+Title: "Upward Review of Payment for Portal Reopening Beyond the Deadline"
+
+
+Reference: UNIDEL/REG/CIR/VOL.I/26/10/0018
+
+
+Date: 15 October 2026
+
+
+Issuer: Office of the Registrar
+
+
+Show the real memo image uploaded by the user as the preview.
+
+
+The preview must:
+- Preserve the original image.
+- Maintain its aspect ratio.
+- Never stretch or crop the document.
+- Fit neatly inside the memo container.
+- Have a maximum width of approximately 460px on desktop.
+- Use the full available width on phones without overflowing.
+
+
+Add a gold button labelled:
+
+
+"Download PDF"
+
+
+REAL PDF DOWNLOAD REQUIREMENT:
+
+
+The Download PDF button must generate and download a real, non-blank, one-page A4 PDF from the uploaded memo image.
+
+
+Use html2pdf.js or jsPDF from cdnjs.
+
+
+Requirements:
+- A4 page size.
+- White PDF background.
+- 10mm margins.
+- Fit the memo image inside the printable area.
+- Preserve the image proportions.
+- Do not crop important parts of the memo.
+- File name: UNIDEL_Circular_0018.pdf.
+- The PDF must contain the actual uploaded memo image.
+- The PDF must not be blank.
+- The PDF must be one page.
+- Trigger a genuine file download on mobile devices.
+- If the download is blocked by the browser, open the generated PDF in a new tab.
+
+
+Do not use window.print() as the only PDF-generation method.
+
+
+Never invent memo wording or create a fake memo. Use only the actual memo image supplied by the user. If the uploaded memo image is unavailable, retain the existing empty-state message and do not fabricate a replacement.
+
+
+7. EXPLORE UNIDEL
+
+
+After Latest News and Official Memos, display a section titled:
+
+
+"Explore UNIDEL"
+
+
+Use text-only cards with the same consistent Panel/card design.
+
+
+Do not add decorative icons or placeholder illustrations.
+
+
+CARD 1
+Title: Our Campuses
+Description: Explore the campuses.
+Button: Explore Campuses
+
+
+CARD 2
+Title: Campus Life
+Description: Join campus life.
+Button: View Campus Life
+
+
+CARD 3
+Title: Student Welfare and Feedback
+Description: Share your concern.
+Button: Send Feedback
+
+
+CARD 4
+Title: Student Help Centre
+Description: Ask a question.
+Button: Get Help
+
+
+Each button must connect to the corresponding existing page, section or form.
+
+
+Do not create dead links or non-functional buttons.
+
+
+8. OPPORTUNITIES
+
+
+After Explore UNIDEL, display the existing Opportunities section.
+
+
+Keep it simple, professional and functional.
+
+
+Include the existing categories:
+- Scholarships.
+- Competitions and Awards.
+- Innovation and Achievements.
+
+
+Scholarships:
+Show only scholarships that have verified and available information. Each scholarship entry should display the information already available in the existing project, including the relevant eligibility information, application details, deadline and official application link where those details are verified.
+
+
+Do not invent scholarship names, application links, deadlines, eligibility requirements, contact details or funding amounts.
+
+
+Where a scholarship or competition is listed, provide the verified official application or contact destination if available.
+
+
+Where information is unavailable, show a clear message directing students to the relevant verified university or scholarship body information. Do not fabricate a contact.
+
+
+Competitions and Awards:
+Show verified opportunities and their available official information.
+
+
+Innovation and Achievements:
+Retain the existing student innovation and achievement content. Do not invent student names, awards or achievements.
+
+
+Use the same container and card design and the same gold CTA style.
+
+
+9. VICE-CHANCELLOR SECTION
+
+
+Below Opportunities, retain a prominent Vice-Chancellor message section.
+
+
+Use a solid deep navy background (#071F49), with a premium and professional layout.
+
+
+Include:
+- A portrait image area on the left.
+- A message area in the centre.
+- A campus photograph or existing university image on the right, where available.
+- A gold accent divider.
+- A gold call-to-action button if the existing section already has one.
+
+
+Use the actual Vice-Chancellor's name and portrait only if verified from the official University of Delta website or existing verified project assets.
+
+
+Do not invent a Vice-Chancellor's name, academic title, message or portrait.
+
+
+If the official name or portrait cannot be verified, use a clean portrait container with no fabricated person or name. Retain the section title "A Message from the Vice-Chancellor".
+
+
+10. PHOTOGRAPHS AND IMAGES
+
+
+Do not delete, rename, replace, regenerate or unnecessarily modify any existing uploaded image.
+
+
+Preserve:
+- The supplied university logo.
+- Existing hero campus photograph.
+- Existing campus photographs.
+- Existing memo image.
+- Other genuine user-uploaded project images.
+
+
+For photographs showing people:
+- Use Nigerian students or university staff.
+- Show a believable Nigerian university environment.
+- Use a natural documentary photography style.
+- Avoid cartoonish, stylised or plastic-looking AI imagery.
+- Do not use obviously foreign university settings.
+- Do not introduce unrelated foreign campus photographs.
+
+
+Prefer existing genuine Nigerian university photographs already uploaded to the project.
+
+
+Do not generate new images or replace existing images.
+
+
+If an image fails to load, hide only the failed image from the visible page while preserving its original file reference in the code. Do not replace it with a broken-image icon or unrelated image.
+
+
+11. NO DECORATIVE ICONS
+
+
+Remove generic decorative icons throughout the website.
+
+
+This includes:
+- Circled icons on resource cards.
+- Gold decorative icons in Campus Life cards.
+- Decorative icons in section headings.
+- Decorative icons inside content cards.
+- Emoji used as visual substitutes for icons.
+
+
+Use photographs only where genuine photographs already exist.
+
+
+Where no photograph exists, use a text-only card with its title, description and call-to-action button.
+
+
+Keep only essential functional interface icons:
+- Search magnifier.
+- Hamburger menu.
+- Dropdown arrows.
+- Right-pointing arrows on links.
+
+
+Do not replace removed decorative icons with emoji, placeholder graphics or invented illustrations.
+
+
+12. INNER PAGES
+
+
+Apply a consistent premium design to every existing inner page without deleting or changing its information or functionality.
+
+
+Every inner page must begin with a deep navy banner.
+
+
+Banner styling:
+- Deep navy #071F49.
+- A very subtle gradient toward #0B1220.
+- White page title.
+- One-line page description.
+- Breadcrumb navigation.
+
+
+The page body must use the light-blue background #E6EFFB.
+
+
+Use the reusable Panel component for content blocks, tables, FAQ items, forms and other major containers.
+
+
+Maintain:
+- Clear section headings.
+- Comfortable spacing.
+- Readable tables.
+- Consistent form styling.
+- Consistent gold primary buttons.
+- Blue and gold accents.
+- Near-black #0B1220 for table headers and important labels where appropriate.
+- A slim near-black strip above the footer.
+
+
+Do not change the actual content, information or functionality of existing inner pages.
+
+
+13. TYPOGRAPHY AND RESPONSIVENESS
+
+
+Use Manrope for headings.
+
+
+Maintain the current body text scale and do not reduce text sizes.
+
+
+Minimum sizes:
+- Body text: 16px on phones.
+- Card descriptions: 15px.
+- Card titles: 18px.
+- Nothing smaller than 14px.
+
+
+Use comfortable line height and readable spacing.
+
+
+Make the entire website responsive and usable on:
+- 360px mobile screens.
+- 390px mobile screens.
+- Tablet screens.
+- 768px screens.
+- 1280px desktop screens.
+
+
+Academic Resources must display two cards per row on phones and three per row on desktop.
+
+
+Prevent:
+- Horizontal scrolling.
+- Text clipping.
+- Overlapping content.
+- Buttons extending outside cards.
+- Images stretching.
+- Header covering page content.
+- Unreadable text.
+- Unequal card heights within the same grid row.
+
+
+Do not use fixed container heights that cut off content. Use responsive widths, rem units, clamp() and flexible layouts.
+
+
+14. ONE CENTRAL THEME FILE
+
+
+Create or update ONE central theme file containing CSS variables for all colours, typography, borders, radii, spacing and button styles.
+
+
+Use the theme variables throughout the application.
+
+
+Replace hard-coded colours and conflicting utility classes with the central theme variables wherever they affect the specified design.
+
+
+Create reusable styling for:
+- Page background.
+- Panel containers.
+- Inner cards.
+- Primary CTA buttons.
+- Secondary buttons.
+- Section headings.
+- Inner-page banners.
+- Footer.
+- Form inputs.
+- Table headers.
+
+
+Create and use the reusable Panel component for the common container design.
+
+
+After implementation, search the project code for leftover white backgrounds and old colours, including:
+- #1F6FD1
+- #083B82
+- #0B4DA2
+- #F2B705
+
+
+Also search for old button classes, old card background styles and hard-coded colours that conflict with this specification.
+
+
+Correct conflicting styles and report what was fixed.
+
+
+15. PRESERVE EXISTING FUNCTIONALITY AND ACCURACY
+
+
+Do not remove existing pages, routes, features, working forms, calculators, search functionality, navigation, or existing content.
+
+
+Keep the existing Student Help Centre and its searchable verified information.
+
+
+Keep the existing Student Welfare and Feedback functionality.
+
+
+Keep existing academic resources and their working destinations.
+
+
+Keep existing campus information and campus navigation.
+
+
+Keep the existing official memo/news functionality.
+
+
+Keep the statement that this is an independent student information initiative proposed for UNIDEL.
+
+
+Never invent:
+- University facts.
+- Faculties or departments.
+- Campus addresses.
+- Official staff names.
+- Vice-Chancellor information.
+- Memos or memo wording.
+- Dates.
+- Fees.
+- Scholarships.
+- Contacts.
+- Official links.
+- Student achievements.
+
+
+Use existing verified project information or official university information already available in the project. If a fact is not verified, do not fabricate it.
+
+
+16. FINAL TESTING AND VALIDATION
+
+
+Before declaring the work complete, test the actual application.
+
+
+TEST CHECKLIST:
+
+
+[ ] Compare the homepage at 390px with the attached UI image section by section.
+
+
+[ ] The top information bar is completely removed.
+
+
+[ ] The supplied University of Delta logo appears in the header and footer and is used wherever the logo is required.
+
+
+[ ] No other crest or shield appears anywhere.
+
+
+[ ] The hero has the correct heading, supporting text, search field, Search button, three shortcuts, proposal link and Explore Our Campuses button.
+
+
+[ ] The hero does not contain a Discover UNIDEL button.
+
+
+[ ] Academic Resources appears directly after the hero and campus photograph.
+
+
+[ ] All nine Academic Resources cards appear in the correct order.
+
+
+[ ] Every Academic Resources card has the exact description and exact gold button wording specified above.
+
+
+[ ] There is no duplicate Academic Resources list elsewhere on the homepage.
+
+
+[ ] Every major container uses the reusable transparent Panel design with a light blue-grey border, 8px radius and full-height 5px antique-gold strip on the left.
+
+
+[ ] Cards inside containers have no fill, a 1px #D4E2F7 border and an 8px radius.
+
+
+[ ] Every primary call-to-action button uses the same antique-gold style with deep navy bold text.
+
+
+[ ] No decorative icons or emoji remain.
+
+
+[ ] Only essential functional interface icons remain.
+
+
+[ ] The Latest News and Official Memos section appears in the correct position.
+
+
+[ ] The memo box displays the real uploaded memo image and the exact memo information.
+
+
+[ ] The memo preview is correctly contained and never stretched or cropped.
+
+
+[ ] Download PDF generates a real, one-page, non-blank A4 PDF named UNIDEL_Circular_0018.pdf.
+
+
+[ ] The PDF works on a phone and opens in a new tab if downloading is blocked.
+
+
+[ ] Explore UNIDEL appears after the news and memo section.
+
+
+[ ] Opportunities appears after Explore UNIDEL and does not contain fabricated scholarship or competition information.
+
+
+[ ] The Vice-Chancellor section appears below Opportunities without fabricated identity details.
+
+
+[ ] Every existing inner page uses the new navy banner and consistent content-container design.
+
+
+[ ] No broken images are visible.
+
+
+[ ] No existing uploaded image has been deleted, renamed, replaced or regenerated.
+
+
+[ ] No leftover old colours or conflicting button styles remain.
+
+
+[ ] No horizontal scrolling occurs at 360px, 390px, 768px or 1280px.
+
+
+[ ] Existing forms, navigation, search, calculators and other working features still function.
+
+
+FINAL RESPONSE:
+
+
+After completing the implementation, return:
+1. A short list of the files changed.
+2. A short summary of the corrections completed.
+3. The results of the responsive and functional tests.
+4. Any requirement that could not be completed, with a clear explanation.
+
+
+Do not claim a feature works unless you have actually tested it.

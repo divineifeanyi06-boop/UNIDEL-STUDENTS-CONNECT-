@@ -1,0 +1,783 @@
+﻿MASTER BUILD PROMPT — UNIDEL STUDENT INFORMATION & ENGAGEMENT PORTAL
+
+
+Act as a senior full-stack software engineer, university digital transformation consultant, product architect and world-class UI/UX designer. You have extensive experience building sophisticated, responsive, accessible and secure university websites.
+
+
+Your task is to BUILD a complete, functional website based on the reference image I have uploaded.
+
+
+Project name: UNIDEL Student Information & Engagement Portal
+Institution: University of Delta (UNIDEL), Agbor, Delta State, Nigeria.
+
+
+This is a public student information and engagement platform. It is NOT a replacement for the university's official website.
+
+
+1. MOST IMPORTANT DESIGN INSTRUCTION
+
+
+Use my uploaded screenshot as your primary visual reference.
+
+
+Recreate its visual direction, layout, proportions, colour balance, navigation style, hero composition, cards, academic resources, opportunities section, Vice-Chancellor section and footer.
+
+
+However, do not simply reproduce the screenshot as a static image. Turn it into a real, functional, professionally developed website.
+
+
+The result must look like a premium university digital platform designed by an experienced international web design agency.
+
+
+Do not simplify the design into a generic template.
+
+
+2. BRAND IDENTITY AND COLOUR SYSTEM
+
+
+Use a strong institutional blue identity.
+
+
+Primary colours:
+
+
+- Institutional Navy Blue: #103B82
+- Deep Navy: #071F49
+- Cobalt Blue: #1764C0
+- Light Blue: #EAF3FF
+- Very Light Blue: #F3F8FF
+- White: #FFFFFF
+- Gold: #D6A52C
+- Restrained Red: #C62838
+- Main Text: #10213D
+
+
+Blue must visually dominate the design while white and very light blue create contrast and breathing space.
+
+
+Use red sparingly for important notices, urgent announcements and selected actions. Gold should be used for subtle premium highlights.
+
+
+All inner pages must maintain the same identity. Do not make inner pages plain white, dull, grey or visually disconnected from the homepage.
+
+
+Use subtle gradients, refined borders, tasteful shadows, well-designed cards and consistent spacing.
+
+
+Avoid:
+
+
+- Excessive rounded pill-shaped buttons.
+- Oversized empty spaces.
+- Excessive gradients and glowing effects.
+- Childish illustrations.
+- Overcrowded layouts.
+- Generic dashboard templates.
+- Unnecessary animations.
+- Blurry or stretched images.
+
+
+Typography:
+
+
+- Use Manrope for headings.
+- Use a clean, highly readable sans-serif for body text.
+- Establish a strong hierarchy between headings, descriptions and supporting information.
+
+
+3. HEADER AND NAVIGATION
+
+
+Build a professional responsive header containing:
+
+
+- Actual UNIDEL logo.
+- University name.
+- Home.
+- About UNIDEL.
+- Academics.
+- Campus Life.
+- Resources.
+- Opportunities.
+- News & Updates.
+- Search.
+- Explore UNIDEL.
+
+
+Use suitable dropdown navigation for larger categories.
+
+
+On mobile, use a polished mobile navigation drawer with a working menu button.
+
+
+The header must never cover the hero content.
+
+
+Use the actual university logo. Do not recreate, distort or substitute the university crest.
+
+
+4. HOMEPAGE HERO
+
+
+Recreate the split hero design from the reference screenshot.
+
+
+Left side:
+
+
+- Deep navy background.
+- Large, elegant heading welcoming visitors to the University of Delta.
+- Short institutional introduction.
+- Strong call-to-action buttons.
+
+
+Right side:
+
+
+- High-quality photograph of an actual UNIDEL campus or university building.
+
+
+Suggested heading:
+
+
+"Welcome to the University of Delta"
+
+
+Supporting copy:
+
+
+"Your gateway to academic information, campus resources, student opportunities and university life."
+
+
+Buttons:
+
+
+- Discover UNIDEL.
+- Explore Our Campuses.
+
+
+The hero must look impressive, clean and balanced on desktop and mobile.
+
+
+5. QUICK ACCESS SECTION
+
+
+Immediately below the hero, create attractive quick-access cards for:
+
+
+1. Academic Resources.
+2. Our Campuses.
+3. Official Memos & News.
+4. Sports & Associations.
+5. Student Welfare & Feedback.
+6. Opportunities.
+7. CGPA Calculator.
+8. Student Help Centre.
+
+
+Every card must navigate to its correct working page or section.
+
+
+Do not create dead links.
+
+
+6. ACADEMIC RESOURCES — GIVE THIS PROMINENT PLACEMENT
+
+
+Academic Resources must appear prominently near the top of the homepage, close to the quick-access area.
+
+
+It must not be hidden deep down the page.
+
+
+Include functional links to:
+
+
+- Freshers' Guide.
+- Student Handbook.
+- CGPA Calculator.
+- Change of Course information.
+- Fees & Dues.
+- Academic Calendar.
+- Projects & SIWES.
+- Library Services.
+- Centre for Entrepreneurship Development (CED).
+
+
+Create a dedicated Academic Resources page with well-organised categories and clear descriptions.
+
+
+The CGPA calculator must actually calculate results based on the grading scale and course information entered by the user. Make its grading assumptions visible and configurable rather than pretending to know an unverified university grading policy.
+
+
+Do not invent official academic documents. Where a verified document is unavailable, provide an honest information notice instead of a fake download.
+
+
+7. NEWS AND OFFICIAL MEMOS
+
+
+Create one organised News & Official Updates section.
+
+
+Categories may include:
+
+
+- Official Memos.
+- Academic Updates.
+- Important Notices.
+- University Events.
+- Scholarships and Opportunities.
+
+
+Clearly distinguish official university announcements from student-submitted or independently organised events.
+
+
+Use real official announcements wherever possible.
+
+
+Each news card should have:
+
+
+- Image.
+- Category.
+- Publication date.
+- Heading.
+- Short summary.
+- Read More link.
+
+
+Create an individual article page for each announcement.
+
+
+Never fabricate university announcements, examination dates, registration deadlines, fees or academic policies.
+
+
+8. EXPLORE UNIDEL
+
+
+Build a proper university directory.
+
+
+Include the three campuses identified on the official website:
+
+
+- Main Campus, Agbor.
+- Owa Alero Campus.
+- Owa Oyibu Campus.
+
+
+Provide campus descriptions, photographs, location information and links to relevant faculties.
+
+
+Create a searchable faculty and department directory.
+
+
+Use the official academic information from:
+
+
+https://unidel.edu.ng/
+
+
+https://unidel.edu.ng/academics/
+
+
+Use the university's official faculty websites and other official university publications where available.
+
+
+Important:
+
+
+- Do not invent faculty names.
+- Do not invent departments.
+- Do not invent campus allocations.
+- Do not mix up departments and programmes.
+- Do not present outdated information as current.
+- Where information conflicts, flag it for verification.
+
+
+The directory should allow students to browse by campus, faculty and department.
+
+
+9. CAMPUS LIFE AND STUDENT ENGAGEMENT
+
+
+Create a clean Campus Life section containing:
+
+
+A. Student Union Government:
+
+
+- Executive structure.
+- Legislative/representative structure where officially confirmed.
+- Roles and responsibilities.
+- Verified leadership profiles.
+- Verified contact information.
+
+
+B. Sports:
+
+
+- Football.
+- Basketball.
+- Faculty sports registration.
+
+
+Create a working registration form with:
+
+
+- Full name.
+- Matriculation number.
+- Faculty.
+- Gender.
+- Preferred sport.
+- Playing position where relevant.
+- Contact information.
+
+
+Do not invent the sports director's contact details.
+
+
+C. Sociocultural Associations:
+Provide a section where students can discover recognised cultural associations and enquire about membership.
+
+
+D. Clubs and Societies:
+Include recognised student clubs, creative groups, innovation groups and other verified societies.
+
+
+Do not falsely describe an unverified group as an officially recognised university association.
+
+
+10. OPPORTUNITIES — KEEP IT SIMPLE AND FUNCTIONAL
+
+
+Do not turn this into an unnecessarily complicated innovation dashboard.
+
+
+Create a simple, attractive Opportunities page with three main areas:
+
+
+A. Scholarships:
+Display scholarships that are genuinely available and open for applications.
+
+
+Each scholarship should show:
+
+
+- Scholarship name.
+- Sponsoring organisation.
+- Eligibility.
+- Application deadline.
+- Application link.
+- Official contact or enquiry channel.
+- Current status: Open, Closed or Upcoming.
+
+
+Only display opportunities whose current status can be verified.
+
+
+Do not invent scholarship programmes, deadlines, eligibility requirements or application links.
+
+
+B. Competitions and Awards:
+Show verified competitions, academic contests, grants and awards that students can apply for.
+
+
+C. Innovation and Student Achievements:
+Create a simple area highlighting verified student projects, innovation initiatives and achievements.
+
+
+Provide genuine contact or official enquiry links for relevant organisations where available.
+
+
+If there are no currently verified opportunities, display a helpful message such as:
+
+
+"No verified open opportunities are currently listed. Please check again for updates."
+
+
+Do not display fake scholarship cards merely to fill the page.
+
+
+11. VICE-CHANCELLOR SECTION
+
+
+Create a premium Vice-Chancellor profile section on the homepage, positioned before the footer.
+
+
+Use the actual name published by the official university website and publications.
+
+
+The official reference identifies Professor Eric Chiedum Eboh as Vice-Chancellor.
+
+
+Do not use the incorrect name or portrait shown in the sample screenshot.
+
+
+Use an actual official portrait if available. Otherwise, create an elegant portrait container with a neutral placeholder and a clear image replacement point.
+
+
+Do not generate a fake portrait and claim it is the Vice-Chancellor.
+
+
+Include:
+
+
+- Portrait.
+- Name.
+- Official title.
+- Short verified profile.
+- Read More link to an appropriate official university source.
+
+
+12. STUDENT WELFARE AND FEEDBACK CENTRE
+
+
+Build a useful public-facing Student Welfare & Feedback Centre.
+
+
+Students should be able to select:
+
+
+- Bullying or harassment.
+- Student Union concerns.
+- Faculty-related concerns.
+- Academic difficulties.
+- Accommodation and welfare.
+- Discrimination.
+- General enquiries.
+- Other concerns.
+
+
+Provide a form with:
+
+
+- Name (optional where anonymous reporting is enabled).
+- Matriculation number (optional where appropriate).
+- Category.
+- Description.
+- Contact details (optional where appropriate).
+- Supporting file upload.
+
+
+Explain clearly how reports are handled.
+
+
+Never promise absolute confidentiality. Explain that reports should only be accessible to authorised personnel and shared where necessary to handle the concern.
+
+
+Private reports and uploaded evidence must never appear publicly.
+
+
+13. STUDENT HELP CENTRE — NO AI CHATBOT
+
+
+Do not build an AI chatbot.
+
+
+Instead, build a useful searchable Student Help Centre.
+
+
+Include a prominent search field with the wording:
+
+
+"What would you like to know?"
+
+
+Students should be able to search for:
+
+
+- Admissions.
+- Registration.
+- Fees.
+- Academic calendar.
+- CGPA.
+- Faculties.
+- Departments.
+- Campus locations.
+- Change of course.
+- SIWES.
+- Library.
+- Student Union.
+- Scholarships.
+- Sports and associations.
+- University policies.
+
+
+Use a searchable index of approved website information and FAQs.
+
+
+Implement actual client-side JavaScript search functionality.
+
+
+Show relevant answers, excerpts and links to the correct website pages.
+
+
+If no matching information exists, clearly explain that the information is unavailable and direct the student to an appropriate verified contact.
+
+
+Never invent answers.
+
+
+14. CONTACT DIRECTORY
+
+
+Create a directory that helps students identify the appropriate office or student representative.
+
+
+Organise it by:
+
+
+- University office.
+- Campus.
+- Faculty.
+- Student Union.
+- Student services.
+- Other verified support channels.
+
+
+Use only official, verified contact details.
+
+
+Never use made-up phone numbers, email addresses or WhatsApp links.
+
+
+15. FOOTER
+
+
+Recreate the professional dark navy footer in the reference image.
+
+
+Include:
+
+
+- UNIDEL logo.
+- University name.
+- Quick links.
+- Academic resources.
+- Student services.
+- Campus links.
+- Contact information.
+- Official social media links.
+- Privacy policy.
+- Terms of use.
+- Copyright information.
+
+
+Use actual verified university information.
+
+
+Do not copy fictional contact information, dates or slogans from the screenshot.
+
+
+16. RESPONSIVE DESIGN — NON-NEGOTIABLE
+
+
+The website must work exceptionally well on:
+
+
+- 320px.
+- 360px.
+- 375px.
+- 390px.
+- 414px.
+- 430px.
+- 768px.
+- 980px.
+- 1024px.
+- 1280px.
+- 1440px.
+- Large desktop screens.
+
+
+Requirements:
+
+
+- No horizontal scrolling.
+- No overlapping text.
+- No clipped buttons.
+- No broken navigation.
+- No distorted images.
+- No unreadable cards.
+- No content overflowing containers.
+- No tiny mobile text.
+- No desktop-only components that break on phones.
+
+
+On mobile, reorganise the layout intelligently rather than simply shrinking the desktop design.
+
+
+All buttons, menus, forms, search fields, tabs, dropdowns and links must be usable on touchscreens.
+
+
+17. IMAGE QUALITY REQUIREMENTS
+
+
+Image quality is extremely important.
+
+
+Never use blurry, pixelated, distorted, stretched, poorly cropped or low-resolution images.
+
+
+Use clear, high-quality images with appropriate aspect ratios.
+
+
+Prioritise:
+
+
+1. Official UNIDEL photographs.
+2. Actual university buildings and campus environments.
+3. Verified university event photographs.
+4. Professional architectural photographs where actual images are unavailable.
+
+
+Do not use artificial-looking AI-generated student faces as if they are actual UNIDEL students.
+
+
+Do not use unrelated foreign university photographs and present them as UNIDEL.
+
+
+Use suitable image dimensions, responsive image loading, object-fit: cover where appropriate, and carefully selected object positions.
+
+
+Use optimised image formats without sacrificing visible quality.
+
+
+Provide attractive fallbacks if an image cannot load.
+
+
+The university logo must remain sharp and must never be stretched.
+
+
+18. DOWNLOADABLE DOCUMENTS
+
+
+Where the website provides downloadable academic documents, use properly formatted documents.
+
+
+Default academic document formatting:
+
+
+- Times New Roman.
+- 12-point body text.
+- 1.5 line spacing.
+- Appropriate academic headings.
+- Consistent margins.
+- Professional page numbering where necessary.
+
+
+Never create fake official documents.
+
+
+19. TECHNICAL ARCHITECTURE
+
+
+Build a clean, maintainable and scalable application.
+
+
+Use a modern React and TypeScript architecture if supported by the environment.
+
+
+Separate reusable components, page layouts, content data, forms and utilities.
+
+
+Use semantic HTML, accessible controls, proper form validation, clear loading states and error handling.
+
+
+Prepare the architecture for Firebase integration.
+
+
+Future Firebase services may include:
+
+
+- Firestore for approved public content.
+- Firebase Storage for permitted document and image uploads.
+- Firebase security rules for private submissions.
+- Future administrative content management.
+
+
+However, for this first release:
+
+
+- Do not create user login.
+- Do not create student authentication.
+- Do not create an admin dashboard.
+- Do not create staff accounts.
+- Do not create password or reset-password pages.
+- Do not create a private management portal.
+
+
+This is a public website.
+
+
+Build it so Firebase can be connected later without having to redesign the entire application.
+
+
+Do not expose Firebase secrets or private credentials in frontend code.
+
+
+20. FUNCTIONALITY REQUIREMENTS
+
+
+Every visible interactive element must work.
+
+
+Test:
+
+
+- Navigation.
+- Dropdowns.
+- Search.
+- Academic resource links.
+- CGPA calculator.
+- News article links.
+- Campus directory.
+- Faculty and department browsing.
+- Scholarship application links.
+- Contact links.
+- Student forms.
+- File uploads where implemented.
+- Mobile menu.
+- Footer links.
+
+
+Never leave decorative buttons that do nothing.
+
+
+If a feature requires an external official link that has not been verified, clearly indicate that the link needs to be supplied rather than inventing one.
+
+
+21. FINAL QUALITY STANDARD
+
+
+The finished result must be:
+
+
+- Premium.
+- Professional.
+- Elegant.
+- Academically appropriate.
+- Visually sharp.
+- Mobile-first.
+- Accessible.
+- Fast.
+- Consistent.
+- Fully functional.
+
+
+Do not stop after creating only the homepage.
+
+
+Build the homepage and all the required inner pages.
+
+
+After development, perform a complete responsive and functional audit.
+
+
+Fix all errors you discover.
+
+
+The final result should look like a credible university student information platform that can be presented to the University of Delta management for consideration.
+
+
+Begin building the actual application now. Do not merely explain how you would build it.

@@ -1,0 +1,1034 @@
+﻿MASTER REDESIGN AND IMPLEMENTATION PROMPT
+
+
+UNIVERSITY OF BOJI-BOJI OWA, IKA (UBO)
+
+
+Act as a world-class university website architect, senior full-stack developer, digital product strategist and award-winning UI/UX designer with over 35 years of combined professional experience designing sophisticated university websites, student portals and institutional digital platforms.
+
+
+Your responsibility is to transform the existing University of Boji-Boji Owa website into a premium, sophisticated, highly functional and institution-ready university information platform.
+
+
+IMPORTANT: THIS IS AN EXISTING PROJECT.
+
+
+Do not discard the existing project, database, working pages, information, navigation or functionality. Audit the existing implementation first. Preserve everything that works and improve the visual experience, information architecture, responsiveness and functionality.
+
+
+The attached UI image is your primary visual reference. Study its composition, section hierarchy, spacing, cards, colours, visual balance and overall presentation.
+
+
+You may improve the reference where necessary. Do not blindly reproduce its imperfections.
+
+
+The finished website must look like a reputable, established university website rather than a generic website template.
+
+
+---
+
+
+1. OVERALL DESIGN DIRECTION
+
+
+Create a modern, sophisticated, clean, colourful and authoritative university website.
+
+
+The design should communicate:
+
+
+- Institutional credibility.
+- Academic excellence.
+- Student engagement.
+- Accessibility of information.
+- Professional administration.
+- Campus community.
+- Innovation and opportunity.
+
+
+Avoid overcrowding. Every section must have a clear purpose.
+
+
+Use generous spacing, visually interesting section backgrounds, well-designed cards, attractive navigation and consistent alignment.
+
+
+Do not make every section look the same.
+
+
+2. COLOUR SYSTEM
+
+
+Use a professionally balanced blue, white, gold and red colour system.
+
+
+Primary cobalt blue: #1247B8
+Deep institutional blue: #082B70
+Bright interaction blue: #2865D9
+Ice-blue background: #E8F1FF
+Main background: #F8FAFF
+White: #FFFFFF
+Antique gold: #D6A52A
+Refined red: #C6283D
+Dark text: #172033
+
+
+Colour application:
+
+
+- Blue establishes the university's identity.
+- White provides breathing space.
+- Light blue gives sections a subtle visual identity.
+- Gold provides elegance and premium highlights.
+- Red provides controlled visual energy.
+
+
+Use red for news labels, selected section accents, important notices and occasional highlights.
+
+
+Do not turn every heading red.
+Do not replace all gold with red.
+Do not use large aggressive red backgrounds.
+Do not make the website entirely blue.
+
+
+Use subtle blue-to-deep-blue transitions only where appropriate. No excessive gradients, glowing effects or heavy shadows.
+
+
+3. TYPOGRAPHY
+
+
+Use Manrope as the primary font throughout the website.
+
+
+Font: Manrope.
+
+
+Typography specifications:
+
+
+- Main desktop H1: 48–54px.
+- Mobile H1: 32–36px.
+- Desktop H2: 30–34px.
+- Mobile H2: 25–28px.
+- H3: 19–22px.
+- Body: 16–17px.
+- Navigation: 14–15px.
+- Supporting labels: 13–14px.
+- Footer: 14px.
+
+
+Use font weights appropriately:
+
+
+- Main headings: 700–800.
+- Section headings: 700.
+- Card headings: 650–700.
+- Body: 400–500.
+- Buttons: 600.
+
+
+Use line height of approximately 1.6 for paragraphs and 1.2 for headings.
+
+
+Maintain strong text contrast and readable paragraph widths.
+
+
+4. HEADER AND NAVIGATION
+
+
+Create a clean, premium university header.
+
+
+Retain the university logo and official name.
+
+
+Remove the separate top phone-number strip and the search bar previously positioned in that strip.
+
+
+The main header should contain:
+
+
+- University logo.
+- University of Boji-Boji Owa, Ika.
+- Motto: Knowledge • Service • Progress.
+- Main navigation.
+- Responsive mobile menu.
+
+
+Retain and organise the existing navigation categories, including:
+
+
+Home
+Freshers' Guide
+Fees and Dues
+Student Handbook
+Calendar
+Projects and SIWES
+Help and Suggestions
+
+
+The mobile menu must be functional, accessible and easy to navigate.
+
+
+Use sticky positioning only where appropriate. Never allow the header to cover page headings or content.
+
+
+5. HERO SECTION
+
+
+Design an impressive university homepage hero.
+
+
+Use the attached design for composition guidance.
+
+
+The hero should contain:
+
+
+Main heading:
+"Verified Information for Every Student"
+
+
+Supporting text:
+"Your trusted university information centre for academic updates, student services and campus opportunities."
+
+
+Include a clear, attractive call-to-action leading to the university's information and student services.
+
+
+Use a genuine, sharp photograph of the university campus as the preferred background.
+
+
+Do not place invented students or artificial-looking faces in the hero.
+
+
+If an authentic campus photograph is available, use it without distortion, excessive filtering or blur.
+
+
+The hero should have a professional deep-blue text area and a clear visual separation from the photograph.
+
+
+Do not put the Freshers' Guide, Fees and Dues, Academic Calendar or other shortcut buttons inside the hero.
+
+
+Do not put a search-for-memos bar inside the hero.
+
+
+Those resources must remain available in their appropriate homepage sections.
+
+
+6. LATEST UNIVERSITY MEMOS
+
+
+Retain the existing memo section.
+
+
+Position it immediately after the hero.
+
+
+Create an attractive institutional announcement panel with:
+
+
+- Latest circular or memo title.
+- Reference number where available.
+- Publication date.
+- Short description.
+- Download PDF button.
+- View All Memos link.
+- Previous and next controls where appropriate.
+
+
+Make the section visually prominent without overwhelming the page.
+
+
+Do not invent circulars, dates, reference numbers or documents.
+
+
+7. NEWS AND MEMOS
+
+
+Retain the existing News and Memos section.
+
+
+Do not delete it.
+
+
+Display university announcements, academic updates, student affairs, examination information and other verified institutional news.
+
+
+Use professionally designed news cards with:
+
+
+- Clear category label.
+- Headline.
+- Date.
+- Short description.
+- Read More link.
+
+
+Use red selectively for news labels and important news accents.
+
+
+Ensure each article opens its corresponding detail page.
+
+
+Do not invent news articles or publication dates.
+
+
+8. FIND WHAT YOU NEED
+
+
+THIS SECTION IS EXTREMELY IMPORTANT.
+
+
+Retain all existing student resource cards. Do not remove, rename or silently replace any of them.
+
+
+The section heading should read:
+
+
+"Find What You Need"
+
+
+Supporting text:
+"Choose your stage and we will guide you to the right information."
+
+
+Retain the following ten cards in this exact order:
+
+
+1. Freshers' Guide
+   Admission requirements, campus guide and clearance.
+
+
+2. Student Handbook
+   Conduct, regulations and student policies.
+
+
+3. My CGPA
+   Calculate your overall CGPA based on session results.
+
+
+4. Change of Course
+   Eligibility, requirements and restricted programmes.
+
+
+5. Projects and SIWES
+   Final-year projects and industrial training.
+
+
+6. Library
+   Reading library and free e-library services.
+
+
+7. Centre for Entrepreneurship Development
+   Training and business skills.
+
+
+8. Fees and Dues
+   School fees, faculty dues and departmental dues.
+
+
+9. Academic Calendar
+   Registration, lectures, examinations and important dates.
+
+
+10. Questions and Answers
+    Quick answers to common student questions.
+
+
+Desktop:
+Five cards per row.
+
+
+Tablet:
+Two or three cards depending on available width.
+
+
+Mobile:
+Two cards per row where readability permits, otherwise one card when necessary.
+
+
+Each card must have:
+
+
+- A consistent line icon.
+- Clear title.
+- Short description.
+- Carefully designed background.
+- Thin border.
+- Appropriate hover interaction.
+- Working destination.
+
+
+Use subtle variations of white, ice blue and blue-tinted surfaces. Introduce gold and red as restrained details.
+
+
+Do not make the cards tiny, overcrowded or excessively colourful.
+
+
+9. CAMPUS LIFE AND STUDENT ENGAGEMENT
+
+
+Create a new, dedicated homepage section immediately after Find What You Need.
+
+
+Section heading:
+
+
+"Campus Life & Student Engagement"
+
+
+Supporting text:
+
+
+"University life goes beyond the classroom. Discover opportunities to connect, participate, develop your talents and become part of the campus community."
+
+
+This section should introduce the following areas.
+
+
+A. Student Union Government
+
+
+Create a prominent feature card.
+
+
+Explain that the Student Union Government represents students, promotes their welfare and provides a platform for student participation.
+
+
+Create a dedicated page explaining:
+
+
+- Executive arm.
+- Legislative arm.
+- Judicial arm, where established by the university's student-government structure.
+- Responsibilities of each arm.
+- Student representation.
+- Leadership and accountability.
+- How students can contact their representatives.
+
+
+Provide a contact or submission form where students can select the appropriate student-government destination and submit their message.
+
+
+Use configurable contact routing. Do not invent executive names, telephone numbers, official positions or recipient addresses.
+
+
+B. Campus Events and Opportunities
+
+
+Create a dedicated events and opportunities area.
+
+
+Display:
+
+
+- University seminars.
+- Academic conferences.
+- Workshops.
+- Student programmes.
+- Competitions.
+- Scholarships.
+- Internship opportunities.
+- Important campus activities.
+
+
+Use a professional announcement and event-card layout.
+
+
+Each event should have a detail page with the title, description, date, venue and registration information where verified.
+
+
+Provide an option to view all events.
+
+
+Do not invent event dates or opportunities.
+
+
+C. Faculty Sports and Recreation
+
+
+Create a dedicated sports page.
+
+
+The primary sports categories should be:
+
+
+- Football.
+- Basketball.
+
+
+Additional sports can be displayed only when confirmed as available.
+
+
+Allow students to explore faculty sports participation.
+
+
+D. Football Registration
+
+
+Create a separate football registration page.
+
+
+Provide a professional explanation that students can express interest in representing their faculty or joining its football team.
+
+
+Registration form:
+
+
+- Full name.
+- Matriculation number.
+- Faculty.
+- Department.
+- Gender.
+- Preferred playing position.
+- Previous football experience, optional.
+- Phone number.
+- Additional information, optional.
+
+
+Provide a configurable submission destination for the relevant faculty sports director or captain.
+
+
+Do not assume every faculty has the same captain or contact information.
+
+
+Show a successful submission confirmation after the form is actually submitted.
+
+
+E. Basketball Registration
+
+
+Create a corresponding basketball registration page.
+
+
+Use the same student information fields, with relevant basketball positions and experience options.
+
+
+Keep football and basketball registrations separate.
+
+
+F. Sociocultural Associations
+
+
+Create a dedicated page for cultural and regional student associations.
+
+
+Include these proposed categories:
+
+
+1. Edo Association.
+2. Igbo Association.
+3. Eka Students Association.
+4. Warri and Urhobo Students Association.
+5. Isoko Students Association.
+6. Other Delta and neighbouring communities.
+
+
+These are proposed categories, not verified official registered associations. Make them editable and subject to confirmation.
+
+
+Students should be able to:
+
+
+- Explore available associations.
+- Request membership.
+- Submit their name.
+- Submit matriculation number.
+- Select their preferred association.
+- Provide their phone number.
+
+
+Membership requests should be routed to the relevant association administrator through configurable destinations.
+
+
+Provide an optional WhatsApp joining link only when an authentic group link has been supplied.
+
+
+G. Clubs and Societies
+
+
+Create a dedicated clubs and societies directory.
+
+
+Potential categories include:
+
+
+- Drama and Theatre.
+- Creative Arts and Dance.
+- Literary and Debating Society.
+- Innovation and Technology.
+- Entrepreneurship.
+- Photography and Media.
+- Music and Entertainment.
+- Academic and Professional Societies.
+
+
+Allow students to explore and request membership.
+
+
+Do not present proposed clubs as officially registered without verification.
+
+
+10. STUDENT FEEDBACK AND WELFARE CENTRE
+
+
+Create a prominent, professionally designed section.
+
+
+This must replace the ordinary suggestion-box presentation as the main student feedback experience.
+
+
+Section heading:
+
+
+"Student Feedback & Welfare Centre"
+
+
+Supporting text:
+
+
+"Your voice matters. Tell us what is affecting your university experience, request assistance or share a concern through the appropriate support channel."
+
+
+Create a dedicated page explaining what students can use the centre for:
+
+
+- Academic concerns.
+- Student welfare.
+- Accommodation concerns.
+- Campus facilities.
+- Administrative challenges.
+- Student complaints.
+- Suggestions and improvement proposals.
+- Other student support requests.
+
+
+Create a comprehensive submission form containing:
+
+
+- Full name.
+- Matriculation number, where applicable.
+- Faculty.
+- Department.
+- Contact phone number.
+- Category of concern.
+- Subject.
+- Detailed message.
+- Optional file attachment.
+
+
+Allow students to upload relevant documents or supporting evidence.
+
+
+Include an appropriate privacy notice and explain that submissions should contain genuine information.
+
+
+Provide clear submission confirmation and a reference number where the backend supports it.
+
+
+Route submissions to the designated university welfare or administrative recipient through configurable backend settings.
+
+
+Do not claim confidentiality, anonymity or official response times unless these are actually implemented and authorised.
+
+
+This must be a real working submission experience, not merely a decorative form.
+
+
+11. STUDENT OPPORTUNITIES BOARD
+
+
+Create a dedicated opportunities page.
+
+
+Include:
+
+
+- Scholarships.
+- Internships.
+- Competitions.
+- Grants.
+- Training opportunities.
+- Entrepreneurship programmes.
+- Career development opportunities.
+
+
+Use clear category filters and searchable listings.
+
+
+Each listing should have a dedicated detail page and an external application link when available.
+
+
+Only display verified opportunities.
+
+
+12. UNIVERSITY INNOVATION AND IDEA HUB
+
+
+Create a professional innovation section.
+
+
+Explain that students can share ideas, propose solutions and showcase innovative projects that could contribute to university development.
+
+
+Include:
+
+
+- Idea submission.
+- Project proposals.
+- Technology innovations.
+- Research-based ideas.
+- Entrepreneurship concepts.
+- Student-led solutions.
+
+
+Create an idea submission form with appropriate fields and optional document uploads.
+
+
+Provide an informative submission confirmation.
+
+
+13. STUDENT ACHIEVEMENTS AND EXCELLENCE
+
+
+Retain this feature and repair its navigation.
+
+
+It must be a fully functional section, not a decorative homepage card.
+
+
+The homepage card should open a dedicated Student Achievements page.
+
+
+The page should feature verified student accomplishments in:
+
+
+- Academic excellence.
+- Research and innovation.
+- Sports.
+- Competitions.
+- Entrepreneurship.
+- Creative achievements.
+- Community service.
+
+
+Each achievement should have its own detail view.
+
+
+Provide a clear way to explore achievements, read their descriptions and view supporting photographs or documents where available.
+
+
+Create a configurable achievement submission process for authorised contributors.
+
+
+Do not invent student names, photographs, awards or accomplishments.
+
+
+Make sure the homepage card, View Achievements link and individual achievement links all work.
+
+
+14. WHY THIS WEBSITE WAS CREATED
+
+
+Retain this section, but make the text shorter and more impactful.
+
+
+Suggested content:
+
+
+"Every student deserves easy access to reliable university information. This platform brings academic updates, student services, campus opportunities and important announcements together in one accessible place.
+
+
+It also gives students a voice to share ideas, raise concerns and contribute to a better university community."
+
+
+Keep the container attractive, colourful and professionally structured.
+
+
+15. UNIVERSITY CAMPUSES
+
+
+Retain the campus section.
+
+
+Display:
+
+
+- Abgor-Nta Main Campus.
+- Abavo Campus.
+- Owanta Campus.
+
+
+Use genuine, clear campus photographs where available.
+
+
+Do not invent campus photographs or alter the identity of university buildings.
+
+
+Each campus card may open a dedicated information page when verified campus information is available.
+
+
+16. VICE-CHANCELLOR'S MESSAGE
+
+
+Retain the existing Vice-Chancellor feature and its verified information.
+
+
+Place it near the end of the homepage, immediately before the footer.
+
+
+Use the existing approved portrait. Do not replace it or invent a new person.
+
+
+Create an elegant institutional message card with readable typography and appropriate spacing.
+
+
+17. FOOTER
+
+
+Create a premium institutional footer.
+
+
+Include:
+
+
+University identity:
+University of Boji-Boji Owa, Ika.
+
+
+Motto:
+Knowledge • Service • Progress.
+
+
+Quick Links:
+
+
+- Home.
+- Freshers' Guide.
+- News and Memos.
+- Student Handbook.
+- Academic Calendar.
+- Projects and SIWES.
+
+
+Student Resources:
+
+
+- Library.
+- Centre for Entrepreneurship Development.
+- Student Opportunities.
+- Student Feedback and Welfare Centre.
+- Student Achievements.
+
+
+Contact:
++2349069710687
+info@ubo.edu.ng
+Abgor-Nta, Ika LGA, Delta State.
+
+
+Include social media links only where verified.
+
+
+Include:
+Privacy Policy.
+Terms of Use.
+Accessibility.
+
+
+Keep the footer visually strong, using deep institutional blue, white typography and restrained gold and red accents.
+
+
+18. INNER PAGE DESIGN SYSTEM
+
+
+Every inner page must maintain the same premium identity as the homepage.
+
+
+Do not create plain, empty or generic inner pages.
+
+
+Use:
+
+
+- Consistent page headers.
+- Breadcrumb navigation.
+- Clear page titles.
+- Attractive section introductions.
+- Properly spaced information cards.
+- Appropriate line icons.
+- Relevant photographs where available.
+- Clear call-to-action buttons.
+- Consistent footer.
+
+
+Use a subtle ice-blue page background with white information cards and carefully selected blue, gold and red details.
+
+
+Ensure that inner pages are equally polished on mobile and desktop.
+
+
+19. IMAGE QUALITY AND PHOTOGRAPHY
+
+
+Image quality is extremely important.
+
+
+Use genuine uploaded university photographs and approved existing assets wherever available.
+
+
+Where additional imagery is needed, use only carefully selected, high-quality, realistic photography.
+
+
+Images must be:
+
+
+- Sharp.
+- High resolution.
+- Properly exposed.
+- Naturally coloured.
+- Free from compression artefacts.
+- Free from excessive sharpening.
+- Free from artificial-looking faces.
+- Properly cropped without distortion.
+
+
+Do not use blurry images.
+
+
+Do not use random stock images that misrepresent the university.
+
+
+Do not invent university buildings, official personalities or identifiable student portraits.
+
+
+Prioritise campus architecture, authentic learning environments, sporting equipment, cultural activities, university facilities and genuine student activities.
+
+
+Where no suitable photograph exists, use a sophisticated illustrated or solid-colour panel with an appropriate line icon rather than an unsuitable photograph.
+
+
+20. RESPONSIVENESS AND USER EXPERIENCE
+
+
+Optimise the entire website for:
+
+
+- 360px.
+- 390px.
+- 768px.
+- 980px.
+- 1280px.
+- 1440px.
+
+
+Ensure:
+
+
+- No horizontal scrolling.
+- No overlapping text.
+- No clipped headings.
+- No hidden navigation.
+- No undersized mobile cards.
+- No distorted images.
+- No inaccessible buttons.
+- No content hidden behind sticky headers.
+
+
+Use a consistent maximum content width of approximately 1200px with suitable responsive side padding.
+
+
+Make every interactive element genuinely functional.
+
+
+21. FUNCTIONALITY AND PROJECT PRESERVATION
+
+
+Preserve the existing backend, database, forms, content and working integrations.
+
+
+Do not rebuild the application from scratch.
+
+
+Do not delete existing student resources or academic information.
+
+
+Do not introduce login functionality.
+
+
+Do not introduce a chatbot.
+
+
+Do not replace existing working submission mechanisms without a valid technical reason.
+
+
+All forms must have real submission handling, validation, error feedback and success confirmation.
+
+
+All navigation links must lead to their correct destinations.
+
+
+All cards must be clickable where appropriate.
+
+
+All detail pages must load correctly.
+
+
+22. FINAL QUALITY ASSURANCE
+
+
+Before declaring the work complete, test:
+
+
+1. Homepage navigation.
+2. All ten Find What You Need cards.
+3. News and memo detail pages.
+4. Student Union Government page.
+5. Football and basketball registration.
+6. Sociocultural association membership requests.
+7. Clubs and societies.
+8. Student Feedback and Welfare Centre.
+9. File uploads.
+10. Student Opportunities Board.
+11. University Innovation and Idea Hub.
+12. Student Achievements and Excellence.
+13. Achievement detail navigation.
+14. Campus pages.
+15. Library and CED pages.
+16. Footer links.
+17. Mobile and desktop responsiveness.
+
+
+Check all forms, backend connections, validation, submission destinations and error handling.
+
+
+Return a final implementation report containing:
+
+
+- Files modified.
+- Files added.
+- Existing features preserved.
+- New features implemented.
+- Forms and backend connections tested.
+- Any missing official information or configuration.
+- Any functionality that still requires university approval.
+
+
+FINAL DESIGN STANDARD
+
+
+The result must feel like a premium, credible, modern Nigerian university website.
+
+
+It must be colourful without being childish, sophisticated without being dull, comprehensive without being overcrowded, and visually impressive without sacrificing readability.
+
+
+Use the attached UI reference as the starting visual direction.
+
+
+Exercise professional judgement throughout the implementation.
+
+
+Do not remove important existing content merely to simplify the layout. Organise it intelligently, give each feature the space it deserves, and make the entire platform coherent.
