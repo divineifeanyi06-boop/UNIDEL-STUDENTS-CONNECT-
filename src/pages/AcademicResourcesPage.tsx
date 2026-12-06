@@ -108,7 +108,7 @@ export const AcademicResourcesPage: React.FC<AcademicResourcesPageProps> = ({onN
             href={UNIVERSITY_CONTACT.kofaPortalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-ui text-[15px] px-4 py-2.5 min-h-[44px] unidel-btn-gold inline-flex items-center gap-2 shrink-0 whitespace-nowrap"
+            className="cta font-ui text-[15px] px-4 py-2.5 min-h-[44px] unidel-btn-gold inline-flex items-center gap-2 shrink-0 whitespace-nowrap"
           >
             <span>Open unidel.waeup.org</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -122,11 +122,11 @@ export const AcademicResourcesPage: React.FC<AcademicResourcesPageProps> = ({onN
             subtitle="Select a resource below to view verified guidance."
           />
 
-          <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4 stagger">
             {RESOURCE_MODULES.map((mod, idx) => (
               <PanelCard
                 key={mod.title}
-                className={`p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                className={`resource-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                   idx === 8 ? 'md:col-span-2' : ''
                 }`}
               >
@@ -142,7 +142,7 @@ export const AcademicResourcesPage: React.FC<AcademicResourcesPageProps> = ({onN
                 <button
                   type="button"
                   onClick={() => onNavigate(mod.route)}
-                  className="unidel-ar-btn self-start sm:self-center"
+                  className="cta unidel-ar-btn self-start sm:self-center"
                 >
                   {mod.ctaLabel}
                 </button>

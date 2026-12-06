@@ -99,7 +99,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({initialCategory, onNavigate}) =
               <button
                 type="button"
                 onClick={() => onNavigate('/help')}
-                className="unidel-btn-gold font-ui text-[14px] px-4 py-2.5 min-h-[42px] inline-flex items-center gap-1.5"
+                className="cta unidel-btn-gold font-ui text-[14px] px-4 py-2.5 min-h-[42px] inline-flex items-center gap-1.5"
               >
                 <span>Open Student Help Centre</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
@@ -142,7 +142,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({initialCategory, onNavigate}) =
                         <button
                           type="button"
                           onClick={() => onNavigate(faq.route!)}
-                          className="unidel-btn-gold font-ui text-[14px] px-4 py-2 min-h-[40px] inline-flex items-center gap-1.5"
+                          className="cta unidel-btn-gold font-ui text-[14px] px-4 py-2 min-h-[40px] inline-flex items-center gap-1.5"
                         >
                           <span>{faq.routeLabel}</span>
                           <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />

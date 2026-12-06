@@ -334,7 +334,7 @@ export const HelpPage: React.FC<HelpPageProps> = ({
                     <button
                       type="button"
                       onClick={() => onNavigate(item.route, item.param)}
-                      className="unidel-btn-gold font-ui text-[14px] px-4 py-2 min-h-[40px] inline-flex items-center gap-1"
+                      className="cta unidel-btn-gold font-ui text-[14px] px-4 py-2 min-h-[40px] inline-flex items-center gap-1"
                     >
                       <span>{item.actionLabel}</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />

@@ -1,9 +1,13 @@
-import {useCallback, useEffect, useState} from 'react';
+import {useCallback, useEffect, useRef, useState} from 'react';
+import {ArrowRight} from 'lucide-react';
 import {PageRoute} from './types/university';
+import {UNIVERSITY_CONTACT} from './data/universityData';
 import {Header} from './components/Header';
 import {Footer} from './components/Footer';
 import {SearchModal} from './components/SearchModal';
 import {SuggestionModal} from './components/SuggestionModal';
+import {NeedHelpBox, PageIntroHeader} from './components/PageHeaderAndMeta';
+import {Panel} from './components/Panel';
 import {HomePage} from './pages/HomePage';
 import {AboutPage} from './pages/AboutPage';
 import {AcademicsDirectoryPage} from './pages/AcademicsDirectoryPage';
@@ -69,53 +73,326 @@ const VALID_ROUTES: PageRoute[] = [
   '/sitemap',
 ];
 
-function parseHashRoute(): {route: PageRoute; param?: string} {
-  const hash = window.location.hash.replace(/^#/, '');
-  if (hash) {
-    const [pathPart, queryPart] = hash.split('?');
-    const route = VALID_ROUTES.includes(pathPart as PageRoute) ? (pathPart as PageRoute) : '/';
-    const params = new URLSearchParams(queryPart || '');
-    const param = params.get('item') || undefined;
-    return {route, param};
+interface ParsedLocation {
+  route: PageRoute;
+  param?: string;
+  notFound: boolean;
+  invalidPath?: string;
+}
+
+function normalizePath(raw: string): string {
+  if (!raw) return '/';
+  const trimmed = raw.replace(/\/+$/, '');
+  return trimmed === '' ? '/' : trimmed;
+}
+
+function parseLocation(): ParsedLocation {
+  const rawHash = window.location.hash;
+  // Only treat hashes beginning with "#/" as legacy hash-based routes.
+  // Plain "#section-id" hashes belong to same-page anchor links and must never redirect to Home.
+  if (rawHash.startsWith('#/')) {
+    const hashBody = rawHash.slice(1);
+    const [pathPart, queryPart] = hashBody.split('?');
+    const cleanPath = normalizePath(pathPart || '/');
+    const param = new URLSearchParams(queryPart || '').get('item') || undefined;
+    if (VALID_ROUTES.includes(cleanPath as PageRoute)) {
+      return {route: cleanPath as PageRoute, param, notFound: false};
+    }
+    return {route: '/', param: undefined, notFound: true, invalidPath: cleanPath};
   }
-  const pathname = window.location.pathname as PageRoute;
-  if (VALID_ROUTES.includes(pathname) && pathname !== '/') {
-    const params = new URLSearchParams(window.location.search);
-    const param = params.get('item') || undefined;
-    return {route: pathname, param};
+
+  const cleanPath = normalizePath(window.location.pathname);
+  const param = new URLSearchParams(window.location.search).get('item') || undefined;
+  if (VALID_ROUTES.includes(cleanPath as PageRoute)) {
+    return {route: cleanPath as PageRoute, param, notFound: false};
   }
-  return {route: '/'};
+  return {route: '/', param: undefined, notFound: true, invalidPath: cleanPath};
+}
+
+function buildRouteUrl(route: PageRoute, param?: string): string {
+  const base = route === '/' ? '/' : route;
+  return param ? `${base}?item=${encodeURIComponent(param)}` : base;
+}
+
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
+function waitForCurtainPhase(
+  el: HTMLElement | null,
+  expectedAnimName: string,
+  fallbackMs: number
+): Promise<void> {
+  return new Promise((resolve) => {
+    if (!el) {
+      window.setTimeout(resolve, fallbackMs);
+      return;
+    }
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      el.removeEventListener('animationend', onAnimEnd);
+      window.clearTimeout(timer);
+      resolve();
+    };
+    const onAnimEnd = (e: AnimationEvent) => {
+      if (e.target === el && e.animationName === expectedAnimName) {
+        finish();
+      }
+    };
+    el.addEventListener('animationend', onAnimEnd);
+    const timer = window.setTimeout(finish, fallbackMs);
+  });
 }
 
 export default function App() {
-  const initial = parseHashRoute();
+  const initial = parseLocation();
   const [currentRoute, setCurrentRoute] = useState<PageRoute>(initial.route);
   const [routeParam, setRouteParam] = useState<string | undefined>(initial.param);
+  const [notFound, setNotFound] = useState<boolean>(initial.notFound);
+  const [invalidPath, setInvalidPath] = useState<string>(initial.invalidPath || '');
+  const [transitionTick, setTransitionTick] = useState<number>(0);
+
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchInitialQuery, setSearchInitialQuery] = useState('');
   const [suggestionModalOpen, setSuggestionModalOpen] = useState(false);
 
-  const handleNavigate = useCallback((route: PageRoute, param?: string) => {
-    setCurrentRoute(route);
-    setRouteParam(param);
-    const nextHash = param ? `#${route}?item=${encodeURIComponent(param)}` : `#${route}`;
-    const targetUrl = `/${nextHash}`;
-    if (`${window.location.pathname}${window.location.hash}` !== targetUrl) {
-      window.history.pushState(null, '', targetUrl);
-    }
-    window.scrollTo({top: 0, behavior: 'smooth'});
+  const curtainRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
+  const isTransitioningRef = useRef(false);
+  const transitionIdRef = useRef(0);
+  const routeCommitResolverRef = useRef<(() => void) | null>(null);
+
+  const activeStateRef = useRef({
+    route: initial.route,
+    param: initial.param,
+    notFound: initial.notFound,
+    invalidPath: initial.invalidPath || '',
+  });
+  activeStateRef.current = {
+    route: currentRoute,
+    param: routeParam,
+    notFound,
+    invalidPath,
+  };
+
+  const clearCurtainAndProgress = useCallback(() => {
+    const curtain = curtainRef.current;
+    const progress = progressRef.current;
+    curtain?.classList.remove('is-covering', 'is-revealing');
+    progress?.classList.remove('is-running');
+    isTransitioningRef.current = false;
   }, []);
 
   useEffect(() => {
-    const onHashChange = () => {
-      const parsed = parseHashRoute();
-      setCurrentRoute(parsed.route);
-      setRouteParam(parsed.param);
-      window.scrollTo({top: 0, behavior: 'instant' as ScrollBehavior});
-    };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    if (routeCommitResolverRef.current) {
+      const resolve = routeCommitResolverRef.current;
+      routeCommitResolverRef.current = null;
+      const safety = window.setTimeout(resolve, 60);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          window.clearTimeout(safety);
+          resolve();
+        });
+      });
+    }
+  }, [transitionTick]);
+
+  // If the page loaded on an in-page section hash (e.g. /about#vc-profile), ensure it aligns cleanly
+  useEffect(() => {
+    const rawHash = window.location.hash;
+    if (rawHash && !rawHash.startsWith('#/')) {
+      const targetId = rawHash.slice(1);
+      const timer = window.setTimeout(() => {
+        document
+          .getElementById(targetId)
+          ?.scrollIntoView({behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start'});
+      }, 80);
+      return () => window.clearTimeout(timer);
+    }
   }, []);
+
+  const executeTransition = useCallback(
+    async (
+      targetRoute: PageRoute,
+      targetParam: string | undefined,
+      targetNotFound: boolean,
+      targetInvalidPath: string,
+      historyMode: 'push' | 'none'
+    ) => {
+      // Invalid route must clear curtain/progress and show Not Found page instead of silently loading Home
+      if (targetNotFound || !VALID_ROUTES.includes(targetRoute)) {
+        clearCurtainAndProgress();
+        if (historyMode === 'push') {
+          const nextUrl = targetInvalidPath || '/not-found';
+          if (`${window.location.pathname}${window.location.search}` !== nextUrl) {
+            window.history.pushState(null, '', nextUrl);
+          }
+        }
+        setNotFound(true);
+        setInvalidPath(targetInvalidPath || String(targetRoute));
+        setCurrentRoute('/');
+        setRouteParam(undefined);
+        setTransitionTick((t) => t + 1);
+        window.scrollTo({top: 0, behavior: 'auto'});
+        return;
+      }
+
+      const active = activeStateRef.current;
+      // Same route & same param click: scroll smoothly to top without locking or curtain flicker
+      if (
+        historyMode === 'push' &&
+        !active.notFound &&
+        active.route === targetRoute &&
+        active.param === targetParam
+      ) {
+        if (window.location.hash && !window.location.hash.startsWith('#/')) {
+          window.history.pushState(null, '', buildRouteUrl(targetRoute, targetParam));
+        }
+        window.scrollTo({top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth'});
+        return;
+      }
+
+      // Guard against double-clicks creating overlapping transitions
+      if (isTransitioningRef.current) {
+        return;
+      }
+
+      const nextUrl = buildRouteUrl(targetRoute, targetParam);
+
+      if (prefersReducedMotion()) {
+        clearCurtainAndProgress();
+        if (historyMode === 'push') {
+          if (`${window.location.pathname}${window.location.search}${window.location.hash}` !== nextUrl) {
+            window.history.pushState(null, '', nextUrl);
+          }
+        }
+        setNotFound(false);
+        setInvalidPath('');
+        setCurrentRoute(targetRoute);
+        setRouteParam(targetParam);
+        setTransitionTick((t) => t + 1);
+        window.scrollTo({top: 0, behavior: 'auto'});
+        return;
+      }
+
+      const myId = ++transitionIdRef.current;
+      isTransitioningRef.current = true;
+
+      const curtain = curtainRef.current;
+      const progress = progressRef.current;
+
+      try {
+        // 1. Immediately run top progress indicator
+        progress?.classList.add('is-running');
+
+        // 2. Cover screen with navy curtain
+        curtain?.classList.remove('is-revealing');
+        void curtain?.offsetHeight;
+        curtain?.classList.add('is-covering');
+
+        // 3. Allow curtain to cover cleanly (~420ms)
+        await waitForCurtainPhase(curtain, 'curtain-in', 440);
+        if (transitionIdRef.current !== myId) return;
+
+        // 4. Commit route state, update URL, and reset scroll position behind curtain
+        if (historyMode === 'push') {
+          if (`${window.location.pathname}${window.location.search}${window.location.hash}` !== nextUrl) {
+            window.history.pushState(null, '', nextUrl);
+          }
+        }
+
+        const mountedReady = new Promise<void>((resolve) => {
+          routeCommitResolverRef.current = resolve;
+        });
+
+        setNotFound(false);
+        setInvalidPath('');
+        setCurrentRoute(targetRoute);
+        setRouteParam(targetParam);
+        setTransitionTick((t) => t + 1);
+        window.scrollTo({top: 0, behavior: 'auto'});
+
+        // 5. Wait until the new route has rendered and painted; progress bar remains running if > 1.5s
+        await Promise.race([
+          mountedReady,
+          new Promise<void>((resolve) => window.setTimeout(resolve, 1800)),
+        ]);
+        if (transitionIdRef.current !== myId) return;
+
+        // 6. Reveal new page by lifting curtain
+        curtain?.classList.remove('is-covering');
+        void curtain?.offsetHeight;
+        curtain?.classList.add('is-revealing');
+
+        await waitForCurtainPhase(curtain, 'curtain-out', 450);
+      } finally {
+        if (transitionIdRef.current === myId) {
+          // 7. Clean up running & revealing states so UI is never blocked
+          clearCurtainAndProgress();
+        }
+      }
+    },
+    [clearCurtainAndProgress]
+  );
+
+  const handleNavigate = useCallback(
+    (route: PageRoute, param?: string) => {
+      const valid = VALID_ROUTES.includes(route);
+      void executeTransition(route, param, !valid, valid ? '' : String(route), 'push');
+    },
+    [executeTransition]
+  );
+
+  useEffect(() => {
+    const syncFromBrowserLocation = () => {
+      const parsed = parseLocation();
+      const active = activeStateRef.current;
+
+      // If only an in-page section hash (#section-id) changed on the same route, scroll to that section
+      if (
+        parsed.notFound === active.notFound &&
+        parsed.route === active.route &&
+        parsed.param === active.param
+      ) {
+        const rawHash = window.location.hash;
+        if (rawHash && !rawHash.startsWith('#/')) {
+          const anchorEl = document.getElementById(rawHash.slice(1));
+          if (anchorEl) {
+            anchorEl.scrollIntoView({
+              behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+              block: 'start',
+            });
+          }
+        }
+        return;
+      }
+
+      if (isTransitioningRef.current) {
+        transitionIdRef.current++;
+        clearCurtainAndProgress();
+      }
+      void executeTransition(
+        parsed.route,
+        parsed.param,
+        parsed.notFound,
+        parsed.invalidPath || '',
+        'none'
+      );
+    };
+
+    window.addEventListener('popstate', syncFromBrowserLocation);
+    window.addEventListener('hashchange', syncFromBrowserLocation);
+    return () => {
+      window.removeEventListener('popstate', syncFromBrowserLocation);
+      window.removeEventListener('hashchange', syncFromBrowserLocation);
+    };
+  }, [clearCurtainAndProgress, executeTransition]);
 
   const handleTriggerSearch = useCallback((query: string) => {
     setSearchInitialQuery(query);
@@ -126,7 +403,67 @@ export default function App() {
     setSuggestionModalOpen(true);
   }, []);
 
+  const renderNotFoundPage = () => (
+    <main className="bg-[#E6EFFB]">
+      <PageIntroHeader
+        title="Page Not Found"
+        purpose="The requested UNIDEL Connect address could not be matched to an active portal page."
+        verifiedBy="UNIDEL Connect Navigation & Directory"
+        lastUpdated="Route Verification"
+        breadcrumbs={[{label: 'Home', route: '/'}, {label: 'Page Not Found'}]}
+        onNavigate={handleNavigate}
+      />
+
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-10 space-y-6">
+        <Panel contentClassName="p-6 sm:p-8 space-y-4">
+          <h2 className="unidel-section-title text-[#071F49]">
+            We could not find &ldquo;{invalidPath || window.location.pathname}&rdquo;
+          </h2>
+          <div className="w-[36px] h-[3px] bg-[#C8962E]" aria-hidden="true" />
+          <p className="unidel-body-text text-[#334155] max-w-2xl">
+            Check the web address for typos, or return to the homepage, sitemap, or Student Help
+            Centre to locate the academic guide or campus service you need.
+          </p>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <button
+              type="button"
+              onClick={() => handleNavigate('/')}
+              className="cta unidel-btn-gold font-ui text-[15px] px-5 py-2.5 min-h-[44px] inline-flex items-center gap-2"
+            >
+              <span>Return to Home</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavigate('/sitemap')}
+              className="unidel-btn-secondary font-ui text-[15px] px-5 py-2.5 min-h-[44px]"
+            >
+              Open Portal Sitemap
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavigate('/help')}
+              className="unidel-btn-secondary font-ui text-[15px] px-5 py-2.5 min-h-[44px]"
+            >
+              Student Help Centre
+            </button>
+          </div>
+        </Panel>
+      </div>
+
+      <NeedHelpBox
+        officeName="Student Help Centre & Information Desk"
+        officeLocation={UNIVERSITY_CONTACT.mailingAddress}
+        onNavigate={handleNavigate}
+      />
+    </main>
+  );
+
   const renderPage = () => {
+    if (notFound) {
+      return renderNotFoundPage();
+    }
+
     switch (currentRoute) {
       case '/':
         return (
@@ -212,19 +549,27 @@ export default function App() {
       case '/sitemap':
         return <SitemapPage onNavigate={handleNavigate} />;
       default:
-        return <HomePage onNavigate={handleNavigate} onTriggerSearch={handleTriggerSearch} />;
+        return renderNotFoundPage();
     }
   };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#E6EFFB] text-[#0F172A]">
+      <div ref={curtainRef} className="route-curtain" aria-hidden="true" />
+      <div ref={progressRef} className="route-progress" aria-hidden="true" />
+
       <Header
-        currentRoute={currentRoute}
+        currentRoute={notFound ? ('/__not-found__' as PageRoute) : currentRoute}
         onNavigate={handleNavigate}
         onTriggerSearch={handleTriggerSearch}
       />
 
-      <div className="flex-1">{renderPage()}</div>
+      <div
+        key={`${notFound ? 'not-found' : currentRoute}:${routeParam ?? ''}:${transitionTick}`}
+        className="flex-1 page-enter"
+      >
+        {renderPage()}
+      </div>
 
       <Footer onNavigate={handleNavigate} />
 

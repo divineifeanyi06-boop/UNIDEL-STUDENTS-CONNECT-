@@ -506,7 +506,7 @@ export const CgpaPage: React.FC<CgpaPageProps> = ({onNavigate}) => {
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="unidel-btn-gold w-full sm:w-auto font-ui text-[15px] px-6 py-3 min-h-[44px]"
+                    className="cta unidel-btn-gold w-full sm:w-auto font-ui text-[15px] px-6 py-3 min-h-[44px]"
                   >
                     {mode === 'sessions' ? 'Calculate Total CGPA' : 'Calculate Session GPA'}
                   </button>

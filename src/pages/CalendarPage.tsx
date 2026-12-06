@@ -97,8 +97,9 @@ export const CalendarPage: React.FC<CalendarPageProps> = ({onNavigate}) => {
               <button
                 type="button"
                 disabled={downloadingPdf}
+                aria-busy={downloadingPdf}
                 onClick={handleDownloadCalendar}
-                className="unidel-btn-gold font-ui text-[14px] px-4 py-2.5 min-h-[44px]"
+                className={`cta ${downloadingPdf ? 'is-loading' : ''} unidel-btn-gold font-ui text-[14px] px-4 py-2.5 min-h-[44px]`}
               >
                 {downloadingPdf ? 'Generating PDF...' : 'Download Summary PDF'}
               </button>

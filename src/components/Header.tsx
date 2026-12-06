@@ -386,7 +386,7 @@ export const Header: React.FC<HeaderProps> = ({
                   onNavigate('/campuses');
                   setDrawerOpen(false);
                 }}
-                className="flex-1 font-ui text-[14px] px-4 py-2.5 min-h-[44px] unidel-btn-gold text-center"
+                className="cta flex-1 font-ui text-[14px] px-4 py-2.5 min-h-[44px] unidel-btn-gold text-center"
               >
                 Explore Our Campuses
               </button>

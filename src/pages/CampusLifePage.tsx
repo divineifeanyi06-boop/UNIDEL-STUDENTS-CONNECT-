@@ -35,12 +35,12 @@ export const CampusLifePage: React.FC<CampusLifePageProps> = ({onNavigate}) => {
             subtitle="Select a stream below to view verified university governance structures, sports registration, and student community channels."
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 stagger">
             {CAMPUS_LIFE_STREAMS.map((stream) => (
               <PanelCard
                 key={stream.id}
                 as="article"
-                className="p-6 flex flex-col justify-between gap-5"
+                className="card p-6 flex flex-col justify-between gap-5"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-3 flex-wrap">
@@ -59,7 +59,7 @@ export const CampusLifePage: React.FC<CampusLifePageProps> = ({onNavigate}) => {
                 <button
                   type="button"
                   onClick={() => onNavigate(stream.route)}
-                  className="unidel-btn-gold font-ui text-[14px] px-4 py-2.5 min-h-[44px] inline-flex items-center justify-center gap-2 self-start"
+                  className="cta unidel-btn-gold font-ui text-[14px] px-4 py-2.5 min-h-[44px] inline-flex items-center justify-center gap-2 self-start"
                 >
                   <span>Open {stream.shortTitle}</span>
                   <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
@@ -84,7 +84,7 @@ export const CampusLifePage: React.FC<CampusLifePageProps> = ({onNavigate}) => {
             <button
               type="button"
               onClick={() => onNavigate('/opportunities')}
-              className="unidel-btn-gold font-ui text-[14px] px-4 py-2.5 min-h-[44px] inline-flex items-center gap-2 self-start"
+              className="cta unidel-btn-gold font-ui text-[14px] px-4 py-2.5 min-h-[44px] inline-flex items-center gap-2 self-start"
             >
               <span>Open Opportunities Hub</span>
               <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
@@ -104,7 +104,7 @@ export const CampusLifePage: React.FC<CampusLifePageProps> = ({onNavigate}) => {
             <button
               type="button"
               onClick={() => onNavigate('/innovation')}
-              className="unidel-btn-gold font-ui text-[14px] px-4 py-2.5 min-h-[44px] inline-flex items-center gap-2 self-start"
+              className="cta unidel-btn-gold font-ui text-[14px] px-4 py-2.5 min-h-[44px] inline-flex items-center gap-2 self-start"
             >
               <span>Open Innovation &amp; Idea Hub</span>
               <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
@@ -127,7 +127,7 @@ export const CampusLifePage: React.FC<CampusLifePageProps> = ({onNavigate}) => {
             <button
               type="button"
               onClick={() => onNavigate('/welfare')}
-              className="unidel-btn-gold font-ui text-[14px] px-5 py-2.5 min-h-[44px] inline-flex items-center gap-2 self-start"
+              className="cta unidel-btn-gold font-ui text-[14px] px-5 py-2.5 min-h-[44px] inline-flex items-center gap-2 self-start"
             >
               <span>Open Student Welfare Centre</span>
               <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
@@ -147,7 +147,7 @@ export const CampusLifePage: React.FC<CampusLifePageProps> = ({onNavigate}) => {
             <button
               type="button"
               onClick={() => onNavigate('/achievements')}
-              className="unidel-btn-gold font-ui text-[14px] px-5 py-2.5 min-h-[44px] inline-flex items-center gap-2 self-start"
+              className="cta unidel-btn-gold font-ui text-[14px] px-5 py-2.5 min-h-[44px] inline-flex items-center gap-2 self-start"
             >
               <span>Explore Student Achievements</span>
               <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />

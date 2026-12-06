@@ -171,7 +171,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({onNavigate}) => {
               href={UNIVERSITY_CONTACT.officialWebsite}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-ui text-[14px] px-4 py-2.5 min-h-[44px] unidel-btn-gold inline-flex items-center gap-1.5"
+              className="cta font-ui text-[14px] px-4 py-2.5 min-h-[44px] unidel-btn-gold inline-flex items-center gap-1.5"
             >
               <span>unidel.edu.ng</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

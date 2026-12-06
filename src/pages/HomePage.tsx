@@ -233,7 +233,7 @@ export const HomePage: React.FC<HomePageProps> = ({onNavigate}) => {
                   </div>
                   <button
                     type="submit"
-                    className="px-4 sm:px-6 py-2.5 min-h-[44px] unidel-btn-gold font-ui text-[15px] inline-flex items-center justify-center shrink-0 whitespace-nowrap"
+                    className="cta px-4 sm:px-6 py-2.5 min-h-[44px] unidel-btn-gold font-ui text-[15px] inline-flex items-center justify-center shrink-0 whitespace-nowrap"
                   >
                     Search
                   </button>
@@ -245,7 +245,7 @@ export const HomePage: React.FC<HomePageProps> = ({onNavigate}) => {
                 <button
                   type="button"
                   onClick={() => onNavigate('/freshers-guide')}
-                  className="hover:text-[#C8962E] underline-offset-4 hover:underline font-semibold transition-colors"
+                  className="link-underline hover:text-[#C8962E] font-semibold transition-colors"
                 >
                   Freshers&apos; Guide
                 </button>
@@ -255,7 +255,7 @@ export const HomePage: React.FC<HomePageProps> = ({onNavigate}) => {
                 <button
                   type="button"
                   onClick={() => onNavigate('/fees')}
-                  className="hover:text-[#C8962E] underline-offset-4 hover:underline font-semibold transition-colors"
+                  className="link-underline hover:text-[#C8962E] font-semibold transition-colors"
                 >
                   Fees and Dues
                 </button>
@@ -265,7 +265,7 @@ export const HomePage: React.FC<HomePageProps> = ({onNavigate}) => {
                 <button
                   type="button"
                   onClick={() => onNavigate('/calendar')}
-                  className="hover:text-[#C8962E] underline-offset-4 hover:underline font-semibold transition-colors"
+                  className="link-underline hover:text-[#C8962E] font-semibold transition-colors"
                 >
                   Academic Calendar
                 </button>
@@ -276,7 +276,7 @@ export const HomePage: React.FC<HomePageProps> = ({onNavigate}) => {
                 <button
                   type="button"
                   onClick={() => onNavigate('/campuses')}
-                  className="font-ui text-[15px] sm:text-[16px] px-5 py-2.5 min-h-[44px] unidel-btn-gold inline-flex items-center gap-2"
+                  className="cta font-ui text-[15px] sm:text-[16px] px-5 py-2.5 min-h-[44px] unidel-btn-gold inline-flex items-center gap-2"
                 >
                   <span>Explore Our Campuses</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -289,7 +289,7 @@ export const HomePage: React.FC<HomePageProps> = ({onNavigate}) => {
                 <button
                   type="button"
                   onClick={() => onNavigate('/welfare')}
-                  className="text-[#C8962E] font-semibold underline underline-offset-2 hover:text-white transition-colors"
+                  className="cta text-[#C8962E] font-semibold underline underline-offset-2 px-1.5 py-0.5 rounded-[4px] hover:text-[#071F49] hover:no-underline transition-colors"
                 >
                   Send us your proposal
                 </button>
@@ -333,13 +333,13 @@ export const HomePage: React.FC<HomePageProps> = ({onNavigate}) => {
             onAction={() => onNavigate('/academic-resources')}
           />
 
-          <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+          <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 stagger">
             {ACADEMIC_RESOURCE_CARDS.map((card, index) => {
               const isNinth = index === 8;
               return (
                 <PanelCard
                   key={card.title}
-                  className={`p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4 ${
+                  className={`resource-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4 ${
                     isNinth ? 'md:col-span-2' : ''
                   }`}
                 >
@@ -354,7 +354,7 @@ export const HomePage: React.FC<HomePageProps> = ({onNavigate}) => {
                   <button
                     type="button"
                     onClick={() => onNavigate(card.route)}
-                    className="unidel-ar-btn self-start sm:self-center"
+                    className="cta unidel-ar-btn self-start sm:self-center"
                   >
                     {card.ctaLabel}
                   </button>
@@ -366,7 +366,7 @@ export const HomePage: React.FC<HomePageProps> = ({onNavigate}) => {
       </div>
 
       {/* SECTION 2 — LATEST NEWS AND OFFICIAL MEMOS */}
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 reveal">
         <Panel>
           <PanelHeading
             title="Latest News and Official Memos"
@@ -376,9 +376,9 @@ export const HomePage: React.FC<HomePageProps> = ({onNavigate}) => {
 
           <div className="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             {/* Desktop Left / Mobile First: News List */}
-            <div className="lg:col-span-6 space-y-3.5">
+            <div className="lg:col-span-6 space-y-3.5 stagger">
               {/* Featured Story */}
-              <PanelCard as="article" className="p-4 sm:p-5 space-y-3">
+              <PanelCard as="article" className="card p-4 sm:p-5 space-y-3">
                 <div className="flex flex-col sm:flex-row gap-4 items-start">
                   {!newsGateFailed && (
                     <div className="w-full sm:w-44 h-40 sm:h-32 rounded-[6px] overflow-hidden border border-[#D4E2F7] shrink-0">
@@ -403,7 +403,7 @@ export const HomePage: React.FC<HomePageProps> = ({onNavigate}) => {
                     <button
                       type="button"
                       onClick={() => onNavigate('/news', featuredNews.slug)}
-                      className="font-ui text-[15px] leading-[1.25] font-semibold text-[#103B82] hover:underline inline-flex items-center gap-1 pt-1"
+                      className="link-underline font-ui text-[15px] leading-[1.25] font-semibold text-[#103B82] inline-flex items-center gap-1 pt-1"
                     >
                       <span>Read More</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -413,9 +413,9 @@ export const HomePage: React.FC<HomePageProps> = ({onNavigate}) => {
               </PanelCard>
 
               {/* Secondary News Items */}
-              <div className="space-y-3">
+              <div className="space-y-3 stagger">
                 {secondaryNews.map((story) => (
-                  <PanelCard key={story.id} as="article" className="p-4">
+                  <PanelCard key={story.id} as="article" className="card p-4">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                       <div className="space-y-1 min-w-0">
                         <div className="font-ui text-[14px] font-semibold leading-[1.4] text-[#103B82]">
@@ -431,7 +431,7 @@ export const HomePage: React.FC<HomePageProps> = ({onNavigate}) => {
                       <button
                         type="button"
                         onClick={() => onNavigate('/news', story.slug)}
-                        className="font-ui text-[15px] leading-[1.25] font-semibold text-[#103B82] hover:underline inline-flex items-center gap-1 shrink-0 self-start sm:self-center whitespace-nowrap"
+                        className="link-underline font-ui text-[15px] leading-[1.25] font-semibold text-[#103B82] inline-flex items-center gap-1 shrink-0 self-start sm:self-center whitespace-nowrap"
                       >
                         <span>Read More</span>
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -522,8 +522,9 @@ export const HomePage: React.FC<HomePageProps> = ({onNavigate}) => {
                       <button
                         type="button"
                         disabled={memoPdfBusy}
+                        aria-busy={memoPdfBusy}
                         onClick={handleDownloadLatestMemoPdf}
-                        className="unidel-btn-gold font-ui text-[15px] px-5 py-2.5 min-h-[44px] inline-flex items-center justify-center whitespace-nowrap"
+                        className={`cta ${memoPdfBusy ? 'is-loading' : ''} unidel-btn-gold font-ui text-[15px] px-5 py-2.5 min-h-[44px] inline-flex items-center justify-center whitespace-nowrap`}
                       >
                         {memoPdfBusy ? 'Generating PDF...' : 'Download PDF'}
                       </button>
@@ -543,7 +544,7 @@ export const HomePage: React.FC<HomePageProps> = ({onNavigate}) => {
       </div>
 
       {/* SECTION 3 — EXPLORE UNIDEL */}
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 reveal">
         <Panel>
           <PanelHeading
             title="Explore UNIDEL"
@@ -551,11 +552,11 @@ export const HomePage: React.FC<HomePageProps> = ({onNavigate}) => {
             onAction={() => onNavigate('/campuses')}
           />
 
-          <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 stagger">
             {EXPLORE_UNIDEL_CARDS.map((card) => (
               <PanelCard
                 key={card.title}
-                className="p-4 sm:p-5 flex flex-col justify-between gap-3.5"
+                className="card p-4 sm:p-5 flex flex-col justify-between gap-3.5"
               >
                 <div className="space-y-1.5">
                   <h3 className="unidel-card-title text-[#0F172A]">
@@ -568,7 +569,7 @@ export const HomePage: React.FC<HomePageProps> = ({onNavigate}) => {
                 <button
                   type="button"
                   onClick={() => onNavigate(card.route)}
-                  className="unidel-btn-gold font-ui text-[15px] px-4 py-2 min-h-[42px] self-start"
+                  className="cta unidel-btn-gold font-ui text-[15px] px-4 py-2 min-h-[42px] self-start"
                 >
                   {card.ctaLabel}
                 </button>
@@ -579,7 +580,7 @@ export const HomePage: React.FC<HomePageProps> = ({onNavigate}) => {
       </div>
 
       {/* SECTION 4 — OPPORTUNITIES */}
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 reveal">
         <Panel>
           <PanelHeading
             title="Opportunities"
@@ -587,11 +588,11 @@ export const HomePage: React.FC<HomePageProps> = ({onNavigate}) => {
             onAction={() => onNavigate('/opportunities')}
           />
 
-          <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4 stagger">
             {OPPORTUNITY_CARDS.map((card) => (
               <PanelCard
                 key={card.title}
-                className="p-4 sm:p-5 flex flex-col justify-between gap-3.5"
+                className="card p-4 sm:p-5 flex flex-col justify-between gap-3.5"
               >
                 <div className="space-y-1.5">
                   <h3 className="unidel-card-title text-[#0F172A]">
@@ -604,7 +605,7 @@ export const HomePage: React.FC<HomePageProps> = ({onNavigate}) => {
                 <button
                   type="button"
                   onClick={() => onNavigate(card.route, card.param)}
-                  className="unidel-btn-gold font-ui text-[15px] px-4 py-2 min-h-[42px] self-start"
+                  className="cta unidel-btn-gold font-ui text-[15px] px-4 py-2 min-h-[42px] self-start"
                 >
                   {card.ctaLabel}
                 </button>
@@ -615,7 +616,7 @@ export const HomePage: React.FC<HomePageProps> = ({onNavigate}) => {
       </div>
 
       {/* SECTION 5 — VICE-CHANCELLOR MESSAGE (DEEP NAVY BAND) */}
-      <section className="max-w-[1280px] mx-auto px-4 sm:px-6">
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 reveal">
         <div className="rounded-[8px] bg-[#071F49] text-white border border-[#103B82] overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch">
           {/* Left Portrait Container (clean crest plaque — no fabricated portrait) */}
           <div className="md:col-span-3 p-6 flex flex-col items-center justify-center text-center bg-[#0B1220] md:bg-transparent">
@@ -653,7 +654,7 @@ export const HomePage: React.FC<HomePageProps> = ({onNavigate}) => {
               <button
                 type="button"
                 onClick={() => onNavigate('/about', 'vc')}
-                className="unidel-btn-gold font-ui text-[15px] px-5 py-2.5 min-h-[44px] inline-flex items-center gap-1.5"
+                className="cta unidel-btn-gold font-ui text-[15px] px-5 py-2.5 min-h-[44px] inline-flex items-center gap-1.5"
               >
                 <span>Read More</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -690,7 +691,7 @@ export const HomePage: React.FC<HomePageProps> = ({onNavigate}) => {
               href={UNIVERSITY_CONTACT.officialWebsite}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#103B82] font-semibold underline"
+              className="link-underline text-[#103B82] font-semibold"
             >
               unidel.edu.ng
             </a>{' '}
@@ -699,7 +700,7 @@ export const HomePage: React.FC<HomePageProps> = ({onNavigate}) => {
               href={UNIVERSITY_CONTACT.kofaPortalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#103B82] font-semibold underline"
+              className="link-underline text-[#103B82] font-semibold"
             >
               unidel.waeup.org
             </a>
@@ -708,7 +709,7 @@ export const HomePage: React.FC<HomePageProps> = ({onNavigate}) => {
           <button
             type="button"
             onClick={() => onNavigate('/about')}
-            className="text-[#103B82] font-semibold hover:underline shrink-0 self-start sm:self-center inline-flex items-center gap-1"
+            className="link-underline text-[#103B82] font-semibold shrink-0 self-start sm:self-center inline-flex items-center gap-1"
           >
             <span>About This Platform</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />

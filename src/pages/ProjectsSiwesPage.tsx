@@ -194,8 +194,9 @@ export const ProjectsSiwesPage: React.FC<ProjectsSiwesPageProps> = ({
                   <button
                     type="button"
                     disabled={downloadingPdf}
+                    aria-busy={downloadingPdf}
                     onClick={handleDownloadProjectChecklist}
-                    className="unidel-btn-gold font-ui text-[14px] px-4 py-2.5 min-h-[44px]"
+                    className={`cta ${downloadingPdf ? 'is-loading' : ''} unidel-btn-gold font-ui text-[14px] px-4 py-2.5 min-h-[44px]`}
                   >
                     {downloadingPdf ? 'Saving PDF...' : 'Download Checklist PDF'}
                   </button>
@@ -282,7 +283,7 @@ export const ProjectsSiwesPage: React.FC<ProjectsSiwesPageProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('/library')}
-            className="unidel-btn-gold font-ui text-[14px] px-5 py-3 min-h-[44px] inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
+            className="cta unidel-btn-gold font-ui text-[14px] px-5 py-3 min-h-[44px] inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
           >
             <span>Open Library Services</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />

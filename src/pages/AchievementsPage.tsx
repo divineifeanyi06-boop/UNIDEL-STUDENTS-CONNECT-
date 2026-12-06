@@ -173,7 +173,7 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({onNavigate}) 
                     setCategory(item.title);
                     document.getElementById('nominate-achievement')?.scrollIntoView({behavior: 'smooth'});
                   }}
-                  className="unidel-btn-gold font-ui text-[14px] px-4 py-2 min-h-[40px] self-start inline-flex items-center gap-1"
+                  className="cta unidel-btn-gold font-ui text-[14px] px-4 py-2 min-h-[40px] self-start inline-flex items-center gap-1"
                 >
                   <span>Select Category for Verification</span>
                   <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
@@ -367,7 +367,8 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({onNavigate}) 
               <button
                 type="submit"
                 disabled={submitting}
-                className="unidel-btn-gold w-full sm:w-auto font-ui text-[15px] px-6 py-2.5 min-h-[44px] inline-flex items-center justify-center"
+                aria-busy={submitting}
+                className={`cta ${submitting ? 'is-loading' : ''} unidel-btn-gold w-full sm:w-auto font-ui text-[15px] px-6 py-2.5 min-h-[44px] inline-flex items-center justify-center`}
               >
                 {submitting ? 'Submitting...' : 'Submit for Verification'}
               </button>

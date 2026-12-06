@@ -181,7 +181,7 @@ export const ClubsPage: React.FC<ClubsPageProps> = ({initialClubId, onNavigate})
                 <button
                   type="button"
                   onClick={() => handleSelectClub(club.name)}
-                  className="unidel-btn-gold w-full font-ui text-[14px] px-4 py-2.5 min-h-[44px]"
+                  className="cta unidel-btn-gold w-full font-ui text-[14px] px-4 py-2.5 min-h-[44px]"
                 >
                   Request Membership / Enquire
                 </button>
@@ -368,7 +368,8 @@ export const ClubsPage: React.FC<ClubsPageProps> = ({initialClubId, onNavigate})
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="unidel-btn-gold w-full sm:w-auto font-ui text-[15px] px-6 py-2.5 min-h-[44px] inline-flex items-center justify-center"
+                  aria-busy={submitting}
+                  className={`cta ${submitting ? 'is-loading' : ''} unidel-btn-gold w-full sm:w-auto font-ui text-[15px] px-6 py-2.5 min-h-[44px] inline-flex items-center justify-center`}
                 >
                   {submitting ? 'Submitting...' : 'Submit Club Request'}
                 </button>

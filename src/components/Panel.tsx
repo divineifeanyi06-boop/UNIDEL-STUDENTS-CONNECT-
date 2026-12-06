@@ -77,7 +77,7 @@ export const PanelHeading: React.FC<PanelHeadingProps> = ({
           <button
             type="button"
             onClick={onAction}
-            className="font-ui text-[15px] font-semibold leading-[1.3] text-[#103B82] hover:underline inline-flex items-center gap-1 shrink-0 min-h-[36px]"
+            className="link-underline font-ui text-[15px] font-semibold leading-[1.3] text-[#103B82] inline-flex items-center gap-1 shrink-0 min-h-[36px]"
           >
             <span>{actionLabel}</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -116,7 +116,7 @@ export const PanelCard: React.FC<PanelCardProps> = ({
   children,
 }) => {
   const baseClass =
-    'bg-transparent border border-[#D4E2F7] hover:border-[#103B82] rounded-[8px] transition-colors';
+    'panel-card bg-transparent border border-[#D4E2F7] hover:border-[#103B82] rounded-[8px] transition-colors';
 
   if (as === 'article') {
     return <article className={`${baseClass} ${className}`}>{children}</article>;

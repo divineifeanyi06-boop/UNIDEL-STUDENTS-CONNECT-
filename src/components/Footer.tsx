@@ -29,7 +29,7 @@ export const Footer: React.FC<FooterProps> = ({onNavigate}) => {
       {/* Slim near-black strip above footer */}
       <div className="h-2.5 w-full bg-[#0B1220]" aria-hidden="true" />
 
-      <footer className="bg-[#071F49] text-white relative overflow-hidden">
+      <footer className="bg-[#071F49] text-white relative overflow-hidden reveal">
         <div className="h-[3px] w-full bg-[#C8962E]" aria-hidden="true" />
 
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-10 pb-8 relative z-10">
@@ -86,7 +86,7 @@ export const Footer: React.FC<FooterProps> = ({onNavigate}) => {
                     <button
                       type="button"
                       onClick={() => onNavigate(item.route)}
-                      className="hover:text-[#C8962E] transition-colors inline-flex items-center gap-1.5 text-left"
+                      className="link-underline hover:text-[#C8962E] transition-colors inline-flex items-center gap-1.5 text-left"
                     >
                       <ChevronRight className="w-3.5 h-3.5 text-[#C8962E] shrink-0" aria-hidden="true" />
                       <span>{item.label}</span>
@@ -112,7 +112,7 @@ export const Footer: React.FC<FooterProps> = ({onNavigate}) => {
                     <button
                       type="button"
                       onClick={() => onNavigate(item.route)}
-                      className="hover:text-[#C8962E] transition-colors inline-flex items-center gap-1.5 text-left"
+                      className="link-underline hover:text-[#C8962E] transition-colors inline-flex items-center gap-1.5 text-left"
                     >
                       <ChevronRight className="w-3.5 h-3.5 text-[#C8962E] shrink-0" aria-hidden="true" />
                       <span>{item.label}</span>
@@ -138,7 +138,7 @@ export const Footer: React.FC<FooterProps> = ({onNavigate}) => {
                     <button
                       type="button"
                       onClick={() => onNavigate(item.route)}
-                      className="hover:text-[#C8962E] transition-colors inline-flex items-center gap-1.5 text-left"
+                      className="link-underline hover:text-[#C8962E] transition-colors inline-flex items-center gap-1.5 text-left"
                     >
                       <ChevronRight className="w-3.5 h-3.5 text-[#C8962E] shrink-0" aria-hidden="true" />
                       <span>{item.label}</span>
@@ -156,7 +156,7 @@ export const Footer: React.FC<FooterProps> = ({onNavigate}) => {
               <ul className="space-y-1.5 font-ui text-[14px] text-[#E6EFFB]">
                 <li>{UNIVERSITY_CONTACT.mailingAddress}</li>
                 <li>
-                  <a href={`mailto:${UNIVERSITY_CONTACT.email}`} className="hover:underline text-[#C8962E]">
+                  <a href={`mailto:${UNIVERSITY_CONTACT.email}`} className="link-underline text-[#C8962E]">
                     {UNIVERSITY_CONTACT.email}
                   </a>
                 </li>
@@ -165,7 +165,7 @@ export const Footer: React.FC<FooterProps> = ({onNavigate}) => {
                     href={UNIVERSITY_CONTACT.officialWebsite}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:underline"
+                    className="link-underline"
                   >
                     unidel.edu.ng
                   </a>
@@ -175,7 +175,7 @@ export const Footer: React.FC<FooterProps> = ({onNavigate}) => {
                     href={UNIVERSITY_CONTACT.kofaPortalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:underline"
+                    className="link-underline"
                   >
                     unidel.waeup.org (Kofa Portal)
                   </a>
@@ -200,7 +200,7 @@ export const Footer: React.FC<FooterProps> = ({onNavigate}) => {
                   />
                   <button
                     type="submit"
-                    className="px-3.5 min-h-[40px] unidel-btn-gold rounded-none border-0 border-l border-[#A97C20] text-[14px] flex items-center justify-center shrink-0"
+                    className="cta px-3.5 min-h-[40px] unidel-btn-gold rounded-none border-0 border-l border-[#A97C20] text-[14px] flex items-center justify-center shrink-0"
                   >
                     Subscribe
                   </button>
@@ -226,7 +226,7 @@ export const Footer: React.FC<FooterProps> = ({onNavigate}) => {
               <button
                 type="button"
                 onClick={() => onNavigate('/privacy')}
-                className="hover:text-[#C8962E] transition-colors"
+                className="link-underline hover:text-[#C8962E] transition-colors"
               >
                 Privacy Policy
               </button>
@@ -234,7 +234,7 @@ export const Footer: React.FC<FooterProps> = ({onNavigate}) => {
               <button
                 type="button"
                 onClick={() => onNavigate('/terms')}
-                className="hover:text-[#C8962E] transition-colors"
+                className="link-underline hover:text-[#C8962E] transition-colors"
               >
                 Terms of Use
               </button>
@@ -242,7 +242,7 @@ export const Footer: React.FC<FooterProps> = ({onNavigate}) => {
               <button
                 type="button"
                 onClick={() => onNavigate('/accessibility')}
-                className="hover:text-[#C8962E] transition-colors"
+                className="link-underline hover:text-[#C8962E] transition-colors"
               >
                 Accessibility
               </button>
@@ -250,7 +250,7 @@ export const Footer: React.FC<FooterProps> = ({onNavigate}) => {
               <button
                 type="button"
                 onClick={() => onNavigate('/sitemap')}
-                className="hover:text-[#C8962E] transition-colors"
+                className="link-underline hover:text-[#C8962E] transition-colors"
               >
                 Sitemap
               </button>

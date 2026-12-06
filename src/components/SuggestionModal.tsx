@@ -261,7 +261,8 @@ export const SuggestionModal: React.FC<SuggestionModalProps> = ({isOpen, onClose
             <button
               type="submit"
               disabled={submitting}
-              className="font-ui text-[14.5px] px-6 py-2.5 min-h-[44px] unidel-btn-gold inline-flex items-center justify-center"
+              aria-busy={submitting}
+              className={`cta ${submitting ? 'is-loading' : ''} font-ui text-[14.5px] px-6 py-2.5 min-h-[44px] unidel-btn-gold inline-flex items-center justify-center`}
             >
               {submitting ? 'Sending...' : 'Send Suggestion'}
             </button>

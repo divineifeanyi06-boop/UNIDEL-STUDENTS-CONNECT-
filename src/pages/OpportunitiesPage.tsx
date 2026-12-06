@@ -27,8 +27,11 @@ export const OpportunitiesPage: React.FC<OpportunitiesPageProps> = ({
     };
     const targetId = initialSection ? idMap[initialSection] : undefined;
     if (targetId) {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const timer = window.setTimeout(() => {
-        document.getElementById(targetId)?.scrollIntoView({behavior: 'smooth', block: 'start'});
+        document
+          .getElementById(targetId)
+          ?.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'start'});
       }, 60);
       return () => window.clearTimeout(timer);
     }
@@ -89,7 +92,7 @@ export const OpportunitiesPage: React.FC<OpportunitiesPageProps> = ({
                   href={UNIVERSITY_CONTACT.officialWebsite}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="unidel-btn-gold font-ui text-[14px] px-4 py-2.5 min-h-[42px] inline-flex items-center gap-1.5"
+                  className="cta unidel-btn-gold font-ui text-[14px] px-4 py-2.5 min-h-[42px] inline-flex items-center gap-1.5"
                 >
                   <span>Check Official Website (unidel.edu.ng)</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -133,7 +136,7 @@ export const OpportunitiesPage: React.FC<OpportunitiesPageProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('/innovation')}
-                  className="unidel-btn-gold font-ui text-[14px] px-4 py-2.5 min-h-[42px] inline-flex items-center gap-1.5"
+                  className="cta unidel-btn-gold font-ui text-[14px] px-4 py-2.5 min-h-[42px] inline-flex items-center gap-1.5"
                 >
                   <span>Submit Innovation Idea</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -150,11 +153,11 @@ export const OpportunitiesPage: React.FC<OpportunitiesPageProps> = ({
             }
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 stagger">
             {ACHIEVEMENT_CATEGORIES.map((cat) => (
               <PanelCard
                 key={cat.id}
-                className="p-5 space-y-2.5"
+                className="card p-5 space-y-2.5"
               >
                 <h3 className="font-heading font-bold text-[18px] text-[#071F49]">{cat.title}</h3>
                 <p className="font-ui text-[15px] text-[#334155] leading-relaxed">{cat.summary}</p>

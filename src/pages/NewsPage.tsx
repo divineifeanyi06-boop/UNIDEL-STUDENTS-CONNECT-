@@ -129,7 +129,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({selectedSlug, onNavigate}) =>
                       href={activeStory.externalVerificationUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="unidel-btn-gold font-ui text-[14px] px-4 py-2.5 min-h-[44px] inline-flex items-center gap-1.5"
+                      className="cta unidel-btn-gold font-ui text-[14px] px-4 py-2.5 min-h-[44px] inline-flex items-center gap-1.5"
                     >
                       <span>Verify Official Announcements Directly</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -338,7 +338,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({selectedSlug, onNavigate}) =>
                     <button
                       type="button"
                       onClick={() => onNavigate('/news', story.slug)}
-                      className="unidel-btn-gold font-ui text-[14px] px-4 py-2 min-h-[40px] inline-flex items-center gap-1"
+                      className="cta unidel-btn-gold font-ui text-[14px] px-4 py-2 min-h-[40px] inline-flex items-center gap-1"
                     >
                       <span>Read More</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -383,7 +383,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({selectedSlug, onNavigate}) =>
                     <button
                       type="button"
                       onClick={() => onNavigate('/news', guide.slug)}
-                      className="unidel-btn-gold font-ui text-[14px] px-4 py-2 min-h-[40px] inline-flex items-center gap-1"
+                      className="cta unidel-btn-gold font-ui text-[14px] px-4 py-2 min-h-[40px] inline-flex items-center gap-1"
                     >
                       <span>Open Standalone Sheet</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -421,7 +421,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({selectedSlug, onNavigate}) =>
                 setFilterType('All');
                 setSearchQuery('');
               }}
-              className="unidel-btn-gold font-ui text-[14px] px-4 py-2 min-h-[42px]"
+              className="cta unidel-btn-gold font-ui text-[14px] px-4 py-2 min-h-[42px]"
             >
               View All Briefings &amp; Guides
             </button>

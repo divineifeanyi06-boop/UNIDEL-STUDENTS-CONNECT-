@@ -204,7 +204,8 @@ export const SuggestionBox: React.FC<SuggestionBoxProps> = ({
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full font-ui text-[14px] px-3 py-2 min-h-[44px] unidel-btn-gold inline-flex items-center justify-center whitespace-nowrap"
+                aria-busy={submitting}
+                className={`cta ${submitting ? 'is-loading' : ''} w-full font-ui text-[14px] px-3 py-2 min-h-[44px] unidel-btn-gold inline-flex items-center justify-center whitespace-nowrap`}
               >
                 <span>{submitting ? 'Sending...' : 'Send'}</span>
               </button>

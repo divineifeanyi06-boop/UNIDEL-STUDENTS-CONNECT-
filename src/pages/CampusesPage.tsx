@@ -284,7 +284,7 @@ export const CampusesPage: React.FC<CampusesPageProps> = ({selectedCampusId, onN
                     <button
                       type="button"
                       onClick={() => onNavigate('/freshers-guide', dept.id)}
-                      className="unidel-btn-gold font-ui text-[14px] px-3.5 py-1.5 min-h-[38px] inline-flex items-center gap-1"
+                      className="cta unidel-btn-gold font-ui text-[14px] px-3.5 py-1.5 min-h-[38px] inline-flex items-center gap-1"
                     >
                       <span>Freshers&apos; Guide</span>
                       <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />

@@ -551,7 +551,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                   onNavigate('/help', query);
                   onClose();
                 }}
-                className="mt-4 font-ui text-[14px] px-4 py-2.5 min-h-[44px] unidel-btn-gold"
+                className="cta mt-4 font-ui text-[14px] px-4 py-2.5 min-h-[44px] unidel-btn-gold"
               >
                 Open Student Help Centre
               </button>
@@ -597,7 +597,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                 onNavigate('/academics');
                 onClose();
               }}
-              className="text-[#103B82] font-semibold hover:underline"
+              className="link-underline text-[#103B82] font-semibold"
             >
               Faculties
             </button>
@@ -608,7 +608,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                 onNavigate('/freshers-guide');
                 onClose();
               }}
-              className="text-[#103B82] font-semibold hover:underline"
+              className="link-underline text-[#103B82] font-semibold"
             >
               Freshers&apos; Guide
             </button>
@@ -619,7 +619,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                 onNavigate('/welfare');
                 onClose();
               }}
-              className="text-[#103B82] font-semibold hover:underline"
+              className="link-underline text-[#103B82] font-semibold"
             >
               Welfare Centre
             </button>
@@ -630,7 +630,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                 onNavigate('/help');
                 onClose();
               }}
-              className="text-[#103B82] font-semibold hover:underline"
+              className="link-underline text-[#103B82] font-semibold"
             >
               Help Centre
             </button>

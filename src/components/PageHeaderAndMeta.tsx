@@ -168,7 +168,7 @@ export const NeedHelpBox: React.FC<NeedHelpFooterProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('/help')}
-              className="font-ui text-[15px] leading-[1.25] font-semibold px-4 py-2.5 min-h-[44px] unidel-btn-gold inline-flex items-center gap-2 whitespace-nowrap"
+              className="cta font-ui text-[15px] leading-[1.25] font-semibold px-4 py-2.5 min-h-[44px] unidel-btn-gold inline-flex items-center gap-2 whitespace-nowrap"
             >
               <span>Student Help Centre</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

@@ -93,7 +93,7 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({onNavigate}) => {
               <button
                 type="button"
                 onClick={() => onNavigate('/campuses', 'agbor')}
-                className="font-ui text-[14px] px-4 py-2.5 min-h-[44px] unidel-btn-gold inline-flex items-center gap-1.5"
+                className="cta font-ui text-[14px] px-4 py-2.5 min-h-[44px] unidel-btn-gold inline-flex items-center gap-1.5"
               >
                 <span>Main Campus, Agbor Profile</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
@@ -167,7 +167,7 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({onNavigate}) => {
                 <button
                   type="button"
                   onClick={() => onNavigate('/fees')}
-                  className="font-ui text-[14px] px-4 py-2.5 min-h-[44px] unidel-btn-gold inline-flex items-center gap-2"
+                  className="cta font-ui text-[14px] px-4 py-2.5 min-h-[44px] unidel-btn-gold inline-flex items-center gap-2"
                 >
                   <span>Check Fees &amp; Portal Clearance</span>
                   <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />

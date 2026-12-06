@@ -179,7 +179,7 @@ export const FreshersGuidePage: React.FC<FreshersGuidePageProps> = ({
               href={UNIVERSITY_CONTACT.kofaPortalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="unidel-btn-gold font-ui text-[14px] px-4 py-2.5 min-h-[44px] inline-flex items-center gap-1.5 self-start shrink-0"
+              className="cta unidel-btn-gold font-ui text-[14px] px-4 py-2.5 min-h-[44px] inline-flex items-center gap-1.5 self-start shrink-0"
             >
               <span>Open Kofa Portal (unidel.waeup.org)</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -303,7 +303,7 @@ export const FreshersGuidePage: React.FC<FreshersGuidePageProps> = ({
             <div className="flex justify-end pt-1">
               <button
                 type="submit"
-                className="unidel-btn-gold font-ui text-[14px] sm:text-[15px] px-6 py-2.5 min-h-[44px] inline-flex items-center gap-2"
+                className="cta unidel-btn-gold font-ui text-[14px] sm:text-[15px] px-6 py-2.5 min-h-[44px] inline-flex items-center gap-2"
               >
                 <span>Show My Placement &amp; Checklist</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -334,8 +334,9 @@ export const FreshersGuidePage: React.FC<FreshersGuidePageProps> = ({
                   <button
                     type="button"
                     disabled={downloadingPdf}
+                    aria-busy={downloadingPdf}
                     onClick={handleDownloadChecklistPdf}
-                    className="unidel-btn-gold font-ui text-[14px] px-4 py-2.5 min-h-[44px]"
+                    className={`cta ${downloadingPdf ? 'is-loading' : ''} unidel-btn-gold font-ui text-[14px] px-4 py-2.5 min-h-[44px]`}
                   >
                     {downloadingPdf ? 'Generating PDF...' : 'Download Checklist PDF'}
                   </button>
@@ -545,8 +546,9 @@ export const FreshersGuidePage: React.FC<FreshersGuidePageProps> = ({
             <button
               type="button"
               disabled={downloadingPdf}
+              aria-busy={downloadingPdf}
               onClick={handleDownloadChecklistPdf}
-              className="unidel-btn-gold font-ui text-[14px] px-4 py-2.5 min-h-[44px]"
+              className={`cta ${downloadingPdf ? 'is-loading' : ''} unidel-btn-gold font-ui text-[14px] px-4 py-2.5 min-h-[44px]`}
             >
               {downloadingPdf ? 'Generating PDF...' : 'Download Checklist PDF'}
             </button>

@@ -485,7 +485,8 @@ export const SportsPage: React.FC<SportsPageProps> = ({initialSport, onNavigate}
               <button
                 type="submit"
                 disabled={submitting}
-                className="unidel-btn-gold w-full sm:w-auto font-ui text-[15px] px-6 py-2.5 min-h-[44px] inline-flex items-center justify-center"
+                aria-busy={submitting}
+                className={`cta ${submitting ? 'is-loading' : ''} unidel-btn-gold w-full sm:w-auto font-ui text-[15px] px-6 py-2.5 min-h-[44px] inline-flex items-center justify-center`}
               >
                 {submitting ? 'Submitting Registration...' : `Submit ${selectedSport} Registration`}
               </button>

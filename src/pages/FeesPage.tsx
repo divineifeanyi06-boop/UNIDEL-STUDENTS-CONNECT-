@@ -55,7 +55,7 @@ export const FeesPage: React.FC<FeesPageProps> = ({onNavigate}) => {
             href={UNIVERSITY_CONTACT.kofaPortalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-ui text-[14.5px] px-4 py-2.5 min-h-[44px] unidel-btn-gold inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap"
+            className="cta font-ui text-[14.5px] px-4 py-2.5 min-h-[44px] unidel-btn-gold inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap"
           >
             <span>Open Kofa Portal</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />

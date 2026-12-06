@@ -22,8 +22,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({initialSection, onNavigate}
 
   useEffect(() => {
     if (initialSection === 'vc') {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const timer = window.setTimeout(() => {
-        document.getElementById('vc-profile')?.scrollIntoView({behavior: 'smooth', block: 'start'});
+        document
+          .getElementById('vc-profile')
+          ?.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'start'});
       }, 60);
       return () => window.clearTimeout(timer);
     }
@@ -69,7 +72,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({initialSection, onNavigate}
               <button
                 type="button"
                 onClick={() => onNavigate('/academics')}
-                className="font-ui text-[14px] px-4 py-2.5 min-h-[44px] unidel-btn-gold inline-flex items-center gap-1.5"
+                className="cta font-ui text-[14px] px-4 py-2.5 min-h-[44px] unidel-btn-gold inline-flex items-center gap-1.5"
               >
                 <span>Browse Faculties &amp; Departments</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -193,7 +196,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({initialSection, onNavigate}
                   href={VICE_CHANCELLOR_INFO.officialProfileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-ui text-[14px] px-4 py-2.5 min-h-[44px] unidel-btn-gold inline-flex items-center gap-1.5"
+                  className="cta font-ui text-[14px] px-4 py-2.5 min-h-[44px] unidel-btn-gold inline-flex items-center gap-1.5"
                 >
                   <span>Read Official Briefings on unidel.edu.ng</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -216,9 +219,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({initialSection, onNavigate}
             actionLabel="View Detailed Campus Profiles"
             onAction={() => onNavigate('/campuses')}
           />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 stagger">
             {CAMPUSES.map((c) => (
-              <PanelCard key={c.id} className="p-5 flex flex-col justify-between gap-3">
+              <PanelCard key={c.id} className="card p-5 flex flex-col justify-between gap-3">
                 <div className="space-y-2">
                   <h3 className="font-heading font-bold text-[18px] text-[#0F172A]">{c.name}</h3>
                   <p className="font-ui text-[14px] font-semibold text-[#103B82]">{c.subtitle}</p>
@@ -229,7 +232,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({initialSection, onNavigate}
                 <button
                   type="button"
                   onClick={() => onNavigate('/campuses', c.id)}
-                  className="font-ui text-[14px] font-semibold text-[#103B82] hover:underline inline-flex items-center gap-1 pt-2 border-t border-[#D4E2F7]"
+                  className="link-underline font-ui text-[14px] font-semibold text-[#103B82] inline-flex items-center gap-1 pt-2 border-t border-[#D4E2F7]"
                 >
                   <span>Explore {c.name}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />

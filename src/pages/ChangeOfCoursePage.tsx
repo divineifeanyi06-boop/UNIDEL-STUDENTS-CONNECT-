@@ -177,7 +177,7 @@ export const ChangeOfCoursePage: React.FC<ChangeOfCoursePageProps> = ({onNavigat
             <button
               type="button"
               onClick={() => onNavigate('/cgpa')}
-              className="unidel-btn-gold font-ui text-[14px] px-4 py-2.5 min-h-[44px]"
+              className="cta unidel-btn-gold font-ui text-[14px] px-4 py-2.5 min-h-[44px]"
             >
               Open CGPA Calculator
             </button>

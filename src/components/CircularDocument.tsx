@@ -38,8 +38,9 @@ export const CircularDocument: React.FC<CircularDocumentProps> = ({circular}) =>
           <button
             type="button"
             disabled={downloading}
+            aria-busy={downloading}
             onClick={handleDownloadPdf}
-            className="font-ui text-[14px] px-4 py-2.5 min-h-[44px] unidel-btn-gold inline-flex items-center whitespace-nowrap"
+            className={`cta ${downloading ? 'is-loading' : ''} font-ui text-[14px] px-4 py-2.5 min-h-[44px] unidel-btn-gold inline-flex items-center whitespace-nowrap`}
           >
             {downloading ? 'Generating PDF...' : 'Download Guide PDF'}
           </button>
