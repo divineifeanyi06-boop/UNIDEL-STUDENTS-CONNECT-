@@ -49,6 +49,7 @@ export const SuggestionModal: React.FC<SuggestionModalProps> = ({isOpen, onClose
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
     setErrorMsg('');
     setSuccessMsg('');
 
@@ -151,7 +152,9 @@ export const SuggestionModal: React.FC<SuggestionModalProps> = ({isOpen, onClose
           {configured === false && (
             <div className="bg-transparent border border-[#D4E2F7] rounded-[6px] p-3.5 font-ui text-[14px] text-[#071F49]">
               Google Sheets Apps Script URL is not yet connected in this environment; configure{' '}
-              <code className="font-semibold">VITE_GOOGLE_APPS_SCRIPT_URL</code> or use the Student Welfare &amp; Feedback Centre.
+              <code className="font-semibold">GOOGLE_SCRIPT_URL</code> in{' '}
+              <code className="font-semibold">src/config/googleSheetsConfig.ts</code> or use the
+              Student Welfare &amp; Feedback Centre.
             </div>
           )}
 

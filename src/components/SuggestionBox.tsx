@@ -33,6 +33,7 @@ export const SuggestionBox: React.FC<SuggestionBoxProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
     setErrorMsg('');
     setSuccessMsg('');
 

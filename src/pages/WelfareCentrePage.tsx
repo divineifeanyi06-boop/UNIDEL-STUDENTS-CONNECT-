@@ -59,6 +59,7 @@ export const WelfareCentrePage: React.FC<WelfareCentrePageProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
     setErrorMsg('');
     setResult(null);
 
@@ -82,6 +83,15 @@ export const WelfareCentrePage: React.FC<WelfareCentrePageProps> = ({
       !contactDetail.trim()
     ) {
       setErrorMsg(`Please enter your contact detail for ${preferredContactMethod}.`);
+      return;
+    }
+
+    if (
+      !anonymous &&
+      preferredContactMethod === 'Email' &&
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactDetail.trim())
+    ) {
+      setErrorMsg('Please enter a valid Email address for follow-up.');
       return;
     }
 

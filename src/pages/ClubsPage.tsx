@@ -43,6 +43,7 @@ export const ClubsPage: React.FC<ClubsPageProps> = ({initialClubId, onNavigate})
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
     setErrorMsg('');
     setResult(null);
 

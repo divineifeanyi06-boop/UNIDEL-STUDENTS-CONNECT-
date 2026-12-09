@@ -12,26 +12,15 @@ const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
 
-export const GOOGLE_FORM_URL = (process.env.GOOGLE_FORM_URL || '').trim();
-const GOOGLE_APPS_SCRIPT_URL = (process.env.GOOGLE_APPS_SCRIPT_URL || '').trim();
-const INSTITUTIONAL_INTAKE_WEBHOOK_URL = (
-  process.env.INSTITUTIONAL_INTAKE_WEBHOOK_URL || ''
+/**
+ * Optional server-side Google Apps Script Web App (/exec) URL.
+ * Google Sheets (via Code.gs) is the sole database and data-storage solution.
+ */
+const GOOGLE_SCRIPT_URL = (
+  process.env.GOOGLE_SCRIPT_URL ||
+  process.env.GOOGLE_APPS_SCRIPT_URL ||
+  'https://script.google.com/macros/s/AKfycbx69TuEj7ImgGO-BArg7bWnkg-d18983siGtYs8m7rVz8uKIG1XZwp75hlxAf0pFc0X/exec'
 ).trim();
-
-const GOOGLE_FORM_ENTRY_MAP: Record<string, string> = (() => {
-  try {
-    return process.env.GOOGLE_FORM_ENTRY_MAP
-      ? (JSON.parse(process.env.GOOGLE_FORM_ENTRY_MAP) as Record<string, string>)
-      : {
-          name: 'entry.name',
-          faculty: 'entry.faculty',
-          department: 'entry.department',
-          suggestion: 'entry.suggestion',
-        };
-  } catch {
-    return {};
-  }
-})();
 
 interface SuggestionPayload {
   name: string;
@@ -44,30 +33,13 @@ interface SuggestionPayload {
 
 type SubmissionType =
   | 'sug-contact'
+  | 'general-enquiry'
   | 'sports-registration'
   | 'association-membership'
   | 'club-enquiry'
   | 'innovation-idea'
   | 'welfare-feedback'
   | 'achievement-nomination';
-
-interface StoredSubmission {
-  referenceId: string;
-  submissionType: SubmissionType;
-  routedTo: string;
-  submittedAt: string;
-  fields: Record<string, string>;
-  attachmentMeta?: {
-    safeName: string;
-    mimeType: string;
-    sizeBytes: number;
-    sha256: string;
-  };
-}
-
-// Bounded confidential in-memory staging queue — never exposed via any public GET endpoint
-const PRIVATE_INTAKE_QUEUE: StoredSubmission[] = [];
-const MAX_QUEUE_SIZE = 500;
 
 const ALLOWED_UPLOAD_MIMES = new Set([
   'application/pdf',
@@ -125,21 +97,8 @@ function verifyMagicBytes(buffer: Buffer, mimetype: string): boolean {
   return false;
 }
 
-function isAllowedGoogleFormUrl(urlString: string): boolean {
-  try {
-    const parsed = new URL(urlString);
-    return (
-      parsed.protocol === 'https:' &&
-      parsed.hostname === 'docs.google.com' &&
-      parsed.pathname.includes('/forms/') &&
-      parsed.pathname.endsWith('/formResponse')
-    );
-  } catch {
-    return false;
-  }
-}
-
 function isAllowedAppsScriptUrl(urlString: string): boolean {
+  if (!urlString) return false;
   try {
     const parsed = new URL(urlString);
     return (
@@ -153,55 +112,12 @@ function isAllowedAppsScriptUrl(urlString: string): boolean {
   }
 }
 
-function isAllowedWebhookUrl(urlString: string): boolean {
-  try {
-    const parsed = new URL(urlString);
-    if (parsed.protocol !== 'https:') return false;
-    const host = parsed.hostname.toLowerCase();
-    if (
-      host === 'localhost' ||
-      host === '127.0.0.1' ||
-      host === '::1' ||
-      host.startsWith('10.') ||
-      host.startsWith('192.168.') ||
-      host.endsWith('.local') ||
-      host === '169.254.169.254'
-    ) {
-      return false;
-    }
-    if (/^172\.(1[6-9]|2\d|3[01])\./.test(host)) {
-      return false;
-    }
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 function cleanText(val: unknown, maxLen = 1500): string {
   if (typeof val !== 'string') return '';
-  return val.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, maxLen);
-}
-
-function getRoutingOffice(type: SubmissionType, fields: Record<string, string>): string {
-  switch (type) {
-    case 'sug-contact':
-      return fields.recipientOffice || 'Student Union Government Secretariat (UNIDEL)';
-    case 'sports-registration':
-      return `UNIDEL Sports Desk & Faculty Sports Coordinator (${fields.sport || 'Sports'})`;
-    case 'association-membership':
-      return `Student Affairs Associations Desk — ${fields.associationName || 'Cultural Association'}`;
-    case 'club-enquiry':
-      return `Student Affairs Clubs Desk — ${fields.clubCategory || 'Clubs & Societies'}`;
-    case 'innovation-idea':
-      return 'UNIDEL Student Innovation & Achievement Review Desk';
-    case 'welfare-feedback':
-      return fields.category === 'Bullying or harassment' || fields.category === 'Discrimination'
-        ? 'Student Affairs Division & Welfare Review Panel (Restricted Access)'
-        : 'Student Affairs Division — UNIDEL Student Welfare & Feedback Desk';
-    case 'achievement-nomination':
-      return 'Student Affairs & Directorate of Academic Affairs Verification Desk';
-  }
+  return val
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .trim()
+    .slice(0, maxLen);
 }
 
 function validateSubmissionFields(
@@ -234,6 +150,15 @@ function validateSubmissionFields(
         requireField('department', 'Department') ||
         requireField('category', 'Message Category') ||
         requireField('details', 'Message Details', 10);
+      if (err) return {valid: false, error: err, fields};
+      return {valid: true, fields};
+    }
+    case 'general-enquiry': {
+      const email = fields.email || fields.contactInfo || '';
+      if (!email || !email.includes('@')) {
+        return {valid: false, error: 'Please enter a valid email address.', fields};
+      }
+      const err = requireField('details', 'Details', 4);
       if (err) return {valid: false, error: err, fields};
       return {valid: true, fields};
     }
@@ -317,6 +242,38 @@ function validateSubmissionFields(
   }
 }
 
+async function postToGoogleAppsScript(payload: Record<string, unknown>) {
+  const scriptRes = await fetch(GOOGLE_SCRIPT_URL, {
+    method: 'POST',
+    headers: {'Content-Type': 'text/plain;charset=utf-8'},
+    redirect: 'follow',
+    body: JSON.stringify(payload),
+  });
+
+  const rawText = await scriptRes.text();
+  let parsed: {
+    submitted?: boolean;
+    delivered?: boolean;
+    referenceId?: string;
+    routedTo?: string;
+    worksheet?: string;
+    submittedAt?: string;
+    attachmentAccepted?: boolean;
+    attachmentName?: string;
+    message?: string;
+    error?: string;
+  };
+  try {
+    parsed = JSON.parse(rawText);
+  } catch {
+    throw new Error(
+      'Google Apps Script returned an unexpected non-JSON response. Verify Web App deployment permissions ("Execute as: Me", "Who has access: Anyone").'
+    );
+  }
+
+  return {ok: scriptRes.ok, data: parsed};
+}
+
 async function createServer() {
   const app = express();
   app.disable('x-powered-by');
@@ -325,20 +282,14 @@ async function createServer() {
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     next();
   });
-  app.use(express.json({limit: '1mb'}));
+  app.use(express.json({limit: '3mb'}));
 
   app.get('/api/suggestions/status', (_req, res) => {
-    const appsScriptConfigured = isAllowedAppsScriptUrl(GOOGLE_APPS_SCRIPT_URL);
-    const googleFormConfigured = isAllowedGoogleFormUrl(GOOGLE_FORM_URL);
-    const configured = appsScriptConfigured || googleFormConfigured;
+    const appsScriptConfigured = isAllowedAppsScriptUrl(GOOGLE_SCRIPT_URL);
     res.json({
-      googleFormConfigured: configured,
+      googleFormConfigured: appsScriptConfigured,
       appsScriptConfigured,
-      mode: appsScriptConfigured
-        ? 'google-sheets-connected'
-        : googleFormConfigured
-        ? 'google-forms-connected'
-        : 'unavailable-until-configured',
+      mode: appsScriptConfigured ? 'google-sheets-connected' : 'unavailable-until-configured',
     });
   });
 
@@ -350,7 +301,6 @@ async function createServer() {
     }
 
     const required: (keyof SuggestionPayload)[] = ['name', 'faculty', 'department', 'suggestion'];
-
     for (const field of required) {
       if (!body[field] || String(body[field]).trim().length === 0) {
         res.status(400).json({
@@ -361,121 +311,53 @@ async function createServer() {
       }
     }
 
-    if (isAllowedAppsScriptUrl(GOOGLE_APPS_SCRIPT_URL)) {
-      try {
-        const scriptRes = await fetch(GOOGLE_APPS_SCRIPT_URL, {
-          method: 'POST',
-          headers: {'Content-Type': 'text/plain;charset=utf-8'},
-          redirect: 'follow',
-          body: JSON.stringify({
-            submissionType: 'suggestion-box',
-            fields: {
-              name: cleanText(body.name, 250),
-              faculty: cleanText(body.faculty, 250),
-              department: cleanText(body.department, 250),
-              suggestion: cleanText(body.suggestion, 2500),
-              source: cleanText(body.source || 'quick-suggestion-box', 120),
-            },
-          }),
-        });
-        const scriptData = (await scriptRes.json()) as {
-          submitted?: boolean;
-          delivered?: boolean;
-          referenceId?: string;
-          message?: string;
-          error?: string;
-        };
-        if (!scriptRes.ok || (!scriptData.delivered && !scriptData.submitted)) {
-          res.status(502).json({
-            delivered: false,
-            error: scriptData.error || 'Could not deliver suggestion to Google Sheets.',
-          });
-          return;
-        }
-        res.json({
-          delivered: true,
-          referenceId: scriptData.referenceId,
-          submittedAt: new Date().toISOString(),
-          message:
-            scriptData.message || 'Thank you. Your suggestion has been submitted successfully.',
-        });
-        return;
-      } catch (err) {
-        const msg = err instanceof Error ? err.message : 'Network error';
-        res.status(502).json({
-          delivered: false,
-          error: `Could not deliver suggestion to Google Sheets (${msg}).`,
-        });
-        return;
-      }
-    }
-
-    const targetUrl = GOOGLE_FORM_URL;
-
-    if (!targetUrl) {
+    if (!isAllowedAppsScriptUrl(GOOGLE_SCRIPT_URL)) {
       res.status(503).json({
         delivered: false,
         unavailable: true,
-        error: 'Suggestion submission is not yet connected.',
-      });
-      return;
-    }
-
-    if (!isAllowedGoogleFormUrl(targetUrl)) {
-      res.status(400).json({
-        delivered: false,
         error:
-          'Invalid GOOGLE_FORM_URL. Only official https://docs.google.com/forms/.../formResponse endpoints are supported.',
+          'Google Sheets connection is not configured yet. Deploy google-apps-script/Code.gs and paste the /exec URL into GOOGLE_SCRIPT_URL.',
       });
       return;
-    }
-
-    const params = new URLSearchParams();
-    const values: Record<string, string> = {
-      name: String(body.name).trim(),
-      faculty: String(body.faculty).trim(),
-      department: String(body.department).trim(),
-      suggestion: String(body.suggestion).trim(),
-    };
-
-    for (const [fieldKey, value] of Object.entries(values)) {
-      const mappedKey = GOOGLE_FORM_ENTRY_MAP[fieldKey] || fieldKey;
-      params.append(mappedKey, value);
     }
 
     try {
-      const response = await fetch(targetUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+      const {ok, data} = await postToGoogleAppsScript({
+        submissionType: 'suggestion-box',
+        fields: {
+          name: cleanText(body.name, 250),
+          faculty: cleanText(body.faculty, 250),
+          department: cleanText(body.department, 250),
+          suggestion: cleanText(body.suggestion, 2500),
+          source: cleanText(body.source || 'quick-suggestion-box', 120),
         },
-        body: params.toString(),
       });
 
-      if (!response.ok) {
+      if (!ok || (!data.delivered && !data.submitted)) {
         res.status(502).json({
           delivered: false,
-          error: `The configured Google Form returned HTTP ${response.status}. Please check GOOGLE_FORM_URL and entry field mappings.`,
+          error: data.error || 'Could not record suggestion in Google Sheets.',
         });
         return;
       }
 
       res.json({
         delivered: true,
-        submittedAt: new Date().toISOString(),
-        message: 'Thank you. Your suggestion has been submitted successfully.',
+        referenceId: data.referenceId,
+        submittedAt: data.submittedAt || new Date().toISOString(),
+        message:
+          data.message || 'Thank you. Your suggestion has been saved to Google Sheets.',
       });
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Network error';
       res.status(502).json({
         delivered: false,
-        error: `Could not deliver submission to Google Forms (${msg}).`,
+        error: `Could not deliver suggestion to Google Sheets (${msg}).`,
       });
     }
   });
 
-  // Unified confidential student submission endpoint for Welfare Centre, SUG Contact, Sports,
-  // Associations, Clubs, Innovation Hub, and Achievement Nominations (supports secure file upload).
+  // Unified confidential Google Sheets forwarding endpoint for all portal forms
   app.post(
     '/api/submissions',
     (req: Request, res: Response, next: NextFunction) => {
@@ -499,9 +381,11 @@ async function createServer() {
         res.status(400).json({submitted: false, error: 'Automated submission rejected.'});
         return;
       }
+
       const submissionType = cleanText(rawBody.submissionType, 40) as SubmissionType;
       const validTypes: SubmissionType[] = [
         'sug-contact',
+        'general-enquiry',
         'sports-registration',
         'association-membership',
         'club-enquiry',
@@ -527,7 +411,15 @@ async function createServer() {
         return;
       }
 
-      let attachmentMeta: StoredSubmission['attachmentMeta'];
+      let attachmentMeta:
+        | {
+            fileName: string;
+            mimeType: string;
+            sizeBytes: number;
+            base64Data: string;
+          }
+        | undefined;
+
       if (req.file) {
         if (!verifyMagicBytes(req.file.buffer, req.file.mimetype)) {
           res.status(400).json({
@@ -540,91 +432,57 @@ async function createServer() {
         const safeExt = path.extname(req.file.originalname || '').toLowerCase();
         const sha256 = crypto.createHash('sha256').update(req.file.buffer).digest('hex');
         attachmentMeta = {
-          safeName: `upload-${sha256.slice(0, 12)}${safeExt}`,
+          fileName: `upload-${sha256.slice(0, 12)}${safeExt}`,
           mimeType: req.file.mimetype,
           sizeBytes: req.file.size,
-          sha256,
+          base64Data: req.file.buffer.toString('base64'),
         };
       }
 
-      const referenceId = `UNIDEL-${submissionType.slice(0, 3).toUpperCase()}-${crypto
-        .randomBytes(4)
-        .toString('hex')
-        .toUpperCase()}`;
-      const submittedAt = new Date().toISOString();
-      const routedTo = getRoutingOffice(submissionType, validation.fields);
-
-      const record: StoredSubmission = {
-        referenceId,
-        submissionType,
-        routedTo,
-        submittedAt,
-        fields: validation.fields,
-        attachmentMeta,
-      };
-
-      if (PRIVATE_INTAKE_QUEUE.length >= MAX_QUEUE_SIZE) {
-        PRIVATE_INTAKE_QUEUE.shift();
-      }
-      PRIVATE_INTAKE_QUEUE.push(record);
-
-      let forwardedExternally = false;
-      if (isAllowedAppsScriptUrl(GOOGLE_APPS_SCRIPT_URL)) {
-        try {
-          const scriptRes = await fetch(GOOGLE_APPS_SCRIPT_URL, {
-            method: 'POST',
-            headers: {'Content-Type': 'text/plain;charset=utf-8'},
-            redirect: 'follow',
-            body: JSON.stringify({
-              submissionType,
-              fields: validation.fields,
-              attachmentMeta: attachmentMeta
-                ? {
-                    fileName: attachmentMeta.safeName,
-                    mimeType: attachmentMeta.mimeType,
-                    sizeBytes: attachmentMeta.sizeBytes,
-                  }
-                : null,
-            }),
-          });
-          forwardedExternally = scriptRes.ok;
-        } catch {
-          forwardedExternally = false;
-        }
-      } else if (
-        INSTITUTIONAL_INTAKE_WEBHOOK_URL &&
-        isAllowedWebhookUrl(INSTITUTIONAL_INTAKE_WEBHOOK_URL)
-      ) {
-        try {
-          const webhookRes = await fetch(INSTITUTIONAL_INTAKE_WEBHOOK_URL, {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({
-              referenceId,
-              submissionType,
-              routedTo,
-              submittedAt,
-              fields: validation.fields,
-              hasAttachment: Boolean(attachmentMeta),
-              attachmentMeta,
-            }),
-          });
-          forwardedExternally = webhookRes.ok;
-        } catch {
-          forwardedExternally = false;
-        }
+      if (!isAllowedAppsScriptUrl(GOOGLE_SCRIPT_URL)) {
+        res.status(503).json({
+          submitted: false,
+          error:
+            'Google Sheets connection is not configured yet. Deploy google-apps-script/Code.gs and paste your /exec URL into GOOGLE_SCRIPT_URL.',
+        });
+        return;
       }
 
-      res.status(201).json({
-        submitted: true,
-        referenceId,
-        routedTo,
-        submittedAt,
-        forwardedExternally,
-        attachmentAccepted: Boolean(attachmentMeta),
-        attachmentName: attachmentMeta?.safeName,
-        message: `Submission recorded confidentially (Ref: ${referenceId}) and routed to ${routedTo}.`,
-      });
+      try {
+        const {ok, data} = await postToGoogleAppsScript({
+          submissionType,
+          fields: validation.fields,
+          attachmentMeta: attachmentMeta || null,
+        });
+
+        if (!ok || !data.submitted) {
+          res.status(502).json({
+            submitted: false,
+            error: data.error || 'Could not record submission in Google Sheets.',
+          });
+          return;
+        }
+
+        res.status(201).json({
+          submitted: true,
+          referenceId: data.referenceId,
+          routedTo: data.routedTo,
+          worksheet: data.worksheet,
+          submittedAt: data.submittedAt || new Date().toISOString(),
+          forwardedExternally: true,
+          attachmentAccepted: Boolean(data.attachmentAccepted),
+          attachmentName: data.attachmentName,
+          message:
+            data.message ||
+            `Submission saved to Google Sheets (Ref: ${data.referenceId}).`,
+        });
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Network error';
+        res.status(502).json({
+          submitted: false,
+          error: `Unable to save submission to Google Sheets (${msg}).`,
+        });
+      }
     }
   );
 

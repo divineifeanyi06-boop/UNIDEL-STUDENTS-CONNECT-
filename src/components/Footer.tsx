@@ -3,6 +3,7 @@ import {ChevronRight} from 'lucide-react';
 import {PageRoute} from '../types/university';
 import {UNIVERSITY_CONTACT} from '../data/universityData';
 import {UniversityLogo} from './UniversityLogo';
+import {submitInstitutionalForm} from '../services/submissionService';
 
 interface FooterProps {
   onNavigate: (route: PageRoute, param?: string) => void;
@@ -10,18 +11,55 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({onNavigate}) => {
   const [updateEmail, setUpdateEmail] = useState('');
+  const [subscribing, setSubscribing] = useState(false);
   const [updateNotice, setUpdateNotice] = useState('');
+  const [updateIsError, setUpdateIsError] = useState(false);
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!updateEmail.trim() || !updateEmail.includes('@')) {
+    if (subscribing) return;
+
+    const cleanEmail = updateEmail.trim();
+    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setUpdateIsError(true);
       setUpdateNotice('Please enter a valid email address.');
       return;
     }
-    setUpdateNotice(
-      'Email alert subscription backend integration is pending. Please check live circulars directly on unidel.edu.ng.'
-    );
-    setUpdateEmail('');
+
+    setSubscribing(true);
+    setUpdateNotice('');
+    setUpdateIsError(false);
+
+    try {
+      const response = await submitInstitutionalForm('general-enquiry', {
+        enquiryType: 'Updates Alert Subscription',
+        recipientOffice: 'UNIDEL Portal Information & Updates Desk',
+        email: cleanEmail,
+        contactInfo: cleanEmail,
+        category: 'Updates Alerts',
+        details: 'Subscribed for official UNIDEL student portal updates alerts.',
+      });
+
+      if (!response.submitted) {
+        setUpdateIsError(true);
+        setUpdateNotice(
+          response.error ||
+            'Could not save your subscription to Google Sheets. Please try again.'
+        );
+        return;
+      }
+
+      setUpdateIsError(false);
+      setUpdateNotice(
+        response.message || 'Thank you. Your email update alert subscription has been saved.'
+      );
+      setUpdateEmail('');
+    } catch {
+      setUpdateIsError(true);
+      setUpdateNotice('Network error while connecting to Google Sheets. Please try again.');
+    } finally {
+      setSubscribing(false);
+    }
   };
 
   return (
@@ -187,26 +225,34 @@ export const Footer: React.FC<FooterProps> = ({onNavigate}) => {
                   htmlFor="footer-updates-email"
                   className="block font-ui text-[14px] font-semibold text-[#C8962E]"
                 >
-                  Updates Alerts (Backend Pending)
+                  Updates Alerts
                 </label>
                 <div className="flex items-stretch rounded-[6px] overflow-hidden bg-white border border-[#C9DBF5]">
                   <input
                     id="footer-updates-email"
                     type="email"
                     value={updateEmail}
+                    disabled={subscribing}
                     onChange={(e) => setUpdateEmail(e.target.value)}
                     placeholder="Enter your email address"
-                    className="flex-1 min-w-0 px-3 py-2 text-[14px] text-[#0F172A] placeholder:text-[#64748B] bg-white focus:outline-none"
+                    className="flex-1 min-w-0 px-3 py-2 text-[14px] text-[#0F172A] placeholder:text-[#64748B] bg-white focus:outline-none disabled:opacity-70"
                   />
                   <button
                     type="submit"
-                    className="cta px-3.5 min-h-[40px] unidel-btn-gold rounded-none border-0 border-l border-[#A97C20] text-[14px] flex items-center justify-center shrink-0"
+                    disabled={subscribing}
+                    aria-busy={subscribing}
+                    className={`cta ${subscribing ? 'is-loading' : ''} px-3.5 min-h-[40px] unidel-btn-gold rounded-none border-0 border-l border-[#A97C20] text-[14px] flex items-center justify-center shrink-0`}
                   >
-                    Subscribe
+                    {subscribing ? 'Saving...' : 'Subscribe'}
                   </button>
                 </div>
                 {updateNotice && (
-                  <p className="font-ui text-[14px] text-white bg-[#0B1220] border border-[#103B82] rounded-[4px] px-2.5 py-1.5 leading-snug">
+                  <p
+                    role={updateIsError ? 'alert' : 'status'}
+                    className={`font-ui text-[14px] text-white bg-[#0B1220] border rounded-[4px] px-2.5 py-1.5 leading-snug ${
+                      updateIsError ? 'border-[#C62838]' : 'border-[#C8962E]'
+                    }`}
+                  >
                     {updateNotice}
                   </p>
                 )}

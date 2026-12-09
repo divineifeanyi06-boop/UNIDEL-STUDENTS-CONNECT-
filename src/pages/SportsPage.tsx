@@ -70,6 +70,7 @@ export const SportsPage: React.FC<SportsPageProps> = ({initialSport, onNavigate}
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
     setErrorMsg('');
     setResult(null);
 

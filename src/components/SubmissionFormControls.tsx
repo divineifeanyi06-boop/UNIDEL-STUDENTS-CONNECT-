@@ -45,6 +45,12 @@ export const SubmissionStatusBanner: React.FC<ConfirmationBannerProps> = ({
             <strong className="text-[#0F172A]">Assigned Office:</strong>{' '}
             <span className="font-semibold text-[#0F172A]">{result.routedTo}</span>
           </div>
+          {result.worksheet && (
+            <div className="sm:col-span-2">
+              <strong className="text-[#0F172A]">Google Sheet Tab:</strong>{' '}
+              <span className="font-semibold text-[#0F172A]">{result.worksheet}</span>
+            </div>
+          )}
           {result.attachmentAccepted && (
             <div className="sm:col-span-2">
               <strong className="text-[#0F172A]">Supporting File Verified:</strong>{' '}

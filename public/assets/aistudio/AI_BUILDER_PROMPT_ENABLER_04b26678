@@ -1,0 +1,166 @@
+﻿UNIDEL PROJECT — MIGRATE TO GOOGLE SHEETS ONLY
+
+
+Edit the existing UNIDEL Student Information & Engagement Portal. Do not rebuild the website or redesign the interface.
+
+
+1. REMOVE UNNECESSARY BACKEND SERVICES
+
+
+Completely remove Firebase and all other backend/database integrations currently used by the project, including:
+
+
+- Firebase Authentication
+- Firestore
+- Firebase Storage
+- Firebase configuration and SDK dependencies
+- Supabase or any other database integration, if present
+- Unnecessary backend services and API dependencies
+
+
+Google Sheets must become the only database and data-storage solution for this project.
+
+
+Do not remove existing website pages, designs, animations, navigation, forms, features or content.
+
+
+2. CONNECT GOOGLE SHEETS
+
+
+Use Google Apps Script as the backend connection between the website and Google Sheets.
+
+
+Create a complete, working Google Apps Script containing:
+
+
+- "doGet(e)" for receiving and processing supported requests.
+- "doPost(e)" for receiving form submissions.
+- Functions for saving student submissions into the correct Google Sheets tabs.
+- Functions for retrieving approved website information where required.
+- Proper validation of submitted data.
+- Error handling and clear success/failure responses.
+- Timestamp recording for submissions.
+- Appropriate handling of optional file uploads, if supported by the existing forms.
+
+
+Create or use separate spreadsheet tabs for relevant records, such as:
+
+
+- Student Welfare and Feedback
+- Sports Registration
+- Association Membership
+- Student Proposals
+- General Enquiries
+
+
+Do not create unnecessary tabs. Preserve the existing form fields and their purposes.
+
+
+3. PROVIDE THE COMPLETE GOOGLE APPS SCRIPT CODE
+
+
+This is compulsory.
+
+
+Do not simply tell me to create a Google Sheet. Generate the complete, ready-to-paste Google Apps Script code.
+
+
+Include all necessary functions and explain exactly where to paste the code.
+
+
+The script must work with the website's existing forms and must not require Firebase or another database.
+
+
+4. PROVIDE THE GOOGLE SHEETS CONNECTION URL
+
+
+After preparing the Apps Script, explain how to:
+
+
+1. Create or select the Google Spreadsheet.
+2. Open Extensions → Apps Script.
+3. Paste and save the generated code.
+4. Deploy it as a Web App.
+5. Set the appropriate execution and access permissions.
+6. Copy the deployed Web App URL.
+
+
+Identify the exact URL I must copy. It should be the deployed Google Apps Script Web App URL ending in "/exec".
+
+
+Create a clearly identified configuration variable in the website, such as:
+
+
+"GOOGLE_SCRIPT_URL"
+
+
+Tell me exactly where to paste my deployed URL.
+
+
+Do not invent a deployment URL. I must receive the real URL after I deploy the script.
+
+
+5. CONNECT ALL EXISTING FORMS
+
+
+Update the existing frontend so that every relevant form submits to Google Sheets through the Apps Script URL.
+
+
+After submission:
+
+
+- Show a clear success message when the submission is saved.
+- Show a meaningful error message if submission fails.
+- Prevent accidental duplicate submissions.
+- Display a loading state while processing.
+- Validate required fields before submission.
+
+
+Do not falsely display a success message when the data has not been saved.
+
+
+6. SECURITY AND DATA HANDLING
+
+
+- Do not expose private credentials or secret keys in frontend code.
+- Validate and sanitize submitted information.
+- Do not make private student welfare reports publicly accessible.
+- Do not expose spreadsheet records through unrestricted read functions.
+- Keep sensitive submissions accessible only to authorized personnel through the appropriate Google account permissions.
+- Do not store passwords or implement unnecessary authentication.
+
+
+7. FINAL CLEANUP AND VERIFICATION
+
+
+Search the entire project and remove obsolete Firebase and other database references, imports, configuration files and dependencies that are no longer needed.
+
+
+Verify that:
+
+
+- The website still opens and navigates correctly.
+- All existing pages and features remain available.
+- All relevant forms connect to Google Sheets.
+- Submissions are saved in the correct spreadsheet tabs.
+- Existing memo and PDF download functionality still works.
+- No Firebase or unnecessary database dependency remains.
+- No existing website functionality has been broken.
+
+
+8. FINAL DELIVERABLES
+
+
+When finished, provide:
+
+
+1. The complete Google Apps Script code.
+2. The exact Google Sheets setup instructions.
+3. The deployment instructions.
+4. The location where I must paste my Google Apps Script Web App URL.
+5. The list of Firebase and other backend services removed.
+6. The list of website files changed.
+7. The results of the connection and form-submission tests.
+
+
+IMPORTANT: Do not stop after explaining the process. Generate the actual Apps Script code and implement the frontend integration. I will create the spreadsheet, deploy the script and provide the resulting Web App URL.

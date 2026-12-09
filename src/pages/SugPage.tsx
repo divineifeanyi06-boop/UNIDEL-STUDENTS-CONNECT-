@@ -42,6 +42,7 @@ export const SugPage: React.FC<SugPageProps> = ({onNavigate}) => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
     setErrorMsg('');
     setResult(null);
 

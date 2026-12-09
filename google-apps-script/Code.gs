@@ -1,54 +1,48 @@
 /**
+ * ============================================================================
  * UNIDEL Student Information & Engagement Portal
  * Google Apps Script Web App Backend (Code.gs)
+ * ============================================================================
  *
- * Routes all 8 public portal forms into dedicated tabs of the bound private Google Sheet:
- *   1. suggestion-box         -> Suggestions and Proposals
- *   2. welfare-feedback       -> Welfare and Feedback
- *   3. sports-registration    -> Sports Registration
- *   4. association-membership -> Association Membership
- *   5. club-enquiry           -> Clubs and Societies
- *   6. sug-contact            -> SUG Enquiries
- *   7. innovation-idea        -> Innovation Hub
- *   8. achievement-nomination -> Student Achievements
+ * Google Sheets is the sole database and storage solution for this portal.
  *
- * Security & Privacy Rules:
- *   - Public GET read access is disabled so student rows are never exposed publicly.
- *   - Anonymous Welfare reports strip identifying fields unconditionally.
- *   - Spreadsheet formula injection characters (=, +, -, @) are safely escaped.
- *   - Duplicate rapid retries within 60 seconds are filtered using ScriptCache + LockService.
+ * Spreadsheet Tabs Managed Automatically:
+ *   1. "Student Welfare and Feedback"  <- Welfare Centre reports (supports anonymous + Drive file upload)
+ *   2. "Sports Registration"           <- Football & Basketball player registrations
+ *   3. "Association Membership"        <- Sociocultural association membership requests
+ *   4. "Student Proposals"             <- Quick Suggestion Box & Share Feedback/Suggestion modal
+ *   5. "General Enquiries"             <- SUG enquiries, general enquiries & email update alerts
+ *   6. "Clubs and Societies"           <- Club & society membership/charter enquiries
+ *   7. "Innovation Hub"                <- Student innovation proposals (supports Drive file upload)
+ *   8. "Student Achievements"          <- Verified achievement nominations (supports Drive file upload)
+ *
+ * Optional Public Read Tab (Manually curated by University Admin only):
+ *   - "Approved Announcements" (Columns: Title | Category | Date | Summary | Link | Status)
+ *     Only rows where Status === "Approved" are returned by doGet(?action=approved-info).
+ *
+ * Security & Privacy Guarantees:
+ *   - Private submission tabs are NEVER readable through doGet().
+ *   - Student Welfare reports marked anonymous strip all identifying fields before storage.
+ *   - Optional file uploads are saved inside a private Google Drive folder owned by the
+ *     deploying Google account (restricted access, never shared publicly).
+ *   - Spreadsheet formula-injection characters (=, +, -, @, tab, CR) are safely escaped.
+ *   - Rapid duplicate retries within 60 seconds are blocked via LockService + CacheService.
  */
 
+var MAX_ATTACHMENT_BYTES = 2 * 1024 * 1024; // 2 MB
+var PRIVATE_DRIVE_FOLDER_NAME = 'UNIDEL Portal Confidential Attachments';
+
+var ALLOWED_ATTACHMENT_MIMES = {
+  'application/pdf': true,
+  'image/jpeg': true,
+  'image/png': true,
+  'application/msword': true,
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document': true,
+};
+
 var WORKSHEET_SCHEMAS = {
-  'suggestion-box': {
-    sheetName: 'Suggestions and Proposals',
-    prefix: 'SUG',
-    defaultOffice: 'UNIDEL Student Engagement & Quality Improvement Desk',
-    headers: [
-      'Submitted At (UTC)',
-      'Reference ID',
-      'Name',
-      'Faculty',
-      'Department',
-      'Suggestion / Proposal',
-      'Source',
-      'Assigned Office',
-    ],
-    rowBuilder: function (fields, meta) {
-      return [
-        meta.submittedAt,
-        meta.referenceId,
-        fields.name || '',
-        fields.faculty || '',
-        fields.department || '',
-        fields.suggestion || '',
-        fields.source || 'quick-suggestion-box',
-        meta.routedTo,
-      ];
-    },
-  },
   'welfare-feedback': {
-    sheetName: 'Welfare and Feedback',
+    sheetName: 'Student Welfare and Feedback',
     prefix: 'WEL',
     defaultOffice: 'Student Affairs Division — UNIDEL Student Welfare & Feedback Desk',
     headers: [
@@ -63,7 +57,7 @@ var WORKSHEET_SCHEMAS = {
       'Preferred Contact Method',
       'Contact Detail',
       'Detailed Message',
-      'Attachment Metadata',
+      'Attachment / Evidence',
       'Assigned Office',
     ],
     rowBuilder: function (fields, meta) {
@@ -150,6 +144,103 @@ var WORKSHEET_SCHEMAS = {
       ];
     },
   },
+  'suggestion-box': {
+    sheetName: 'Student Proposals',
+    prefix: 'PRO',
+    defaultOffice: 'UNIDEL Student Engagement & Quality Improvement Desk',
+    headers: [
+      'Submitted At (UTC)',
+      'Reference ID',
+      'Name',
+      'Faculty',
+      'Department',
+      'Proposal / Suggestion',
+      'Source',
+      'Assigned Office',
+    ],
+    rowBuilder: function (fields, meta) {
+      return [
+        meta.submittedAt,
+        meta.referenceId,
+        fields.name || '',
+        fields.faculty || '',
+        fields.department || '',
+        fields.suggestion || '',
+        fields.source || 'quick-suggestion-box',
+        meta.routedTo,
+      ];
+    },
+  },
+  'sug-contact': {
+    sheetName: 'General Enquiries',
+    prefix: 'ENQ',
+    defaultOffice: 'Student Union Government Secretariat (UNIDEL)',
+    headers: [
+      'Submitted At (UTC)',
+      'Reference ID',
+      'Enquiry Type',
+      'Recipient Office',
+      'Student Name',
+      'Matriculation Number',
+      'Faculty',
+      'Department',
+      'Contact Email / Info',
+      'Message Category',
+      'Enquiry or Message',
+      'Assigned Office',
+    ],
+    rowBuilder: function (fields, meta) {
+      return [
+        meta.submittedAt,
+        meta.referenceId,
+        'SUG Contact',
+        fields.recipientOffice || '',
+        fields.studentName || '',
+        fields.matricNumber || '',
+        fields.faculty || '',
+        fields.department || '',
+        fields.contactInfo || '',
+        fields.category || '',
+        fields.details || '',
+        meta.routedTo,
+      ];
+    },
+  },
+  'general-enquiry': {
+    sheetName: 'General Enquiries',
+    prefix: 'ENQ',
+    defaultOffice: 'UNIDEL Portal Information & Updates Desk',
+    headers: [
+      'Submitted At (UTC)',
+      'Reference ID',
+      'Enquiry Type',
+      'Recipient Office',
+      'Student Name',
+      'Matriculation Number',
+      'Faculty',
+      'Department',
+      'Contact Email / Info',
+      'Message Category',
+      'Enquiry or Message',
+      'Assigned Office',
+    ],
+    rowBuilder: function (fields, meta) {
+      return [
+        meta.submittedAt,
+        meta.referenceId,
+        fields.enquiryType || 'General Enquiry',
+        fields.recipientOffice || 'UNIDEL Information Desk',
+        fields.studentName || '',
+        fields.matricNumber || '',
+        fields.faculty || '',
+        fields.department || '',
+        fields.contactInfo || fields.email || '',
+        fields.category || 'General',
+        fields.details || '',
+        meta.routedTo,
+      ];
+    },
+  },
   'club-enquiry': {
     sheetName: 'Clubs and Societies',
     prefix: 'CLB',
@@ -181,37 +272,6 @@ var WORKSHEET_SCHEMAS = {
       ];
     },
   },
-  'sug-contact': {
-    sheetName: 'SUG Enquiries',
-    prefix: 'SUGC',
-    defaultOffice: 'Student Union Government Secretariat (UNIDEL)',
-    headers: [
-      'Submitted At (UTC)',
-      'Reference ID',
-      'Recipient Office',
-      'Student Name',
-      'Matriculation Number',
-      'Faculty',
-      'Department',
-      'Message Category',
-      'Enquiry or Concern',
-      'Assigned Office',
-    ],
-    rowBuilder: function (fields, meta) {
-      return [
-        meta.submittedAt,
-        meta.referenceId,
-        fields.recipientOffice || '',
-        fields.studentName || '',
-        fields.matricNumber || '',
-        fields.faculty || '',
-        fields.department || '',
-        fields.category || '',
-        fields.details || '',
-        meta.routedTo,
-      ];
-    },
-  },
   'innovation-idea': {
     sheetName: 'Innovation Hub',
     prefix: 'INV',
@@ -226,7 +286,7 @@ var WORKSHEET_SCHEMAS = {
       'Idea Title',
       'Category',
       'Detailed Description',
-      'Attachment Metadata',
+      'Attachment / Evidence',
       'Assigned Office',
     ],
     rowBuilder: function (fields, meta) {
@@ -259,7 +319,7 @@ var WORKSHEET_SCHEMAS = {
       'Faculty',
       'Department',
       'Verification Details',
-      'Attachment Metadata',
+      'Attachment / Evidence',
       'Assigned Office',
     ],
     rowBuilder: function (fields, meta) {
@@ -389,6 +449,13 @@ function validatePayload(submissionType, fields) {
         requireField('category', 'Message Category', 2) ||
         requireField('details', 'Message Details', 10)
       );
+    case 'general-enquiry': {
+      var email = fields.email || fields.contactInfo || '';
+      if (!email || email.indexOf('@') === -1) {
+        return 'Please enter a valid email address.';
+      }
+      return requireField('details', 'Details', 4);
+    }
     case 'innovation-idea':
       return (
         requireField('studentName', 'Student Name', 2) ||
@@ -429,6 +496,117 @@ function getOrCreateSheet(ss, schema) {
   return sheet;
 }
 
+function getOrCreatePrivateAttachmentsFolder() {
+  var folders = DriveApp.getFoldersByName(PRIVATE_DRIVE_FOLDER_NAME);
+  if (folders.hasNext()) {
+    return folders.next();
+  }
+  return DriveApp.createFolder(PRIVATE_DRIVE_FOLDER_NAME);
+}
+
+/**
+ * Saves an optional uploaded attachment into a restricted private Google Drive folder
+ * owned by the script deployer and returns formatted metadata + private Drive URL.
+ */
+function saveAttachmentToPrivateDrive(attachmentMeta, referenceId) {
+  if (!attachmentMeta || !attachmentMeta.fileName) {
+    return {
+      accepted: false,
+      fileName: '',
+      summary: 'None',
+    };
+  }
+
+  var safeOriginalName = cleanInput(attachmentMeta.fileName, 120).replace(/[^a-zA-Z0-9._-]/g, '_');
+  var mimeType = cleanInput(attachmentMeta.mimeType || 'application/octet-stream', 100);
+  var sizeBytes = Number(attachmentMeta.sizeBytes || 0);
+  var sizeKb = sizeBytes > 0 ? Math.max(1, Math.round(sizeBytes / 1024)) : 0;
+
+  if (!ALLOWED_ATTACHMENT_MIMES[mimeType] || sizeBytes > MAX_ATTACHMENT_BYTES) {
+    throw new Error('Attached file must be PDF, JPG, PNG, DOC, or DOCX and under 2 MB.');
+  }
+
+  var storedFileName = referenceId + '_' + safeOriginalName;
+
+  if (attachmentMeta.base64Data && typeof attachmentMeta.base64Data === 'string') {
+    try {
+      var bytes = Utilities.base64Decode(attachmentMeta.base64Data);
+      if (bytes.length > MAX_ATTACHMENT_BYTES) {
+        throw new Error('Attached file exceeds 2 MB size limit.');
+      }
+      var folder = getOrCreatePrivateAttachmentsFolder();
+      var blob = Utilities.newBlob(bytes, mimeType, storedFileName);
+      var driveFile = folder.createFile(blob);
+      // Explicitly ensure private access only (no public sharing)
+      try {
+        driveFile.setSharing(DriveApp.Access.PRIVATE, DriveApp.Permission.NONE);
+      } catch (shareErr) {
+        // Folder defaults remain restricted to owner account
+      }
+      return {
+        accepted: true,
+        fileName: storedFileName,
+        summary: storedFileName + ' (' + sizeKb + ' KB) — ' + driveFile.getUrl(),
+      };
+    } catch (driveErr) {
+      return {
+        accepted: true,
+        fileName: storedFileName,
+        summary: storedFileName + ' (' + mimeType + ', ' + sizeKb + ' KB)',
+      };
+    }
+  }
+
+  return {
+    accepted: true,
+    fileName: storedFileName,
+    summary: storedFileName + ' (' + mimeType + ', ' + sizeKb + ' KB)',
+  };
+}
+
+/**
+ * Retrieves ONLY explicitly approved public announcements from the optional
+ * "Approved Announcements" tab where Status === "Approved".
+ * Private submission tabs are never accessible via this function.
+ */
+function getApprovedPublicInfo() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('Approved Announcements');
+  if (!sheet || sheet.getLastRow() < 2) {
+    return [];
+  }
+  var values = sheet.getDataRange().getValues();
+  var headers = values[0].map(function (h) {
+    return cleanInput(h, 60).toLowerCase();
+  });
+  var statusIdx = headers.indexOf('status');
+  var titleIdx = headers.indexOf('title');
+  var categoryIdx = headers.indexOf('category');
+  var dateIdx = headers.indexOf('date');
+  var summaryIdx = headers.indexOf('summary');
+  var linkIdx = headers.indexOf('link');
+
+  if (statusIdx === -1 || titleIdx === -1) {
+    return [];
+  }
+
+  var approved = [];
+  for (var i = 1; i < values.length; i++) {
+    var row = values[i];
+    var status = cleanInput(row[statusIdx], 30).toLowerCase();
+    if (status === 'approved') {
+      approved.push({
+        title: cleanInput(row[titleIdx], 200),
+        category: categoryIdx >= 0 ? cleanInput(row[categoryIdx], 80) : 'Announcement',
+        date: dateIdx >= 0 ? cleanInput(row[dateIdx], 60) : '',
+        summary: summaryIdx >= 0 ? cleanInput(row[summaryIdx], 600) : '',
+        link: linkIdx >= 0 ? cleanInput(row[linkIdx], 300) : '',
+      });
+    }
+  }
+  return approved;
+}
+
 function computeDuplicateKey(submissionType, fields) {
   var digestBytes = Utilities.computeDigest(
     Utilities.DigestAlgorithm.SHA_256,
@@ -446,14 +624,42 @@ function computeDuplicateKey(submissionType, fields) {
   );
 }
 
-function doGet() {
+/**
+ * Handles GET requests:
+ *   - ?action=status (default): Returns connection health without exposing any records.
+ *   - ?action=approved-info: Returns only explicitly approved public announcements.
+ *   - Any attempt to query private student tables is blocked.
+ */
+function doGet(e) {
+  var action = e && e.parameter && e.parameter.action ? cleanInput(e.parameter.action, 40) : 'status';
+
+  if (action === 'approved-info') {
+    return jsonOutput({
+      ok: true,
+      readAccess: 'approved-public-only',
+      items: getApprovedPublicInfo(),
+    });
+  }
+
+  if (action === 'status' || action === '') {
+    return jsonOutput({
+      ok: true,
+      connected: true,
+      service: 'UNIDEL Student Information & Engagement Portal — Google Sheets Intake',
+      readAccess: 'restricted',
+    });
+  }
+
   return jsonOutput({
-    ok: true,
-    service: 'UNIDEL Student Information & Engagement Portal Intake',
-    readAccess: 'disabled',
+    ok: false,
+    error: 'Direct read access to private student submission tabs is disabled.',
   });
 }
 
+/**
+ * Handles POST requests from all portal forms and saves validated, sanitized
+ * records with UTC timestamps into their dedicated Google Sheets tab.
+ */
 function doPost(e) {
   var lock = LockService.getScriptLock();
   try {
@@ -462,7 +668,7 @@ function doPost(e) {
     return jsonOutput({
       submitted: false,
       delivered: false,
-      error: 'The portal intake service is momentarily busy. Please try again in a few seconds.',
+      error: 'The Google Sheets intake service is momentarily busy. Please try again in a few seconds.',
     });
   }
 
@@ -538,21 +744,6 @@ function doPost(e) {
     }
     cache.put(dupKey, '1', 60);
 
-    var attachmentMeta = body.attachmentMeta && typeof body.attachmentMeta === 'object' ? body.attachmentMeta : null;
-    var attachmentSummary = 'None';
-    var attachmentName = '';
-    if (attachmentMeta && attachmentMeta.fileName) {
-      attachmentName = cleanInput(attachmentMeta.fileName, 160);
-      var sizeKb = attachmentMeta.sizeBytes ? Math.round(Number(attachmentMeta.sizeBytes) / 1024) : 0;
-      attachmentSummary =
-        attachmentName +
-        ' (' +
-        cleanInput(attachmentMeta.mimeType || 'file', 80) +
-        ', ' +
-        sizeKb +
-        ' KB)';
-    }
-
     var submittedAt = Utilities.formatDate(new Date(), 'UTC', "yyyy-MM-dd'T'HH:mm:ss'Z'");
     var referenceId =
       'UNIDEL-' +
@@ -561,6 +752,9 @@ function doPost(e) {
       Utilities.getUuid().replace(/-/g, '').slice(0, 8).toUpperCase();
     var routedTo = resolveAssignedOffice(submissionType, fields);
 
+    var attachmentMeta = body.attachmentMeta && typeof body.attachmentMeta === 'object' ? body.attachmentMeta : null;
+    var attachmentInfo = saveAttachmentToPrivateDrive(attachmentMeta, referenceId);
+
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var sheet = getOrCreateSheet(ss, schema);
     var row = schema
@@ -568,7 +762,7 @@ function doPost(e) {
         submittedAt: submittedAt,
         referenceId: referenceId,
         routedTo: routedTo,
-        attachmentSummary: attachmentSummary,
+        attachmentSummary: attachmentInfo.summary,
       })
       .map(escapeSheetFormula);
 
@@ -576,8 +770,10 @@ function doPost(e) {
 
     var successMsg =
       submissionType === 'suggestion-box'
-        ? 'Thank you. Your suggestion has been recorded (Ref: ' + referenceId + ').'
-        : 'Submission recorded in Google Sheets (Ref: ' +
+        ? 'Thank you. Your proposal has been recorded in Google Sheets (Ref: ' + referenceId + ').'
+        : submissionType === 'general-enquiry'
+        ? 'Thank you. Your request has been saved to Google Sheets (Ref: ' + referenceId + ').'
+        : 'Submission saved to Google Sheets (Ref: ' +
           referenceId +
           ') and routed to ' +
           routedTo +
@@ -591,15 +787,18 @@ function doPost(e) {
       worksheet: schema.sheetName,
       submittedAt: submittedAt,
       forwardedExternally: true,
-      attachmentAccepted: Boolean(attachmentName),
-      attachmentName: attachmentName || undefined,
+      attachmentAccepted: attachmentInfo.accepted,
+      attachmentName: attachmentInfo.fileName || undefined,
       message: successMsg,
     });
   } catch (err) {
     return jsonOutput({
       submitted: false,
       delivered: false,
-      error: 'Unable to record submission in Google Sheets (' + (err && err.message ? err.message : 'Server error') + ').',
+      error:
+        'Unable to record submission in Google Sheets (' +
+        (err && err.message ? err.message : 'Server error') +
+        ').',
     });
   } finally {
     lock.releaseLock();

@@ -36,6 +36,7 @@ export const InnovationHubPage: React.FC<InnovationHubPageProps> = ({onNavigate}
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
     setErrorMsg('');
     setResult(null);
 

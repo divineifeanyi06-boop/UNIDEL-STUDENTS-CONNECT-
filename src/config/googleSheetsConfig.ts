@@ -1,18 +1,25 @@
 /**
- * Central Google Sheets (Apps Script Web App) Configuration
+ * Central Google Sheets (Google Apps Script Web App) Configuration
  *
- * After deploying google-apps-script/Code.gs as a Web App ("Execute as: Me",
- * "Who has access: Anyone"), set VITE_GOOGLE_APPS_SCRIPT_URL in your environment
- * or paste your live https://script.google.com/macros/s/.../exec URL below.
+ * SETUP INSTRUCTIONS:
+ * 1. Deploy google-apps-script/Code.gs as a Web App ("Execute as: Me", "Who has access: Anyone").
+ * 2. Copy the resulting Web App URL ending in "/exec"
+ *    (e.g. "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec").
+ * 3. Paste it as the fallback string below OR set VITE_GOOGLE_SCRIPT_URL in your environment.
  */
-export const GOOGLE_APPS_SCRIPT_WEB_APP_URL = (
-  import.meta.env.VITE_GOOGLE_APPS_SCRIPT_URL || ''
+export const GOOGLE_SCRIPT_URL = (
+  import.meta.env.VITE_GOOGLE_SCRIPT_URL ||
+  import.meta.env.VITE_GOOGLE_APPS_SCRIPT_URL ||
+  'https://script.google.com/macros/s/AKfycbx69TuEj7ImgGO-BArg7bWnkg-d18983siGtYs8m7rVz8uKIG1XZwp75hlxAf0pFc0X/exec'
 ).trim();
 
-export function isGoogleAppsScriptConfigured(): boolean {
-  if (!GOOGLE_APPS_SCRIPT_WEB_APP_URL) return false;
+// Alias retained for internal module clarity
+export const GOOGLE_APPS_SCRIPT_WEB_APP_URL = GOOGLE_SCRIPT_URL;
+
+export function isGoogleScriptConfigured(): boolean {
+  if (!GOOGLE_SCRIPT_URL) return false;
   try {
-    const parsed = new URL(GOOGLE_APPS_SCRIPT_WEB_APP_URL);
+    const parsed = new URL(GOOGLE_SCRIPT_URL);
     return (
       parsed.protocol === 'https:' &&
       parsed.hostname === 'script.google.com' &&
@@ -23,6 +30,8 @@ export function isGoogleAppsScriptConfigured(): boolean {
     return false;
   }
 }
+
+export const isGoogleAppsScriptConfigured = isGoogleScriptConfigured;
 
 export const ALLOWED_ATTACHMENT_EXTENSIONS = new Set([
   '.pdf',
